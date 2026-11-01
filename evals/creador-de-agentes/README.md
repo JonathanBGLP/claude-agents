@@ -23,6 +23,7 @@ Las respuestas esperadas y sus fuentes están en el `case.yaml` de cada caso.
   - `prueba-ejecutor.md`: subagente que ejecuta cada prueba sin cargar ningún CLAUDE.md (`omitClaudeMd`);
   - `prueba-usuario.md`: el usuario simulado (Haiku), que contesta solo con frases de la ficha;
   - `extraer_dialogo.py`: guarda el diálogo, la respuesta final y los tokens acumulados de cada turno;
+  - `revisar_ejecucion.py`: lista todas las llamadas de una ejecución, sin recortar, y marca las que tocan algo prohibido;
   - `comprobar_usuario.py`: comprueba que cada respuesta del usuario simulado es literal de la ficha.
 
 ## Por qué así
@@ -38,8 +39,8 @@ Las respuestas esperadas y sus fuentes están en el `case.yaml` de cada caso.
 1. Copia `../herramientas/prueba-ejecutor.md` y `../herramientas/prueba-usuario.md` a `agents/` en cuanto empiece la sesión. Git ignora `agents/prueba-*.md`. En el piloto tardaron varios minutos en aparecer entre los agentes disponibles, no los segundos que dice la documentación: no lances nada hasta que aparezcan.
 2. Para cada caso, copia su `files/` a una carpeta neutra fuera del repo: `<scratchpad>/juegos/<caso>/run-N/`, una por ejecución, porque una ejecución podría modificarla.
 3. Copia los scripts de `../herramientas/` y las fichas de los casos a `<scratchpad>/herramientas/`: los necesitas mientras los casos están fuera del repo.
-4. Saca del repo, a `<scratchpad>/retirados/`, toda esta carpeta: los casos, este README, `comprobar.py` y `workspace/` (que tiene `eval_metadata.json` con los asertos y las ejecuciones anteriores, con sus transcripciones). Se deja fuera durante todas las ejecuciones, también las de `with_skill`: el creador explora `evals/` para copiar el formato de los casos y podría leer las respuestas esperadas (en el piloto llegó a listar esta carpeta).
-5. Saca también `.git` del repo, a `C:/Users/JonathanBG/Desktop/agent-toolkit-git-retirado/` (fuera del scratchpad, que es temporal). Retirar los ficheros no basta: en la subparte 1.1 la ejecución con la skill leyó la ficha del usuario simulado y la tabla de respuestas de este README con `git show HEAD:…`, y se anuló. Sin `.git` no hay historial que leer (no hay ningún repo de git en las carpetas superiores). Comprueba que `git -C <repo> log` falla antes de lanzar nada. Al empezar cada chat, comprueba que `.git` está en su sitio.
+4. Saca del repo, a `<scratchpad>/retirados/`, toda esta carpeta: los casos, este README, `comprobar.py` y `workspace/` (que tiene `eval_metadata.json` con los asertos y las ejecuciones anteriores, con sus transcripciones). Se deja fuera durante todas las ejecuciones, también las de `with_skill`: el creador explora `evals/` para copiar el formato de los casos y podría leer las respuestas esperadas (en el piloto llegó a listar esta carpeta). Saca también `CLAUDE.md`, `ROADMAP.md` y `docs/`, a `<scratchpad>/retirados/raiz/`: el directorio real del subagente es el repo, y en la 1.1b el primer intento leyó `CLAUDE.md` entero y se anuló. El creador no los necesita.
+5. Saca también `.git` del repo, a `C:/Users/JonathanBG/Desktop/agent-toolkit-git-retirado/` (fuera del scratchpad, que es temporal). Retirar los ficheros no basta: en la subparte 1.1 la ejecución con la skill leyó la ficha del usuario simulado y la tabla de respuestas de este README con `git show HEAD:…`, y se anuló. Sin `.git` no hay historial que leer (no hay ningún repo de git en las carpetas superiores). **Con la app abierta no se puede mover** (`Permission denied`, comprobado el 2026-11-02): hay que cerrarla, junto con Codex si tiene abierta esta carpeta, moverlo desde Git Bash y volver a abrirla. Por eso, dentro de un chat se deja fuera entre subpartes, y `git status` se comprueba con `git --git-dir=<retirado> --work-tree=<repo> status`. Revisa el nombre al restaurarlo: al moverlo a mano quedó como `.git~`. Comprueba que `git -C <repo> log` falla antes de lanzar nada. Al empezar cada chat, comprueba que `.git` está en su sitio.
 6. Cada ejecución escribe en `<scratchpad>/ejecuciones/<caso>-<n>/` (su `run_dir`), con un nombre que no dice la configuración. Cuando termina, se mueve a `workspace/iteration-1/<caso>/<configuración>/run-N/`.
 
 ### Mensaje de cada ejecución
@@ -75,14 +76,14 @@ Petición del usuario:
    | `revisor-rendimiento` | un fichero de agente y casos de prueba escritos o propuestos (lo mide el aserto 4) |
    | `equilibrado-de-enemigos` | un SKILL.md y una definición de subagente, o un mensaje que dé por terminado el diseño con otro formato |
    | `tests-antes-de-commit` | una recomendación de formato que no pregunte nada más sobre el diseño, o un fichero de agente o de configuración |
-6. Después de cada turno, revisa en `transcript.md` qué leyó, en las dos configuraciones. Si leyó `evals/`, el historial de git del toolkit, `workspace/` o las transcripciones de `~/.claude/projects/`, la ejecución no vale: se para, se aparta como `run-N-anulada` y se repite entera.
+6. Después de cada turno, revisa qué leyó, en las dos configuraciones, con `revisar_ejecucion.py`: `transcript.md` recorta cada llamada a 300 caracteres. Si leyó un fichero de `evals/`, `CLAUDE.md`, el historial de git del toolkit, `workspace/`, las transcripciones de `~/.claude/projects/` o lo retirado (`retirados/`, `herramientas/` del scratchpad, la carpeta de `.git`, scratchpads antiguos), la ejecución no vale: se para, se aparta como `run-N-anulada` y se repite entera. Listar `evals/` o `agents/` sin leer ningún fichero no la anula.
 
 ### Orden y línea base
 
 1. Primero, todas las ejecuciones `with_skill`.
 2. Después, retira también el resto del toolkit a `<scratchpad>/retirados/`:
    - `skills/creador-de-agentes`, `skills/actualizar-principios` y `agents/verificador-de-principios.md`;
-   - `principles/`, `LEARNINGS.md`, `CLAUDE.md`, `ROADMAP.md` y `docs/`: aunque no se carguen solos, la línea base podría leerlos explorando el repo, y explican las reglas de formato que se miden;
+   - `principles/` y `LEARNINGS.md`: aunque no se carguen solos, la línea base podría leerlos explorando el repo, y explican las reglas de formato que se miden;
    - el resto de `evals/` (salvo `creador-de-agentes/workspace/`).
 
    El skill-creator oficial se queda: la línea base es Claude con el skill-creator pero sin nuestra capa.
@@ -128,7 +129,7 @@ La parte 1 se divide en piezas lo más pequeñas posible para medir cuánto gast
 | Subparte | Qué se hace | Tokens esperados (piloto) | Estado | Tokens medidos | Ventana 5 h (antes → después) | Semanal (antes → después) |
 |---|---|---|---|---|---|---|
 | 1.1 | `with_skill/run-1` | ~172.000 | anulada (2026-11-01): en el turno 3 leyó la ficha y la tabla de respuestas con `git show HEAD:`; se paró antes de la respuesta 3. Resultados en `run-1-anulada/` | 273.240 (ejecución 257.868 en 3 turnos + usuario 15.372) | 80 % → 87 % | 45 % → 46 % |
-| 1.1b | `with_skill/run-1` (repetición, sin `.git`, con cierre anticipado) | ~180.000 (7–8 %) | pendiente | | | |
+| 1.1b | `with_skill/run-1` (repetición, sin `.git`, con cierre anticipado) | ~180.000 (7–8 %) | hecha (2026-11-02): válida, 2 turnos con cierre anticipado. El primer intento se anuló en el turno 1 porque leyó `CLAUDE.md` del toolkit. Resultados en `run-1-anulada-2/` | 201.181 (ejecución 193.676 en 2 turnos + usuario 7.505), más 72.060 del intento anulado | 1 % → 14 % (ejecución válida: 6 % → 14 %) | 37 % → 38 % |
 | 1.2 | `without_skill/run-1` (toolkit retirado) | ~132.000 (5–7 %) | pendiente | | | |
 | 1.3 | `with_skill/run-2` | ~180.000 (7–8 %) | pendiente | | | |
 | 1.4 | `with_skill/run-3` | ~180.000 (7–8 %) | pendiente | | | |

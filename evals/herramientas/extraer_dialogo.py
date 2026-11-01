@@ -85,6 +85,9 @@ def main():
                 if block.get("type") == "tool_use":
                     data = json.dumps(block.get("input", {}), ensure_ascii=False)[:300]
                     calls.append(f"- {block['name']}: {data}")
+                    # El mensaje final del subagente puede llegar como esta llamada, no como texto.
+                    if block["name"] == "SubagentHandback":
+                        ultimo_texto = block.get("input", {}).get("message") or ultimo_texto
                 elif block.get("type") == "text" and block.get("text", "").strip():
                     ultimo_texto = block["text"]
     if ultimo_texto:
