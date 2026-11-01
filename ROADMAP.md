@@ -36,6 +36,7 @@ Comprobar si el planteamiento es correcto antes de construir nada. Informe: [doc
 - 3 o 4 encargos de prueba de agentes distintos entre sí.
 - Reutilizar el sistema de pruebas del skill-creator (evals con y sin la skill, visor de resultados).
 - Guardar los resultados como **línea base**.
+- Progreso (2026-11-01): 4 casos (skill, subagente, combinación y ningún agente) con usuario simulado; piloto hecho. La ejecución completa va por partes, un caso por chat: ver [evals/creador-de-agentes/README.md](evals/creador-de-agentes/README.md).
 
 ## ⬜ Fase 4: Creador v2 (se aplica sus propios procedimientos)
 - El creador se rediseña siguiendo su propio procedimiento y sus principios.

@@ -55,7 +55,11 @@ Fase 2 terminada (etiqueta de git `creador-v1.0`; la versión también está en 
 - **`creador-de-agentes`**, con su procedimiento de pruebas de subagentes. Todavía no se ha probado de forma sistemática: eso es la fase 3.
 - **`actualizar-principios`** + **`verificador-de-principios`**: probados en 2 iteraciones (`evals/verificador-de-principios/workspace/`). Frente a Claude sin el agente, el veredicto es igual de bueno; lo que aporta el agente es que da siempre la URL y la sección, y que gasta unas 3 veces menos tokens.
 
-Siguiente paso: fase 3, pruebas del creador. Hay que hacer 3 o 4 encargos de prueba distintos y guardar los resultados como línea base. Conviene usar casos más difíciles que los del verificador, porque 7 de sus 8 asertos no distinguían entre tener el agente o no.
+Fase 3 en curso (pruebas del creador):
+- 4 casos en `evals/creador-de-agentes/`, con usuario simulado y ejecutor sin CLAUDE.md. Procedimiento, plan y registro de costes: [evals/creador-de-agentes/README.md](evals/creador-de-agentes/README.md).
+- Piloto hecho (2026-11-01): con la skill 4/4, línea base 1/4, unos 450.000 tokens.
+- La ejecución completa va **por partes, un caso por chat**, porque no cabe en una ventana de 5 horas. Después de cada parte se mide el gasto y el usuario decide si lanza la siguiente. El estado de cada parte está en la tabla "Registro" del README.
+- Los agentes auxiliares `agents/prueba-ejecutor.md` y `agents/prueba-usuario.md` están copiados (git los ignora) hasta que acaben las pruebas.
 
 ## Notas prácticas para las pruebas (aprendidas en la fase 2)
 

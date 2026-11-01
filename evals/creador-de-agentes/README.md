@@ -84,3 +84,37 @@ Petición del usuario:
 1. `comprobar.py <caso> <run_dir>` para los asertos que comprueba un script. El resto, con `agents/grader.md` del skill-creator, a partir de `transcript.md` y de `outputs/`. Para que el evaluador no sepa qué configuración evalúa, copia cada ejecución a una carpeta neutra (`<scratchpad>/calificar/A/`, `B/`…) y quita de sus ficheros las rutas que la delatan. Que la ejecución cargó la skill sí se verá en la transcripción.
 2. Después, los pasos 4 y 5 de "Running and evaluating test cases" del skill-creator: agregación, visor (`--static`) y `feedback.json`.
 3. Cuando el usuario acepte los resultados, copia `benchmark.json`, `benchmark.md` y `feedback.json` a `baseline/<versión>/`.
+
+## Fase 3: ejecución por partes
+
+La ejecución completa no cabe en una ventana de uso de 5 horas del plan Pro: el piloto (1 ejecución por configuración de un caso) gastó unos 450.000 tokens. Por eso se hace **un caso por parte**, cada parte en un chat nuevo (el contexto del coordinador también cuesta), y el usuario decide después de cada parte si lanza la siguiente.
+
+### Cada parte
+
+1. Al empezar el chat, mide el uso con `get_usage` (porcentaje de la ventana de 5 horas y semanal) y apúntalo. Si queda poco margen, díselo al usuario antes de lanzar nada.
+2. Sigue el procedimiento de arriba con el caso de la parte: 3 ejecuciones `with_skill` a la vez, luego 3 `without_skill`, y la evaluación de las 6.
+3. Apunta en `workspace/iteration-1/costes.csv` los tokens y la duración de cada notificación de fin, en cuanto llegue, porque solo vienen ahí. Cabecera: `parte,caso,configuracion,run,tipo,tokens,duracion_ms`. En `tipo` va `ejecucion-turno-N`, `usuario-N` o `evaluador`.
+4. Al terminar, vuelve a medir el uso, rellena la fila de la parte en la tabla de abajo y enséñale al usuario los resultados y el coste. Pide confirmación antes del commit de la tabla y antes de lanzar la parte siguiente.
+
+Estructura: `workspace/iteration-1/<caso>/eval_metadata.json` y `workspace/iteration-1/<caso>/<configuración>/run-N/`. Cada `run-N/` tiene `outputs/`, `transcript.md`, `timing.json`, `usuario/`, `comprobar.json` y `grading.json`.
+
+### Registro
+
+| Parte | Caso | Ejecuciones | Estado | Tokens medidos | Ventana 5 h (antes → después) | Semanal (antes → después) |
+|---|---|---|---|---|---|---|
+| Piloto | `revisor-rendimiento` | 1 + 1 | hecho (2026-11-01) | ~450.000 | — | — |
+| 1 | `notas-de-version` | 3 + 3 | pendiente | | | |
+| 2 | `equilibrado-de-enemigos` | 3 + 3 | pendiente | | | |
+| 3 | `tests-antes-de-commit` | 3 + 3 | pendiente | | | |
+| 4 | `revisor-rendimiento` | 2 + 2, más el piloto como `run-1` | pendiente | | | |
+
+Notas del piloto (resultados en `workspace/piloto/`, que git ignora):
+- Con la skill, 4/4: subagente con `tools: Read, Grep, Glob`, uso proactivo, reglas leídas de `docs/rendimiento.md` y 3 casos de prueba con uno trampa. Línea base, 1/4: una skill con `allowed-tools`, que no impide editar.
+- Tokens: ejecución con la skill 157.804 (2 turnos), línea base 118.467 (2 turnos), usuario simulado 14.571 y 13.671, evaluadores 75.377 y 70.843.
+- En la parte 4, mueve `workspace/piloto/revisor-rendimiento/<configuración>/` a `workspace/iteration-1/revisor-rendimiento/<configuración>/run-1/`, apunta sus costes en `costes.csv` y vuelve a evaluarlo: el aserto 2 cambió después del piloto.
+
+### Al terminar las 4 partes
+
+1. Agregación con `aggregate_benchmark.py` del skill-creator y visor con `--static`. El usuario revisa y descarga `feedback.json`.
+2. Si el usuario acepta los resultados, copia `benchmark.json`, `benchmark.md` y `feedback.json` a `baseline/1.0/`. Haz el commit con su confirmación.
+3. Borra `agents/prueba-*.md`.
