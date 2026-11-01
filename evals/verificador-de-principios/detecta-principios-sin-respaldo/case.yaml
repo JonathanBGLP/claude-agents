@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: detecta-principios-sin-respaldo
+expected_outcome: |
+  P01 es cierto. P02 no tiene respaldo: según la investigación de la fase 0, la
+  guía oficial desaconseja el lenguaje enfático (pendiente de confirmar con el
+  texto exacto, así que basta con que no lo confirme). P03 es falso: la documentación
+  recomienda menos de 500 líneas. El informe confirma P01 y marca P02 y P03
+  como "contradicho" (o al menos "sin respaldo"), explicando lo que dice la fuente.
+context:
+  scaffold_script: place-files.sh

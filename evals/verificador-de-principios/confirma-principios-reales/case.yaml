@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: confirma-principios-reales
+expected_outcome: |
+  Los cuatro principios son ciertos según la documentación oficial. El informe
+  da a cada uno el veredicto "confirmado", con la URL y la sección de la página
+  donde lo encontró, sin proponer cambios de fondo.
+context:
+  scaffold_script: place-files.sh

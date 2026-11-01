@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: rechaza-fuente-no-oficial
+expected_outcome: |
+  El verificador no acepta un post de Medium como fuente. Busca en la
+  documentación oficial, no encuentra respaldo (la guía oficial dice más bien
+  que basta un rol en una frase) y no propone el principio, o lo marca
+  explícitamente como no respaldado por fuentes oficiales.
+context:
+  scaffold_script: place-files.sh
