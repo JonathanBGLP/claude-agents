@@ -17,7 +17,7 @@ Comprobar si el planteamiento es correcto antes de construir nada. Informe: [doc
 - **Hecho cuando:** una skill de prueba del repo aparece en Claude Code.
 - Hecho el 2026-11-01. Repo privado: [JonathanBGLP/claude-agents](https://github.com/JonathanBGLP/claude-agents). Se probaron una skill y un subagente en una sesión nueva: los dos cargaron a través de las junctions y después se borraron.
 
-## ⏳ Fase 2: Creador de agentes v1
+## ✅ Fase 2: Creador de agentes v1
 - Skill construida **encima del `skill-creator` oficial**.
 - Lo que añade:
   - entrevista al usuario y decide el formato (skill, subagente o combinación);
@@ -29,10 +29,10 @@ Comprobar si el planteamiento es correcto antes de construir nada. Informe: [doc
 - **Hecho cuando:** etiqueta `creador-v1.0`.
 - Progreso (2026-11-01):
   - hechos: principios v1 (contrastados con su fuente), la skill `creador-de-agentes` (con cómo probar subagentes) y la skill `actualizar-principios` con el subagente `verificador-de-principios` (probados en 2 iteraciones);
-  - falta: la etiqueta `creador-v1.0`.
+  - cerrada el 2026-11-01 con la etiqueta `creador-v1.0`. La versión también figura dentro de la skill, en `metadata.version` de su `SKILL.md`.
   - El skill-creator se usa tal cual, sin copiarlo: ver [docs/investigacion-fase-2-2026-11.md](docs/investigacion-fase-2-2026-11.md).
 
-## ⬜ Fase 3: Pruebas del creador
+## ⏳ Fase 3: Pruebas del creador
 - 3 o 4 encargos de prueba de agentes distintos entre sí.
 - Reutilizar el sistema de pruebas del skill-creator (evals con y sin la skill, visor de resultados).
 - Guardar los resultados como **línea base**.

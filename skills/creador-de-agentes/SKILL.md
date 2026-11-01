@@ -1,6 +1,8 @@
 ---
 name: creador-de-agentes
 description: Diseña, prueba y mejora agentes de Claude Code (skills, subagentes o una combinación de ambos) aplicando principios con fuente y las lecciones de LEARNINGS.md. Úsala cuando el usuario quiera crear un agente, una skill o un subagente; decidir qué formato le conviene a una idea; mejorar, probar o comparar versiones de uno que ya existe; o apuntar un fallo de un agente. Úsala aunque no diga "skill" ni "subagente", por ejemplo si dice "quiero que Claude me ayude siempre con X".
+metadata:
+  version: "1.0"
 ---
 
 # Creador de agentes
