@@ -35,4 +35,10 @@ El plan está en [ROADMAP.md](ROADMAP.md). La investigación en la que se basan 
 
 ## Estado
 
-Fase 0 (investigación previa) completada. Siguiente paso: fase 1, convertir esta carpeta en un repo de git, subirlo a GitHub (privado) y enlazarlo con `~/.claude`.
+Fases 0 (investigación previa) y 1 (preparación del repo) completadas.
+
+- Repo de git privado en GitHub: [JonathanBGLP/claude-agents](https://github.com/JonathanBGLP/claude-agents), rama `main`.
+- `~/.claude/skills` y `~/.claude/agents` son *junctions* a `skills/` y `agents/` de este repo: lo que se cree ahí lo carga Claude Code en cualquier proyecto (comprobado con una skill y un subagente de prueba).
+- Para quitar una junction se usa `rmdir` desde cmd, nunca `rm -rf`: podría borrar el contenido del repo.
+
+Siguiente paso: fase 2, el creador de agentes v1 encima del `skill-creator` oficial.
