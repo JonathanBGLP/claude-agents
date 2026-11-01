@@ -1,0 +1,23 @@
+# Sistema operativo
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editores
+.vscode/
+.idea/
+
+# Obsidian: estado local de la ventana (la configuración compartida sí se versiona)
+.obsidian/workspace*.json
+
+# Configuración local de Claude Code (no se comparte)
+.claude/settings.local.json
+
+# Python (los scripts del skill-creator)
+__pycache__/
+*.pyc
+.venv/
+
+# Secretos
+.env
+.env.*

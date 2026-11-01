@@ -1,0 +1,68 @@
+# Roadmap
+
+Estado: ✅ hecho · ⏳ siguiente · ⬜ pendiente
+
+## ✅ Fase 0: Investigación previa
+Comprobar si el planteamiento es correcto antes de construir nada. Informe: [docs/investigacion-previa-2026-11.md](docs/investigacion-previa-2026-11.md).
+
+## ⏳ Fase 1: Preparación del repo
+- Convertir esta carpeta en un repo de git y subirlo a GitHub como **privado**.
+- Estructura:
+  - `skills/` y `agents/`: los agentes;
+  - `principles/`: buenas prácticas, cada una con fecha y fuente;
+  - `evals/`: las pruebas;
+  - `LEARNINGS.md`: fallos y lecciones;
+  - `docs/`: investigación y notas.
+- Enlazar `~/.claude/skills` y `~/.claude/agents` con el repo mediante *junctions* (`mklink /J`, no necesita permisos de administrador).
+- **Hecho cuando:** una skill de prueba del repo aparece en Claude Code.
+
+## ⬜ Fase 2: Creador de agentes v1
+- Skill construida **encima del `skill-creator` oficial**.
+- Lo que añade:
+  - entrevista al usuario y decide el formato (skill, subagente o combinación);
+  - aplica los principios de `principles/`;
+  - diseña tanto skills como subagentes;
+  - registra lecciones en `LEARNINGS.md`.
+- Skill de **actualizar principios**: solo fuentes oficiales (documentación de Anthropic y de Claude Code, changelogs). Propone cambios; no los aplica sola.
+- Lanzarla una vez para obtener los principios v1, partiendo de la investigación de la fase 0.
+- **Hecho cuando:** etiqueta `creador-v1.0`.
+
+## ⬜ Fase 3: Pruebas del creador
+- 3 o 4 encargos de prueba de agentes distintos entre sí.
+- Reutilizar el sistema de pruebas del skill-creator (evals con y sin la skill, visor de resultados).
+- Guardar los resultados como **línea base**.
+
+## ⬜ Fase 4: Creador v2 (se aplica sus propios procedimientos)
+- El creador se rediseña siguiendo su propio procedimiento y sus principios.
+- Juzgan las pruebas, el comparador ciego y el usuario; **nunca el propio creador**.
+- Lo que empeore, se descarta.
+- ¿Una v3? Solo si la v2 cambió mucho. Si una nueva pasada solo propone retoques menores, se para.
+- **Hecho cuando:** etiqueta `creador-v2.0`.
+
+## ⬜ Fase 5: Formato de la biblia del mundo
+Diseñado con el creador de agentes.
+- Fichas con **hechos concretos**: fechas, vivo o muerto, ubicación, quién sabe qué.
+- **Cronología central.**
+- Secciones de personajes, lugares, facciones, sistema de magia, misiones y mecánicas de RPG.
+- **Guía del juego**: tono, género, clichés prohibidos, qué es oficial y qué es borrador.
+- Un índice que el revisor lee primero.
+- Markdown plano (se puede navegar con Obsidian).
+
+## ⬜ Fase 6: Worldbuilder v1
+Creado con el creador de agentes.
+- **Ideador** (skill): conversa, propone, señala clichés y huecos. Las decisiones creativas son del usuario.
+- **Revisor de coherencia** (subagente de solo lectura): compara lo nuevo con las fichas relevantes, cita siempre el fichero de cada contradicción y puede responder "no consta en la biblia".
+
+## ⬜ Fase 7: Pruebas del worldbuilder
+- Un mundo de prueba inventado con contradicciones metidas a propósito, en las 5 categorías de ConStory: cronología, personajes, reglas del mundo, datos y detalles, y estilo.
+- Casos de ideas cliché.
+- Guardar la **línea base**.
+
+## ⬜ Fase 8: Uso real y bucle de mejora (continuo)
+- Escribir el lore del juego con el worldbuilder (empieza ya y durará años).
+- Cada fallo se apunta en `LEARNINGS.md` y se clasifica como específico o general.
+- Cada fallo nuevo se convierte en un caso de prueba más.
+- Cada pocos meses, o cuando salga un modelo o una función nueva: actualizar los principios y podar las reglas que ya no aportan.
+
+## ⬜ Fase 9 (opcional): Plugin
+Empaquetar el toolkit como plugin de Claude Code para instalarlo en cualquier máquina.

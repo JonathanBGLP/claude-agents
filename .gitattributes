@@ -1,0 +1,2 @@
+# Guardar todo el texto con saltos de línea LF, también en Windows
+* text=auto eol=lf
