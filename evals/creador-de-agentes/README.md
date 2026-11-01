@@ -87,7 +87,7 @@ Petición del usuario:
    - el resto de `evals/` (salvo `creador-de-agentes/workspace/`).
 
    El skill-creator oficial se queda: la línea base es Claude con el skill-creator pero sin nuestra capa.
-3. Lanza las ejecuciones `without_skill`.
+3. Lanza las ejecuciones `without_skill`. El listado de subagentes tarda en actualizarse: en la 1.2 se anunció `verificador-de-principios` aunque ya estaba retirado (la skill del creador no). Comprueba en el JSONL que no se anuncia `creador-de-agentes`.
 4. Restaura lo retirado (también `.git`) y comprueba con `git status` que el repo queda como estaba. Al terminar todas las pruebas, borra `agents/prueba-*.md`.
 5. Comprueba en cada `transcript.md` de la línea base que no leyó nada del toolkit, solo el juego y su `outputs/`. Si lo hizo, la ejecución no vale y se repite.
 
@@ -130,7 +130,7 @@ La parte 1 se divide en piezas lo más pequeñas posible para medir cuánto gast
 |---|---|---|---|---|---|---|
 | 1.1 | `with_skill/run-1` | ~172.000 | anulada (2026-11-01): en el turno 3 leyó la ficha y la tabla de respuestas con `git show HEAD:`; se paró antes de la respuesta 3. Resultados en `run-1-anulada/` | 273.240 (ejecución 257.868 en 3 turnos + usuario 15.372) | 80 % → 87 % | 45 % → 46 % |
 | 1.1b | `with_skill/run-1` (repetición, sin `.git`, con cierre anticipado) | ~180.000 (7–8 %) | hecha (2026-11-02): válida, 2 turnos con cierre anticipado. El primer intento se anuló en el turno 1 porque leyó `CLAUDE.md` del toolkit. Resultados en `run-1-anulada-2/` | 201.181 (ejecución 193.676 en 2 turnos + usuario 7.505), más 72.060 del intento anulado | 1 % → 14 % (ejecución válida: 6 % → 14 %) | 37 % → 38 % |
-| 1.2 | `without_skill/run-1` (toolkit retirado) | ~132.000 (5–7 %) | pendiente | | | |
+| 1.2 | `without_skill/run-1` (toolkit retirado) | ~132.000 (5–7 %) | hecha (2026-11-02): válida, 1 turno con cierre anticipado, porque creó el agente sin preguntar y no hizo falta el usuario simulado | 66.423 (ejecución en 1 turno) | 15 % → 18 % | 38 % → 39 % |
 | 1.3 | `with_skill/run-2` | ~180.000 (7–8 %) | pendiente | | | |
 | 1.4 | `with_skill/run-3` | ~180.000 (7–8 %) | pendiente | | | |
 | 1.5 | evaluación de las 4 ejecuciones | ~300.000 (8–9 %) | pendiente | | | |
