@@ -58,7 +58,7 @@ Fase 2 terminada (etiqueta de git `creador-v1.0`; la versión también está en 
 Fase 3 en curso (pruebas del creador):
 - 4 casos en `evals/creador-de-agentes/`, con usuario simulado y ejecutor sin CLAUDE.md. Procedimiento, plan y registro de costes: [evals/creador-de-agentes/README.md](evals/creador-de-agentes/README.md).
 - Piloto hecho (2026-11-01): con la skill 4/4, línea base 1/4, unos 450.000 tokens.
-- La ejecución completa va **por partes, un caso por chat**, porque no cabe en una ventana de 5 horas. Después de cada parte se mide el gasto y el usuario decide si lanza la siguiente. El estado de cada parte está en la tabla "Registro" del README.
+- La ejecución completa va **por partes, un caso por chat**, porque no cabe en una ventana de 5 horas. Después de cada parte se mide el gasto y el usuario decide si lanza la siguiente. El estado de cada parte está en la tabla "Registro" del README. La parte 1 está dividida en subpartes de una ejecución cada una, para medir cuánto gasta cada pieza del límite de 5 horas.
 - Los agentes auxiliares `agents/prueba-ejecutor.md` y `agents/prueba-usuario.md` están copiados (git los ignora) hasta que acaben las pruebas.
 
 ## Notas prácticas para las pruebas (aprendidas en la fase 2)

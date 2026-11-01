@@ -13,7 +13,8 @@ aparte para no cambiar el creador mientras se mide su versión 1.0.
 Escribe en run_dir:
 - outputs/respuesta.md: el último mensaje del asistente;
 - transcript.md: el diálogo (lo que vio y contestó el usuario) y la lista de llamadas a herramientas;
-- timing.json: con el formato que espera el skill-creator, más el número de turnos.
+- timing.json: con el formato que espera el skill-creator, más el número de turnos y la versión de
+  Claude Code con la que se hizo la ejecución.
 
 La transcripción la busca en ~/.claude/projects/*/*/subagents/agent-<agent_id>.jsonl. Al reanudar un
 subagente, puede quedar una copia antigua en la carpeta de otra sesión; se usa la más grande, que es
@@ -63,8 +64,9 @@ def main():
         sys.exit(__doc__)
     agent_id, run_dir, tokens, ms = args[0], args[1], int(args[2]), int(args[3])
 
-    calls, dialogo, ultimo_texto = [], [], ""
+    calls, dialogo, ultimo_texto, version = [], [], "", None
     for entry in leer_entradas(agent_id):
+        version = entry.get("version") or version
         message = entry.get("message")
         if not isinstance(message, dict):
             continue
@@ -106,6 +108,8 @@ def main():
     timing["duration_ms"] += ms
     timing["turnos"] += 1
     timing["total_duration_seconds"] = round(timing["duration_ms"] / 1000, 1)
+    # Para saber si todas las ejecuciones se hicieron en las mismas condiciones.
+    timing["version_claude_code"] = version
     with open(timing_path, "w", encoding="utf-8") as f:
         json.dump(timing, f)
     print(f"{run_dir}: turno {timing['turnos']}, {len(calls)} llamadas, {len(dialogo)} mensajes en el diálogo")

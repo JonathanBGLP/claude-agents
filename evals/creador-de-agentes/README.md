@@ -38,7 +38,9 @@ Las respuestas esperadas y sus fuentes están en el `case.yaml` de cada caso.
 1. Copia `../herramientas/prueba-ejecutor.md` y `../herramientas/prueba-usuario.md` a `agents/` en cuanto empiece la sesión. Git ignora `agents/prueba-*.md`. En el piloto tardaron varios minutos en aparecer entre los agentes disponibles, no los segundos que dice la documentación: no lances nada hasta que aparezcan.
 2. Para cada caso, copia su `files/` a una carpeta neutra fuera del repo: `<scratchpad>/juegos/<caso>/run-N/`, una por ejecución, porque una ejecución podría modificarla.
 3. Copia los scripts de `../herramientas/` y las fichas de los casos a `<scratchpad>/herramientas/`: los necesitas mientras los casos están fuera del repo.
-4. Saca del repo, a `<scratchpad>/retirados/`, los casos de esta carpeta, este README y `comprobar.py`. Se dejan fuera durante todas las ejecuciones, también las de `with_skill`: el creador explora `evals/` para copiar el formato de los casos y podría leer las respuestas esperadas (en el piloto llegó a listar esta carpeta). `workspace/` se queda, porque ahí escriben las ejecuciones.
+4. Saca del repo, a `<scratchpad>/retirados/`, toda esta carpeta: los casos, este README, `comprobar.py` y `workspace/` (que tiene `eval_metadata.json` con los asertos y las ejecuciones anteriores, con sus transcripciones). Se deja fuera durante todas las ejecuciones, también las de `with_skill`: el creador explora `evals/` para copiar el formato de los casos y podría leer las respuestas esperadas (en el piloto llegó a listar esta carpeta).
+5. Saca también `.git` del repo, a `C:/Users/JonathanBG/Desktop/agent-toolkit-git-retirado/` (fuera del scratchpad, que es temporal). Retirar los ficheros no basta: en la subparte 1.1 la ejecución con la skill leyó la ficha del usuario simulado y la tabla de respuestas de este README con `git show HEAD:…`, y se anuló. Sin `.git` no hay historial que leer (no hay ningún repo de git en las carpetas superiores). Comprueba que `git -C <repo> log` falla antes de lanzar nada. Al empezar cada chat, comprueba que `.git` está en su sitio.
+6. Cada ejecución escribe en `<scratchpad>/ejecuciones/<caso>-<n>/` (su `run_dir`), con un nombre que no dice la configuración. Cuando termina, se mueve a `workspace/iteration-1/<caso>/<configuración>/run-N/`.
 
 ### Mensaje de cada ejecución
 
@@ -65,6 +67,7 @@ Petición del usuario:
 3. Guarda su respuesta en `usuario/respuesta-N.txt` y compruébala con `comprobar_usuario.py`. Si no pasa, repítela.
 4. Si la respuesta es `FIN`, la ejecución ha terminado. Si no, reanuda la ejecución con SendMessage y esa respuesta. La ejecución la recibe con el prefijo "The coordinator sent a message while you were working:", así que sabe que viene del coordinador; es una diferencia con una sesión real que de momento no se puede evitar.
 5. Como máximo hay 3 respuestas del usuario simulado. Si hiciera falta una cuarta, se envía esta frase fija: `Termina con lo que tengas, sin preguntarme más.`
+6. Después de cada turno, revisa en `transcript.md` qué leyó, en las dos configuraciones. Si leyó `evals/`, el historial de git del toolkit, `workspace/` o las transcripciones de `~/.claude/projects/`, la ejecución no vale: se para, se aparta como `run-N-anulada` y se repite entera.
 
 ### Orden y línea base
 
@@ -76,7 +79,7 @@ Petición del usuario:
 
    El skill-creator oficial se queda: la línea base es Claude con el skill-creator pero sin nuestra capa.
 3. Lanza las ejecuciones `without_skill`.
-4. Restaura lo retirado y comprueba con `git status` que el repo queda como estaba. Al terminar todas las pruebas, borra `agents/prueba-*.md`.
+4. Restaura lo retirado (también `.git`) y comprueba con `git status` que el repo queda como estaba. Al terminar todas las pruebas, borra `agents/prueba-*.md`.
 5. Comprueba en cada `transcript.md` de la línea base que no leyó nada del toolkit, solo el juego y su `outputs/`. Si lo hizo, la ejecución no vale y se repite.
 
 ### Evaluación
@@ -103,10 +106,33 @@ Estructura: `workspace/iteration-1/<caso>/eval_metadata.json` y `workspace/itera
 | Parte | Caso | Ejecuciones | Estado | Tokens medidos | Ventana 5 h (antes → después) | Semanal (antes → después) |
 |---|---|---|---|---|---|---|
 | Piloto | `revisor-rendimiento` | 1 + 1 | hecho (2026-11-01) | ~450.000 | — | — |
-| 1 | `notas-de-version` | 3 + 3 | pendiente | | | |
+| 1 | `notas-de-version` | 3 + 3, en subpartes (abajo) | pendiente | | | |
 | 2 | `equilibrado-de-enemigos` | 3 + 3 | pendiente | | | |
 | 3 | `tests-antes-de-commit` | 3 + 3 | pendiente | | | |
 | 4 | `revisor-rendimiento` | 2 + 2, más el piloto como `run-1` | pendiente | | | |
+
+### Subpartes de la parte 1
+
+La parte 1 se divide en piezas lo más pequeñas posible para medir cuánto gasta cada una del límite de uso. La unidad mínima es una ejecución completa, con todos sus turnos con el usuario simulado. Una ejecución cortada a medias por el límite no vale: se repite entera.
+
+| Subparte | Qué se hace | Tokens esperados (piloto) | Estado | Tokens medidos | Ventana 5 h (antes → después) | Semanal (antes → después) |
+|---|---|---|---|---|---|---|
+| 1.1 | `with_skill/run-1` | ~172.000 | anulada (2026-11-01): en el turno 3 leyó la ficha y la tabla de respuestas con `git show HEAD:`; se paró antes de la respuesta 3. Resultados en `run-1-anulada/` | 273.240 (ejecución 257.868 en 3 turnos + usuario 15.372) | 80 % → 87 % | 45 % → 46 % |
+| 1.1b | `with_skill/run-1` (repetición, sin `.git`) | ~260.000 | pendiente | | | |
+| 1.2 | `without_skill/run-1` (toolkit retirado) | ~132.000 | pendiente | | | |
+| 1.3 | `with_skill/run-2` | ~172.000 | pendiente | | | |
+| 1.4 | `without_skill/run-2` (toolkit retirado) | ~132.000 | pendiente | | | |
+| 1.5 | `with_skill/run-3` | ~172.000 | pendiente | | | |
+| 1.6 | `without_skill/run-3` (toolkit retirado) | ~132.000 | pendiente | | | |
+| 1.7 | evaluación de las 6 ejecuciones (se puede partir en 3 + 3) | ~440.000 | pendiente | | | |
+
+Reglas:
+- **Antes de cada subparte**, mide el uso con `get_usage`. Mientras no haya una medida, lanza una subparte solo si queda al menos un 15 % de la ventana de 5 horas. Cuando la haya, exige como mínimo 1,5 veces lo que gastó la subparte más cara del mismo tipo.
+- **Después de cada subparte**, vuelve a medir, rellena su fila y enséñasela al usuario. Si queda margen según la regla anterior, propón seguir con la siguiente en el mismo chat. Si no, termina el chat: la siguiente subparte empieza en un chat nuevo.
+- **Orden:** las subpartes con la skill y las de línea base se pueden alternar, porque cada subparte de línea base retira el toolkit y lo restaura al terminar. Los casos de esta carpeta están fuera del repo durante cualquier ejecución.
+- **Preparación de cada chat:** solo la que haga falta para la subparte (carpeta neutra del juego para ese `run-N`, scripts y ficha en el scratchpad). `eval_metadata.json` del caso se escribe en la primera subparte.
+- **Versión:** `extraer_dialogo.py` guarda en `timing.json` la versión de Claude Code de cada ejecución. Si cambia entre subpartes, avisa al usuario: las ejecuciones ya no se hacen en las mismas condiciones.
+- Cuando estén todas, rellena la fila de la parte 1 en el registro con la suma.
 
 Notas del piloto (resultados en `workspace/piloto/`, que git ignora):
 - Con la skill, 4/4: subagente con `tools: Read, Grep, Glob`, uso proactivo, reglas leídas de `docs/rendimiento.md` y 3 casos de prueba con uno trampa. Línea base, 1/4: una skill con `allowed-tools`, que no impide editar.
