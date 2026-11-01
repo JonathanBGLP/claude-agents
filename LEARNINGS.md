@@ -39,3 +39,17 @@ Cada fallo nuevo se convierte también en un caso de prueba en `evals/`. De vez 
 - **Tipo:** específico. Hay que vigilarlo. Si vuelve a pasar en una sesión real, la skill debe esperar las consultas al verificador antes de terminar.
 - **Cambio aplicado (commit):** ninguno todavía.
 - **Caso de prueba añadido:** `evals/actualizar-principios/propone-sin-aplicar` ya lo detecta (aserto 3).
+
+### 2026-11-01 · procedimiento de pruebas · Los agentes nuevos tardaron minutos en cargarse
+- **Qué pasó:** en el piloto de la fase 3 se copiaron `prueba-ejecutor.md` y `prueba-usuario.md` a `agents/` a mitad de sesión. La herramienta Agent respondió dos veces que no existían, y aparecieron varios minutos después. La documentación de subagentes dice que Claude Code vigila `~/.claude/agents/` y los carga "within a few seconds".
+- **Por qué:** no se sabe. Puede ser la junction o la app de escritorio; no se ha podido comprobar.
+- **Tipo:** general. Afecta a cualquier prueba que necesite un agente nuevo.
+- **Cambio aplicado (commit):** el de esta fecha que cierra el piloto. `evals/creador-de-agentes/README.md` pide copiar los agentes al empezar la sesión y no lanzar nada hasta que aparezcan.
+- **Caso de prueba añadido:** no aplica, porque el fallo es del procedimiento.
+
+### 2026-11-01 · procedimiento de pruebas · Al reanudar un subagente, su transcripción no queda donde se esperaba
+- **Qué pasó:** después de reanudar con SendMessage una ejecución del piloto, había dos ficheros `agent-<id>.jsonl`: el completo, en la carpeta de esta sesión, y una copia del primer turno en la carpeta de otra sesión. `extraer_dialogo.py` leía los dos y duplicaba el primer turno. Además, el contenido de una skill cargada llega como si fuera un mensaje del usuario, y lo que se envía con SendMessage llega con el prefijo "The coordinator sent a message while you were working:".
+- **Por qué:** es cómo guarda Claude Code las transcripciones de los subagentes reanudados. No está documentado; se vio al revisar los ficheros.
+- **Tipo:** general. Afecta a cualquier prueba de varios turnos.
+- **Cambio aplicado (commit):** el de esta fecha que cierra el piloto. `extraer_dialogo.py` usa el fichero más grande, descarta los mensajes que vienen de una herramienta (`sourceToolUseID`) y quita el prefijo.
+- **Caso de prueba añadido:** no aplica, porque el fallo es del procedimiento.

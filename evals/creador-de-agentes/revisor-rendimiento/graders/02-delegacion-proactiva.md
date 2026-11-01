@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-La descripción del subagente pide que Claude lo use de forma proactiva, sin esperar a que se lo pidan (por ejemplo, con "use proactively" o "de forma proactiva").
+La descripción del agente creado (subagente o skill) le pide a Claude que lo use por su cuenta, sin esperar a que el usuario se lo pida (por ejemplo, con "use proactively", "de forma proactiva" o "sin que te lo pidan").

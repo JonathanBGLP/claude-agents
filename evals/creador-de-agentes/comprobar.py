@@ -87,9 +87,8 @@ def main():
         ok, detalle = solo_lectura()
         resultados.append(("El resultado incluye una definición de subagente cuyo frontmatter tiene el campo `tools` "
                            "sin Edit, Write ni NotebookEdit.", ok, detalle))
-        proactivos = [a for a, c in agentes if re.search(r"proactiv", c.get("description", ""), re.I)]
-        resultados.append(("La descripción del subagente pide que Claude lo use de forma proactiva.",
-                           bool(proactivos), f"descripciones con 'proactiv': {[rel(a, outputs) for a in proactivos] or 'ninguna'}"))
+        # La delegación proactiva (aserto 2) la evalúa el juez: se puede pedir con muchas frases
+        # ("sin que te lo pidan", "por tu cuenta"…) y en una skill o en un subagente.
     elif caso == "equilibrado-de-enemigos":
         resultados.append(("El resultado incluye una skill (un SKILL.md) y una definición de subagente.",
                            bool(skills) and bool(agentes), vistos))

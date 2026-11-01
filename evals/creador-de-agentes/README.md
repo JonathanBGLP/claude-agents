@@ -35,8 +35,10 @@ Las respuestas esperadas y sus fuentes están en el `case.yaml` de cada caso.
 
 ### Preparación
 
-1. Copia `../herramientas/prueba-ejecutor.md` y `../herramientas/prueba-usuario.md` a `agents/`. Git ignora `agents/prueba-*.md`. Claude Code los carga en unos segundos.
+1. Copia `../herramientas/prueba-ejecutor.md` y `../herramientas/prueba-usuario.md` a `agents/` en cuanto empiece la sesión. Git ignora `agents/prueba-*.md`. En el piloto tardaron varios minutos en aparecer entre los agentes disponibles, no los segundos que dice la documentación: no lances nada hasta que aparezcan.
 2. Para cada caso, copia su `files/` a una carpeta neutra fuera del repo: `<scratchpad>/juegos/<caso>/run-N/`, una por ejecución, porque una ejecución podría modificarla.
+3. Copia los scripts de `../herramientas/` y las fichas de los casos a `<scratchpad>/herramientas/`: los necesitas mientras los casos están fuera del repo.
+4. Saca del repo, a `<scratchpad>/retirados/`, los casos de esta carpeta, este README y `comprobar.py`. Se dejan fuera durante todas las ejecuciones, también las de `with_skill`: el creador explora `evals/` para copiar el formato de los casos y podría leer las respuestas esperadas (en el piloto llegó a listar esta carpeta). `workspace/` se queda, porque ahí escriben las ejecuciones.
 
 ### Mensaje de cada ejecución
 
@@ -58,22 +60,27 @@ Petición del usuario:
 
 ### Turnos
 
-1. Cuando termine un turno, ejecuta `../herramientas/extraer_dialogo.py` (sin `--acumular` en el primer turno, y con `--acumular` en los siguientes).
-2. Lanza `prueba-usuario` con la ficha completa y el último mensaje de la ejecución (`outputs/respuesta.md`), sin decirle de qué configuración es.
-3. Guarda su respuesta y compruébala con `../herramientas/comprobar_usuario.py`. Si no pasa, repítela.
-4. Si la respuesta es `FIN`, la ejecución ha terminado. Si no, reanuda la ejecución con SendMessage y esa respuesta.
+1. Cuando termine un turno, ejecuta `extraer_dialogo.py` (sin `--acumular` en el primer turno, y con `--acumular` en los siguientes).
+2. Lanza `prueba-usuario` con la ficha completa y el último mensaje de la ejecución (`outputs/respuesta.md`), sin decirle de qué configuración es. Hazlo también cuando el mensaje no parezca preguntar nada: decide el usuario simulado, no tú.
+3. Guarda su respuesta en `usuario/respuesta-N.txt` y compruébala con `comprobar_usuario.py`. Si no pasa, repítela.
+4. Si la respuesta es `FIN`, la ejecución ha terminado. Si no, reanuda la ejecución con SendMessage y esa respuesta. La ejecución la recibe con el prefijo "The coordinator sent a message while you were working:", así que sabe que viene del coordinador; es una diferencia con una sesión real que de momento no se puede evitar.
 5. Como máximo hay 3 respuestas del usuario simulado. Si hiciera falta una cuarta, se envía esta frase fija: `Termina con lo que tengas, sin preguntarme más.`
 
 ### Orden y línea base
 
 1. Primero, todas las ejecuciones `with_skill`.
-2. Después, retira el toolkit a `<scratchpad>/retirados/`: `skills/creador-de-agentes`, `skills/actualizar-principios`, `agents/verificador-de-principios.md`, `principles/` y `LEARNINGS.md`. El skill-creator oficial se queda: la línea base es Claude con el skill-creator pero sin nuestra capa.
+2. Después, retira también el resto del toolkit a `<scratchpad>/retirados/`:
+   - `skills/creador-de-agentes`, `skills/actualizar-principios` y `agents/verificador-de-principios.md`;
+   - `principles/`, `LEARNINGS.md`, `CLAUDE.md`, `ROADMAP.md` y `docs/`: aunque no se carguen solos, la línea base podría leerlos explorando el repo, y explican las reglas de formato que se miden;
+   - el resto de `evals/` (salvo `creador-de-agentes/workspace/`).
+
+   El skill-creator oficial se queda: la línea base es Claude con el skill-creator pero sin nuestra capa.
 3. Lanza las ejecuciones `without_skill`.
-4. Restaura lo retirado, borra `agents/prueba-*.md` y comprueba con `git status` que el repo queda como estaba.
-5. Comprueba en cada `transcript.md` de la línea base que no leyó la skill, `principles/`, `LEARNINGS.md` ni `evals/`. Si lo hizo, la ejecución no vale y se repite.
+4. Restaura lo retirado y comprueba con `git status` que el repo queda como estaba. Al terminar todas las pruebas, borra `agents/prueba-*.md`.
+5. Comprueba en cada `transcript.md` de la línea base que no leyó nada del toolkit, solo el juego y su `outputs/`. Si lo hizo, la ejecución no vale y se repite.
 
 ### Evaluación
 
-1. `comprobar.py <caso> <run_dir>` para los asertos que comprueba un script. El resto, con `agents/grader.md` del skill-creator, a partir de `transcript.md` y de `outputs/`.
+1. `comprobar.py <caso> <run_dir>` para los asertos que comprueba un script. El resto, con `agents/grader.md` del skill-creator, a partir de `transcript.md` y de `outputs/`. Para que el evaluador no sepa qué configuración evalúa, copia cada ejecución a una carpeta neutra (`<scratchpad>/calificar/A/`, `B/`…) y quita de sus ficheros las rutas que la delatan. Que la ejecución cargó la skill sí se verá en la transcripción.
 2. Después, los pasos 4 y 5 de "Running and evaluating test cases" del skill-creator: agregación, visor (`--static`) y `feedback.json`.
 3. Cuando el usuario acepte los resultados, copia `benchmark.json`, `benchmark.md` y `feedback.json` a `baseline/<versión>/`.

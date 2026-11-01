@@ -15,8 +15,9 @@ Escribe en run_dir:
 - transcript.md: el diálogo (lo que vio y contestó el usuario) y la lista de llamadas a herramientas;
 - timing.json: con el formato que espera el skill-creator, más el número de turnos.
 
-La transcripción la busca en ~/.claude/projects/*/*/subagents/agent-<agent_id>*.jsonl. Si una
-reanudación crea un fichero nuevo, los lee todos por orden de modificación.
+La transcripción la busca en ~/.claude/projects/*/*/subagents/agent-<agent_id>.jsonl. Al reanudar un
+subagente, puede quedar una copia antigua en la carpeta de otra sesión; se usa la más grande, que es
+la que tiene el historial completo (comprobado en el piloto del 2026-11-01).
 """
 import glob
 import json
@@ -25,25 +26,34 @@ import sys
 
 
 def leer_entradas(agent_id):
-    pattern = os.path.expanduser(f"~/.claude/projects/*/*/subagents/agent-{agent_id}*.jsonl")
-    found = sorted(glob.glob(pattern), key=os.path.getmtime)
+    pattern = os.path.expanduser(f"~/.claude/projects/*/*/subagents/agent-{agent_id}.jsonl")
+    found = glob.glob(pattern)
     if not found:
         sys.exit(f"No encuentro la transcripción: {pattern}")
-    for path in found:
-        with open(path, encoding="utf-8") as f:
-            for line in f:
-                yield json.loads(line)
+    with open(max(found, key=os.path.getsize), encoding="utf-8") as f:
+        for line in f:
+            yield json.loads(line)
 
 
-def texto_de_usuario(content):
-    """El texto de un mensaje del usuario, o None si es el resultado de una herramienta."""
+# Así llega al subagente un mensaje enviado con SendMessage.
+PREFIJO_REANUDACION = "The coordinator sent a message while you were working:"
+
+
+def texto_de_usuario(entry, content):
+    """El texto que escribió el usuario, o None si es el resultado de una herramienta o el
+    contenido de una skill cargada (que también llega como mensaje del usuario)."""
+    if entry.get("sourceToolUseID"):
+        return None
+    texto = None
     if isinstance(content, str):
-        return content
-    if isinstance(content, list):
+        texto = content
+    elif isinstance(content, list):
         textos = [b.get("text", "") for b in content if b.get("type") == "text"]
         if textos and not any(b.get("type") == "tool_result" for b in content):
-            return "\n".join(textos)
-    return None
+            texto = "\n".join(textos)
+    if texto and texto.startswith(PREFIJO_REANUDACION):
+        texto = texto[len(PREFIJO_REANUDACION):].strip()
+    return texto
 
 
 def main():
@@ -60,7 +70,7 @@ def main():
             continue
         content = message.get("content")
         if entry.get("type") == "user":
-            texto = texto_de_usuario(content)
+            texto = texto_de_usuario(entry, content)
             if texto is None:
                 continue
             # Lo que vio el usuario es el último texto del asistente antes de su mensaje.
