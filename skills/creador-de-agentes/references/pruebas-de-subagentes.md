@@ -40,7 +40,7 @@ Lanza en el mismo turno todas las ejecuciones de una misma configuración. A dif
   - Al terminar, comprueba en la transcripción de la línea base que no leyó el agente, la skill ni `evals/`. Si lo hizo, la ejecución no vale: repítela.
 - **Repeticiones:** si el caso es importante o los resultados varían, haz 3 ejecuciones por configuración (`run-1/`, `run-2/`, `run-3/`). Una sola ejecución de un agente no determinista dice poco.
 
-Guarda en `outputs/` el mensaje final de cada ejecución como `respuesta.md`, más los ficheros que haya creado. Al recibir cada notificación de que una ejecución ha terminado, guarda su `timing.json` (`total_tokens`, `duration_ms`). Es el único momento en que esos datos están disponibles.
+Al recibir cada notificación de que una ejecución ha terminado, ejecuta `scripts/extraer_ejecucion.py <agent_id> <run_dir> <total_tokens> <duration_ms>`, con la ruta relativa al directorio base de esta skill. El script guarda la respuesta final en `outputs/respuesta.md`, las llamadas a herramientas en `transcript.md` y los datos de la notificación en `timing.json`. Hazlo en ese momento, porque `total_tokens` y `duration_ms` solo llegan en la notificación. Si el agente creó ficheros, cópialos también a `outputs/`.
 
 ## 3. Evaluación y revisión
 

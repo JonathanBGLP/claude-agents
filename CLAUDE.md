@@ -56,3 +56,13 @@ Fase 2 terminada (etiqueta de git `creador-v1.0`; la versión también está en 
 - **`actualizar-principios`** + **`verificador-de-principios`**: probados en 2 iteraciones (`evals/verificador-de-principios/workspace/`). Frente a Claude sin el agente, el veredicto es igual de bueno; lo que aporta el agente es que da siempre la URL y la sección, y que gasta unas 3 veces menos tokens.
 
 Siguiente paso: fase 3, pruebas del creador. Hay que hacer 3 o 4 encargos de prueba distintos y guardar los resultados como línea base. Conviene usar casos más difíciles que los del verificador, porque 7 de sus 8 asertos no distinguían entre tener el agente o no.
+
+## Notas prácticas para las pruebas (aprendidas en la fase 2)
+
+- **Procedimiento:** `skills/creador-de-agentes/references/pruebas-de-subagentes.md`. Lecciones en `LEARNINGS.md`.
+- **Líneas base sin contaminar:** primero se lanzan las ejecuciones con el agente. Las líneas base van después, con el agente y sus skills retirados temporalmente del repo (Claude Code recarga en caliente y deja de anunciarlos). Al terminar se restauran y se comprueba con `git status`. Hay que revisar en `transcript.md` que la línea base no leyó el agente ni `evals/`.
+- **Resultados de cada ejecución:** `skills/creador-de-agentes/scripts/extraer_ejecucion.py`, en cuanto llega la notificación de fin.
+- **Scripts del skill-creator:** el agregador y el visor (`--static`) funcionan sin cambios. El skill-creator instalado está en `%LOCALAPPDATA%\Claude-Data\...\skills-plugin\...\skills\skill-creator`; la copia más reciente es la de la carpeta `ab5c9d8b…`.
+- **Sin CLI:** `claude -p` no tiene sesión iniciada fuera de la app. Por eso no se puede optimizar la descripción de una skill ni medir la delegación con `claude plugin eval`.
+- **Ejecutar una skill en una prueba:** un subagente general-purpose que lee el `SKILL.md`. Si la skill delega en otro subagente y no lo espera, el subagente de prueba termina su turno sin presentar el resultado (ver `LEARNINGS.md`).
+
