@@ -21,3 +21,8 @@ __pycache__/
 # Secretos
 .env
 .env.*
+
+# Pruebas: los resultados de cada iteración no se versionan (la línea base aceptada sí, en evals/<agente>/baseline/)
+evals/*/workspace/
+evals/**/results/
+agents/*-anterior.md

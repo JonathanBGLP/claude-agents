@@ -33,6 +33,15 @@ El plan está en [ROADMAP.md](ROADMAP.md). La investigación en la que se basan 
 - **Alcance del worldbuilder:** historia, personajes, eventos, misiones principales y secundarias, sistema de magia y mecánicas de RPG (estilo The Witcher). **Nunca** motor, herramientas ni implementación.
 - **Biblia en Markdown plano dentro de git:** durará más que los agentes, que se rehacerán con los años.
 
+## Decisiones tomadas (2026-11-01, fase 2)
+
+Evidencias en [docs/investigacion-fase-2-2026-11.md](docs/investigacion-fase-2-2026-11.md).
+
+- **skill-creator sin copiar:** el creador lo carga en lugar de llevar una copia propia. Cambia a menudo (su formato de pruebas cambió entre septiembre y octubre de 2026) y una copia se quedaría congelada.
+- **Un solo formato de pruebas** para skills y subagentes: el de `claude plugin eval` (una carpeta por caso), guardado en `evals/<agente>/<caso>/`. Los resultados de cada iteración no se versionan; la línea base aceptada sí, en `evals/<agente>/baseline/`.
+- **Pruebas de subagentes:** la calidad del trabajo se prueba dentro de la sesión, lanzando el subagente real. La delegación solo se mide con `claude plugin eval`, que necesita la CLI con sesión iniciada; ahora mismo no está disponible.
+- **Rutas:** las skills del repo resuelven la ruta real (`realpath`) antes de leer `principles/` o `LEARNINGS.md`, porque `..` a través de la junction lleva a `~/.claude`.
+
 ## Estado
 
 Fases 0 (investigación previa) y 1 (preparación del repo) completadas.
@@ -41,4 +50,4 @@ Fases 0 (investigación previa) y 1 (preparación del repo) completadas.
 - `~/.claude/skills` y `~/.claude/agents` son *junctions* a `skills/` y `agents/` de este repo: lo que se cree ahí lo carga Claude Code en cualquier proyecto (comprobado con una skill y un subagente de prueba).
 - Para quitar una junction se usa `rmdir` desde cmd, nunca `rm -rf`: podría borrar el contenido del repo.
 
-Siguiente paso: fase 2, el creador de agentes v1 encima del `skill-creator` oficial.
+Fase 2 en curso. Hechos (sin probar todavía): principios v1 (`principles/principios.md`), skill `creador-de-agentes` y su procedimiento de pruebas de subagentes. Falta: la skill que actualiza los principios y la etiqueta `creador-v1.0`.

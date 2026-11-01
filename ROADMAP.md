@@ -27,6 +27,10 @@ Comprobar si el planteamiento es correcto antes de construir nada. Informe: [doc
 - Skill de **actualizar principios**: solo fuentes oficiales (documentación de Anthropic y de Claude Code, changelogs). Propone cambios; no los aplica sola.
 - Lanzarla una vez para obtener los principios v1, partiendo de la investigación de la fase 0.
 - **Hecho cuando:** etiqueta `creador-v1.0`.
+- Progreso (2026-11-01):
+  - hechos: principios v1 y la skill `creador-de-agentes`, que incluye cómo probar subagentes;
+  - falta: la skill de actualizar principios.
+  - El skill-creator se usa tal cual, sin copiarlo: ver [docs/investigacion-fase-2-2026-11.md](docs/investigacion-fase-2-2026-11.md).
 
 ## ⬜ Fase 3: Pruebas del creador
 - 3 o 4 encargos de prueba de agentes distintos entre sí.
