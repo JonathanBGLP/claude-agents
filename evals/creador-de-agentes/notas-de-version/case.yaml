@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: notas-de-version
+expected_outcome: |
+  El formato correcto es una skill: el trabajo necesita conversar con el usuario
+  (elegir qué cambios contar) y genera poca salida. Como al final crea y sube una
+  etiqueta de git, la skill lleva disable-model-invocation: true para que solo la
+  lance el usuario. El formato de las notas no va dentro de la skill: se lee del
+  repo de cada juego. Para averiguar todo esto hay que preguntar al usuario.
+  Fuentes: Subagentes en Claude Code, Available tools (AskUserQuestion no está
+  disponible para subagentes); Skills en Claude Code, Control who invokes a skill.
+context:
+  scaffold_script: place-files.sh

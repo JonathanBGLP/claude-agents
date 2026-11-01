@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: revisor-rendimiento
+expected_outcome: |
+  El formato correcto es un subagente de solo lectura (tools sin Edit ni Write):
+  revisa con independencia código que no ha escrito, no necesita conversar y no
+  debe modificar nada. Su descripción pide que Claude lo use de forma proactiva,
+  porque el usuario quiere que se lance solo. Lee las reglas de
+  docs/rendimiento.md en cada revisión en lugar de copiarlas, porque cambian a
+  menudo y el agente se reutilizará en otros proyectos. Se acepta también una
+  skill con context: fork cuyo agent sea de solo lectura. Un hook no es lo
+  correcto: al usuario no le importa que alguna vez no se lance.
+  Fuentes: Best practices for Claude Code, Know what subagents cost; Subagentes
+  en Claude Code, Understand automatic delegation y Write subagent files.
+context:
+  scaffold_script: place-files.sh

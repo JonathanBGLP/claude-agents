@@ -1,0 +1,3001 @@
+nivel,zona,tipo,vida,ataque,defensa,velocidad,experiencia
+1,Bosque Quemado,bestia,50,9,3,9,10
+1,Bosque Quemado,humanoide,48,9,3,12,11
+1,Bosque Quemado,no-muerto,57,8,3,15,12
+1,Bosque Quemado,insecto,55,8,3,18,13
+1,Bosque Quemado,elemental,53,8,3,9,14
+1,Bosque Quemado,constructo,51,9,3,12,15
+1,Bosque Quemado,planta,49,9,3,15,16
+1,Bosque Quemado,espectro,47,9,3,18,17
+1,Bosque Quemado,dragón menor,56,8,3,9,18
+1,Bosque Quemado,aberración,54,8,3,12,19
+1,Minas de Hollín,bestia,57,8,3,9,10
+1,Minas de Hollín,humanoide,55,8,3,12,11
+1,Minas de Hollín,no-muerto,53,8,3,15,12
+1,Minas de Hollín,insecto,51,9,3,18,13
+1,Minas de Hollín,elemental,49,9,3,9,14
+1,Minas de Hollín,constructo,47,9,3,12,15
+1,Minas de Hollín,planta,56,8,3,15,16
+1,Minas de Hollín,espectro,54,8,3,18,17
+1,Minas de Hollín,dragón menor,51,9,3,9,18
+1,Minas de Hollín,aberración,49,9,3,12,19
+1,Pantano Gris,bestia,53,8,3,9,10
+1,Pantano Gris,humanoide,51,9,3,12,11
+1,Pantano Gris,no-muerto,49,9,3,15,12
+1,Pantano Gris,insecto,47,9,3,18,13
+1,Pantano Gris,elemental,56,8,3,9,14
+1,Pantano Gris,constructo,54,8,3,12,15
+1,Pantano Gris,planta,51,9,3,15,16
+1,Pantano Gris,espectro,49,9,3,18,17
+1,Pantano Gris,dragón menor,47,9,3,9,18
+1,Pantano Gris,aberración,56,8,3,12,19
+1,Ruinas de Vael,bestia,49,9,3,9,10
+1,Ruinas de Vael,humanoide,47,9,3,12,11
+1,Ruinas de Vael,no-muerto,56,8,3,15,12
+1,Ruinas de Vael,insecto,54,8,3,18,13
+1,Ruinas de Vael,elemental,51,9,3,9,14
+1,Ruinas de Vael,constructo,49,9,3,12,15
+1,Ruinas de Vael,planta,47,9,3,15,16
+1,Ruinas de Vael,espectro,56,8,3,18,17
+1,Ruinas de Vael,dragón menor,54,8,3,9,18
+1,Ruinas de Vael,aberración,52,8,3,12,19
+1,Costa Amarga,bestia,56,8,3,9,10
+1,Costa Amarga,humanoide,54,8,3,12,11
+1,Costa Amarga,no-muerto,51,9,3,15,12
+1,Costa Amarga,insecto,49,9,3,18,13
+1,Costa Amarga,elemental,47,9,3,9,14
+1,Costa Amarga,constructo,56,8,3,12,15
+1,Costa Amarga,planta,54,8,3,15,16
+1,Costa Amarga,espectro,52,8,3,18,17
+1,Costa Amarga,dragón menor,50,9,3,9,18
+1,Costa Amarga,aberración,48,9,3,12,19
+1,Cumbre Helada,bestia,51,9,3,9,10
+1,Cumbre Helada,humanoide,49,9,3,12,11
+1,Cumbre Helada,no-muerto,47,9,3,15,12
+1,Cumbre Helada,insecto,56,8,3,18,13
+1,Cumbre Helada,elemental,54,8,3,9,14
+1,Cumbre Helada,constructo,52,8,3,12,15
+1,Cumbre Helada,planta,50,9,3,15,16
+1,Cumbre Helada,espectro,48,9,3,18,17
+1,Cumbre Helada,dragón menor,57,8,3,9,18
+1,Cumbre Helada,aberración,55,8,3,12,19
+2,Bosque Quemado,bestia,67,11,4,10,20
+2,Bosque Quemado,humanoide,64,11,4,13,21
+2,Bosque Quemado,no-muerto,61,11,4,16,22
+2,Bosque Quemado,insecto,59,12,3,19,23
+2,Bosque Quemado,elemental,70,10,4,10,24
+2,Bosque Quemado,constructo,67,10,4,13,25
+2,Bosque Quemado,planta,65,11,4,16,26
+2,Bosque Quemado,espectro,62,11,4,19,27
+2,Bosque Quemado,dragón menor,60,12,3,10,28
+2,Bosque Quemado,aberración,70,10,4,13,29
+2,Minas de Hollín,bestia,61,11,4,10,20
+2,Minas de Hollín,humanoide,59,12,3,13,21
+2,Minas de Hollín,no-muerto,70,10,4,16,22
+2,Minas de Hollín,insecto,67,10,4,19,23
+2,Minas de Hollín,elemental,65,11,4,10,24
+2,Minas de Hollín,constructo,62,11,4,13,25
+2,Minas de Hollín,planta,60,12,3,16,26
+2,Minas de Hollín,espectro,70,10,4,19,27
+2,Minas de Hollín,dragón menor,68,10,4,10,28
+2,Minas de Hollín,aberración,65,11,4,13,29
+2,Pantano Gris,bestia,70,10,4,10,20
+2,Pantano Gris,humanoide,67,10,4,13,21
+2,Pantano Gris,no-muerto,65,11,4,16,22
+2,Pantano Gris,insecto,62,11,4,19,23
+2,Pantano Gris,elemental,60,12,3,10,24
+2,Pantano Gris,constructo,70,10,4,13,25
+2,Pantano Gris,planta,68,10,4,16,26
+2,Pantano Gris,espectro,65,11,4,19,27
+2,Pantano Gris,dragón menor,63,11,4,10,28
+2,Pantano Gris,aberración,60,12,3,13,29
+2,Ruinas de Vael,bestia,65,11,4,10,20
+2,Ruinas de Vael,humanoide,62,11,4,13,21
+2,Ruinas de Vael,no-muerto,60,12,3,16,22
+2,Ruinas de Vael,insecto,70,10,4,19,23
+2,Ruinas de Vael,elemental,68,10,4,10,24
+2,Ruinas de Vael,constructo,65,11,4,13,25
+2,Ruinas de Vael,planta,63,11,4,16,26
+2,Ruinas de Vael,espectro,60,12,3,19,27
+2,Ruinas de Vael,dragón menor,58,12,3,10,28
+2,Ruinas de Vael,aberración,68,10,4,13,29
+2,Costa Amarga,bestia,60,12,3,10,20
+2,Costa Amarga,humanoide,70,10,4,13,21
+2,Costa Amarga,no-muerto,68,10,4,16,22
+2,Costa Amarga,insecto,65,11,4,19,23
+2,Costa Amarga,elemental,63,11,4,10,24
+2,Costa Amarga,constructo,60,12,3,13,25
+2,Costa Amarga,planta,58,12,3,16,26
+2,Costa Amarga,espectro,68,10,4,19,27
+2,Costa Amarga,dragón menor,66,11,4,10,28
+2,Costa Amarga,aberración,63,11,4,13,29
+2,Cumbre Helada,bestia,68,10,4,10,20
+2,Cumbre Helada,humanoide,65,11,4,13,21
+2,Cumbre Helada,no-muerto,63,11,4,16,22
+2,Cumbre Helada,insecto,60,12,3,19,23
+2,Cumbre Helada,elemental,58,12,3,10,24
+2,Cumbre Helada,constructo,68,10,4,13,25
+2,Cumbre Helada,planta,66,11,4,16,26
+2,Cumbre Helada,espectro,63,11,4,19,27
+2,Cumbre Helada,dragón menor,61,12,4,10,28
+2,Cumbre Helada,aberración,58,12,3,13,29
+3,Bosque Quemado,bestia,68,15,4,11,30
+3,Bosque Quemado,humanoide,81,13,5,14,31
+3,Bosque Quemado,no-muerto,78,13,4,17,32
+3,Bosque Quemado,insecto,75,14,4,8,33
+3,Bosque Quemado,elemental,72,14,4,11,34
+3,Bosque Quemado,constructo,69,15,4,14,35
+3,Bosque Quemado,planta,82,12,5,17,36
+3,Bosque Quemado,espectro,79,13,4,8,37
+3,Bosque Quemado,dragón menor,76,14,4,11,38
+3,Bosque Quemado,aberración,73,14,4,14,39
+3,Minas de Hollín,bestia,78,13,4,11,30
+3,Minas de Hollín,humanoide,75,14,4,14,31
+3,Minas de Hollín,no-muerto,72,14,4,17,32
+3,Minas de Hollín,insecto,69,15,4,8,33
+3,Minas de Hollín,elemental,82,12,5,11,34
+3,Minas de Hollín,constructo,79,13,4,14,35
+3,Minas de Hollín,planta,76,14,4,17,36
+3,Minas de Hollín,espectro,73,14,4,8,37
+3,Minas de Hollín,dragón menor,70,15,4,11,38
+3,Minas de Hollín,aberración,83,12,5,14,39
+3,Pantano Gris,bestia,72,14,4,11,30
+3,Pantano Gris,humanoide,69,15,4,14,31
+3,Pantano Gris,no-muerto,82,12,5,17,32
+3,Pantano Gris,insecto,79,13,4,8,33
+3,Pantano Gris,elemental,76,14,4,11,34
+3,Pantano Gris,constructo,73,14,4,14,35
+3,Pantano Gris,planta,70,15,4,17,36
+3,Pantano Gris,espectro,83,12,5,8,37
+3,Pantano Gris,dragón menor,80,13,5,11,38
+3,Pantano Gris,aberración,77,13,4,14,39
+3,Ruinas de Vael,bestia,82,12,5,11,30
+3,Ruinas de Vael,humanoide,79,13,4,14,31
+3,Ruinas de Vael,no-muerto,76,14,4,17,32
+3,Ruinas de Vael,insecto,73,14,4,8,33
+3,Ruinas de Vael,elemental,70,15,4,11,34
+3,Ruinas de Vael,constructo,83,12,5,14,35
+3,Ruinas de Vael,planta,80,13,5,17,36
+3,Ruinas de Vael,espectro,77,13,4,8,37
+3,Ruinas de Vael,dragón menor,74,14,4,11,38
+3,Ruinas de Vael,aberración,71,14,4,14,39
+3,Costa Amarga,bestia,76,14,4,11,30
+3,Costa Amarga,humanoide,73,14,4,14,31
+3,Costa Amarga,no-muerto,70,15,4,17,32
+3,Costa Amarga,insecto,83,12,5,8,33
+3,Costa Amarga,elemental,80,13,5,11,34
+3,Costa Amarga,constructo,77,13,4,14,35
+3,Costa Amarga,planta,74,14,4,17,36
+3,Costa Amarga,espectro,71,14,4,8,37
+3,Costa Amarga,dragón menor,84,12,5,11,38
+3,Costa Amarga,aberración,81,13,5,14,39
+3,Cumbre Helada,bestia,70,15,4,11,30
+3,Cumbre Helada,humanoide,83,12,5,14,31
+3,Cumbre Helada,no-muerto,80,13,5,17,32
+3,Cumbre Helada,insecto,77,13,4,8,33
+3,Cumbre Helada,elemental,74,14,4,11,34
+3,Cumbre Helada,constructo,71,14,4,14,35
+3,Cumbre Helada,planta,84,12,5,17,36
+3,Cumbre Helada,espectro,81,13,5,8,37
+3,Cumbre Helada,dragón menor,78,13,4,11,38
+3,Cumbre Helada,aberración,74,14,4,14,39
+4,Bosque Quemado,bestia,85,16,5,12,40
+4,Bosque Quemado,humanoide,82,17,5,15,41
+4,Bosque Quemado,no-muerto,97,14,5,18,42
+4,Bosque Quemado,insecto,93,15,5,9,43
+4,Bosque Quemado,elemental,90,16,5,12,44
+4,Bosque Quemado,constructo,86,16,5,15,45
+4,Bosque Quemado,planta,83,17,5,18,46
+4,Bosque Quemado,espectro,79,18,5,9,47
+4,Bosque Quemado,dragón menor,94,15,5,12,48
+4,Bosque Quemado,aberración,91,16,5,15,49
+4,Minas de Hollín,bestia,97,14,5,12,40
+4,Minas de Hollín,humanoide,93,15,5,15,41
+4,Minas de Hollín,no-muerto,90,16,5,18,42
+4,Minas de Hollín,insecto,86,16,5,9,43
+4,Minas de Hollín,elemental,83,17,5,12,44
+4,Minas de Hollín,constructo,79,18,5,15,45
+4,Minas de Hollín,planta,94,15,5,18,46
+4,Minas de Hollín,espectro,91,16,5,9,47
+4,Minas de Hollín,dragón menor,87,16,5,12,48
+4,Minas de Hollín,aberración,84,17,5,15,49
+4,Pantano Gris,bestia,90,16,5,12,40
+4,Pantano Gris,humanoide,86,16,5,15,41
+4,Pantano Gris,no-muerto,83,17,5,18,42
+4,Pantano Gris,insecto,79,18,5,9,43
+4,Pantano Gris,elemental,94,15,5,12,44
+4,Pantano Gris,constructo,91,16,5,15,45
+4,Pantano Gris,planta,87,16,5,18,46
+4,Pantano Gris,espectro,84,17,5,9,47
+4,Pantano Gris,dragón menor,80,17,5,12,48
+4,Pantano Gris,aberración,95,15,5,15,49
+4,Ruinas de Vael,bestia,83,17,5,12,40
+4,Ruinas de Vael,humanoide,79,18,5,15,41
+4,Ruinas de Vael,no-muerto,94,15,5,18,42
+4,Ruinas de Vael,insecto,91,16,5,9,43
+4,Ruinas de Vael,elemental,87,16,5,12,44
+4,Ruinas de Vael,constructo,84,17,5,15,45
+4,Ruinas de Vael,planta,80,17,5,18,46
+4,Ruinas de Vael,espectro,95,15,5,9,47
+4,Ruinas de Vael,dragón menor,92,15,5,12,48
+4,Ruinas de Vael,aberración,88,16,5,15,49
+4,Costa Amarga,bestia,94,15,5,12,40
+4,Costa Amarga,humanoide,91,16,5,15,41
+4,Costa Amarga,no-muerto,87,16,5,18,42
+4,Costa Amarga,insecto,84,17,5,9,43
+4,Costa Amarga,elemental,80,17,5,12,44
+4,Costa Amarga,constructo,95,15,5,15,45
+4,Costa Amarga,planta,92,15,5,18,46
+4,Costa Amarga,espectro,88,16,5,9,47
+4,Costa Amarga,dragón menor,84,17,5,12,48
+4,Costa Amarga,aberración,81,17,5,15,49
+4,Cumbre Helada,bestia,87,16,5,12,40
+4,Cumbre Helada,humanoide,84,17,5,15,41
+4,Cumbre Helada,no-muerto,80,17,5,18,42
+4,Cumbre Helada,insecto,95,15,5,9,43
+4,Cumbre Helada,elemental,92,15,5,12,44
+4,Cumbre Helada,constructo,88,16,5,15,45
+4,Cumbre Helada,planta,84,17,5,18,46
+4,Cumbre Helada,espectro,81,17,5,9,47
+4,Cumbre Helada,dragón menor,96,15,5,12,48
+4,Cumbre Helada,aberración,92,15,5,15,49
+5,Bosque Quemado,bestia,104,18,6,13,50
+5,Bosque Quemado,humanoide,100,18,6,16,51
+5,Bosque Quemado,no-muerto,96,19,6,19,52
+5,Bosque Quemado,insecto,92,20,6,10,53
+5,Bosque Quemado,elemental,109,17,6,13,54
+5,Bosque Quemado,constructo,105,18,6,16,55
+5,Bosque Quemado,planta,101,18,6,19,56
+5,Bosque Quemado,espectro,97,19,6,10,57
+5,Bosque Quemado,dragón menor,93,20,6,13,58
+5,Bosque Quemado,aberración,110,17,6,16,59
+5,Minas de Hollín,bestia,96,19,6,13,50
+5,Minas de Hollín,humanoide,92,20,6,16,51
+5,Minas de Hollín,no-muerto,109,17,6,19,52
+5,Minas de Hollín,insecto,105,18,6,10,53
+5,Minas de Hollín,elemental,101,18,6,13,54
+5,Minas de Hollín,constructo,97,19,6,16,55
+5,Minas de Hollín,planta,93,20,6,19,56
+5,Minas de Hollín,espectro,110,17,6,10,57
+5,Minas de Hollín,dragón menor,106,17,6,13,58
+5,Minas de Hollín,aberración,102,18,6,16,59
+5,Pantano Gris,bestia,109,17,6,13,50
+5,Pantano Gris,humanoide,105,18,6,16,51
+5,Pantano Gris,no-muerto,101,18,6,19,52
+5,Pantano Gris,insecto,97,19,6,10,53
+5,Pantano Gris,elemental,93,20,6,13,54
+5,Pantano Gris,constructo,110,17,6,16,55
+5,Pantano Gris,planta,106,17,6,19,56
+5,Pantano Gris,espectro,102,18,6,10,57
+5,Pantano Gris,dragón menor,98,19,6,13,58
+5,Pantano Gris,aberración,94,20,6,16,59
+5,Ruinas de Vael,bestia,101,18,6,13,50
+5,Ruinas de Vael,humanoide,97,19,6,16,51
+5,Ruinas de Vael,no-muerto,93,20,6,19,52
+5,Ruinas de Vael,insecto,110,17,6,10,53
+5,Ruinas de Vael,elemental,106,17,6,13,54
+5,Ruinas de Vael,constructo,102,18,6,16,55
+5,Ruinas de Vael,planta,98,19,6,19,56
+5,Ruinas de Vael,espectro,94,20,6,10,57
+5,Ruinas de Vael,dragón menor,90,20,6,13,58
+5,Ruinas de Vael,aberración,107,17,6,16,59
+5,Costa Amarga,bestia,93,20,6,13,50
+5,Costa Amarga,humanoide,110,17,6,16,51
+5,Costa Amarga,no-muerto,106,17,6,19,52
+5,Costa Amarga,insecto,102,18,6,10,53
+5,Costa Amarga,elemental,98,19,6,13,54
+5,Costa Amarga,constructo,94,20,6,16,55
+5,Costa Amarga,planta,90,20,6,19,56
+5,Costa Amarga,espectro,107,17,6,10,57
+5,Costa Amarga,dragón menor,103,18,6,13,58
+5,Costa Amarga,aberración,99,19,6,16,59
+5,Cumbre Helada,bestia,106,17,6,13,50
+5,Cumbre Helada,humanoide,102,18,6,16,51
+5,Cumbre Helada,no-muerto,98,19,6,19,52
+5,Cumbre Helada,insecto,94,20,6,10,53
+5,Cumbre Helada,elemental,90,20,6,13,54
+5,Cumbre Helada,constructo,107,17,6,16,55
+5,Cumbre Helada,planta,103,18,6,19,56
+5,Cumbre Helada,espectro,99,19,6,10,57
+5,Cumbre Helada,dragón menor,95,19,6,13,58
+5,Cumbre Helada,aberración,91,20,6,16,59
+6,Bosque Quemado,bestia,101,23,6,14,60
+6,Bosque Quemado,humanoide,120,20,7,17,61
+6,Bosque Quemado,no-muerto,115,20,7,8,62
+6,Bosque Quemado,insecto,111,21,7,11,63
+6,Bosque Quemado,elemental,106,22,7,14,64
+6,Bosque Quemado,constructo,102,23,6,17,65
+6,Bosque Quemado,planta,121,19,7,8,66
+6,Bosque Quemado,espectro,116,20,7,11,67
+6,Bosque Quemado,dragón menor,112,21,7,14,68
+6,Bosque Quemado,aberración,108,22,7,17,69
+6,Minas de Hollín,bestia,115,20,7,14,60
+6,Minas de Hollín,humanoide,111,21,7,17,61
+6,Minas de Hollín,no-muerto,106,22,7,8,62
+6,Minas de Hollín,insecto,102,23,6,11,63
+6,Minas de Hollín,elemental,121,19,7,14,64
+6,Minas de Hollín,constructo,116,20,7,17,65
+6,Minas de Hollín,planta,112,21,7,8,66
+6,Minas de Hollín,espectro,108,22,7,11,67
+6,Minas de Hollín,dragón menor,103,23,7,14,68
+6,Minas de Hollín,aberración,122,19,7,17,69
+6,Pantano Gris,bestia,106,22,7,14,60
+6,Pantano Gris,humanoide,102,23,6,17,61
+6,Pantano Gris,no-muerto,121,19,7,8,62
+6,Pantano Gris,insecto,116,20,7,11,63
+6,Pantano Gris,elemental,112,21,7,14,64
+6,Pantano Gris,constructo,108,22,7,17,65
+6,Pantano Gris,planta,103,23,7,8,66
+6,Pantano Gris,espectro,122,19,7,11,67
+6,Pantano Gris,dragón menor,118,20,7,14,68
+6,Pantano Gris,aberración,113,21,7,17,69
+6,Ruinas de Vael,bestia,121,19,7,14,60
+6,Ruinas de Vael,humanoide,116,20,7,17,61
+6,Ruinas de Vael,no-muerto,112,21,7,8,62
+6,Ruinas de Vael,insecto,108,22,7,11,63
+6,Ruinas de Vael,elemental,103,23,7,14,64
+6,Ruinas de Vael,constructo,122,19,7,17,65
+6,Ruinas de Vael,planta,118,20,7,8,66
+6,Ruinas de Vael,espectro,113,21,7,11,67
+6,Ruinas de Vael,dragón menor,109,22,7,14,68
+6,Ruinas de Vael,aberración,104,22,7,17,69
+6,Costa Amarga,bestia,112,21,7,14,60
+6,Costa Amarga,humanoide,108,22,7,17,61
+6,Costa Amarga,no-muerto,103,23,7,8,62
+6,Costa Amarga,insecto,122,19,7,11,63
+6,Costa Amarga,elemental,118,20,7,14,64
+6,Costa Amarga,constructo,113,21,7,17,65
+6,Costa Amarga,planta,109,22,7,8,66
+6,Costa Amarga,espectro,104,22,7,11,67
+6,Costa Amarga,dragón menor,123,19,7,14,68
+6,Costa Amarga,aberración,119,20,7,17,69
+6,Cumbre Helada,bestia,103,23,7,14,60
+6,Cumbre Helada,humanoide,122,19,7,17,61
+6,Cumbre Helada,no-muerto,118,20,7,8,62
+6,Cumbre Helada,insecto,113,21,7,11,63
+6,Cumbre Helada,elemental,109,22,7,14,64
+6,Cumbre Helada,constructo,104,22,7,17,65
+6,Cumbre Helada,planta,123,19,7,8,66
+6,Cumbre Helada,espectro,119,20,7,11,67
+6,Cumbre Helada,dragón menor,114,21,7,14,68
+6,Cumbre Helada,aberración,110,21,7,17,69
+7,Bosque Quemado,bestia,120,24,7,15,70
+7,Bosque Quemado,humanoide,115,25,7,18,71
+7,Bosque Quemado,no-muerto,136,21,8,9,72
+7,Bosque Quemado,insecto,131,22,8,12,73
+7,Bosque Quemado,elemental,126,23,8,15,74
+7,Bosque Quemado,constructo,122,24,8,18,75
+7,Bosque Quemado,planta,117,25,7,9,76
+7,Bosque Quemado,espectro,112,26,7,12,77
+7,Bosque Quemado,dragón menor,133,22,8,15,78
+7,Bosque Quemado,aberración,128,23,8,18,79
+7,Minas de Hollín,bestia,136,21,8,15,70
+7,Minas de Hollín,humanoide,131,22,8,18,71
+7,Minas de Hollín,no-muerto,126,23,8,9,72
+7,Minas de Hollín,insecto,122,24,8,12,73
+7,Minas de Hollín,elemental,117,25,7,15,74
+7,Minas de Hollín,constructo,112,26,7,18,75
+7,Minas de Hollín,planta,133,22,8,9,76
+7,Minas de Hollín,espectro,128,23,8,12,77
+7,Minas de Hollín,dragón menor,123,24,8,15,78
+7,Minas de Hollín,aberración,118,25,7,18,79
+7,Pantano Gris,bestia,126,23,8,15,70
+7,Pantano Gris,humanoide,122,24,8,18,71
+7,Pantano Gris,no-muerto,117,25,7,9,72
+7,Pantano Gris,insecto,112,26,7,12,73
+7,Pantano Gris,elemental,133,22,8,15,74
+7,Pantano Gris,constructo,128,23,8,18,75
+7,Pantano Gris,planta,123,24,8,9,76
+7,Pantano Gris,espectro,118,25,7,12,77
+7,Pantano Gris,dragón menor,113,26,7,15,78
+7,Pantano Gris,aberración,134,22,8,18,79
+7,Ruinas de Vael,bestia,117,25,7,15,70
+7,Ruinas de Vael,humanoide,112,26,7,18,71
+7,Ruinas de Vael,no-muerto,133,22,8,9,72
+7,Ruinas de Vael,insecto,128,23,8,12,73
+7,Ruinas de Vael,elemental,123,24,8,15,74
+7,Ruinas de Vael,constructo,118,25,7,18,75
+7,Ruinas de Vael,planta,113,26,7,9,76
+7,Ruinas de Vael,espectro,134,22,8,12,77
+7,Ruinas de Vael,dragón menor,129,23,8,15,78
+7,Ruinas de Vael,aberración,124,24,8,18,79
+7,Costa Amarga,bestia,133,22,8,15,70
+7,Costa Amarga,humanoide,128,23,8,18,71
+7,Costa Amarga,no-muerto,123,24,8,9,72
+7,Costa Amarga,insecto,118,25,7,12,73
+7,Costa Amarga,elemental,113,26,7,15,74
+7,Costa Amarga,constructo,134,22,8,18,75
+7,Costa Amarga,planta,129,23,8,9,76
+7,Costa Amarga,espectro,124,24,8,12,77
+7,Costa Amarga,dragón menor,119,24,7,15,78
+7,Costa Amarga,aberración,114,25,7,18,79
+7,Cumbre Helada,bestia,123,24,8,15,70
+7,Cumbre Helada,humanoide,118,25,7,18,71
+7,Cumbre Helada,no-muerto,113,26,7,9,72
+7,Cumbre Helada,insecto,134,22,8,12,73
+7,Cumbre Helada,elemental,129,23,8,15,74
+7,Cumbre Helada,constructo,124,24,8,18,75
+7,Cumbre Helada,planta,119,24,7,9,76
+7,Cumbre Helada,espectro,114,25,7,12,77
+7,Cumbre Helada,dragón menor,135,21,8,15,78
+7,Cumbre Helada,aberración,130,22,8,18,79
+8,Bosque Quemado,bestia,141,25,9,16,80
+8,Bosque Quemado,humanoide,136,26,8,19,81
+8,Bosque Quemado,no-muerto,131,27,8,10,82
+8,Bosque Quemado,insecto,125,28,8,13,83
+8,Bosque Quemado,elemental,148,24,9,16,84
+8,Bosque Quemado,constructo,143,25,9,19,85
+8,Bosque Quemado,planta,137,26,8,10,86
+8,Bosque Quemado,espectro,132,27,8,13,87
+8,Bosque Quemado,dragón menor,126,28,8,16,88
+8,Bosque Quemado,aberración,150,23,9,19,89
+8,Minas de Hollín,bestia,131,27,8,16,80
+8,Minas de Hollín,humanoide,125,28,8,19,81
+8,Minas de Hollín,no-muerto,148,24,9,10,82
+8,Minas de Hollín,insecto,143,25,9,13,83
+8,Minas de Hollín,elemental,137,26,8,16,84
+8,Minas de Hollín,constructo,132,27,8,19,85
+8,Minas de Hollín,planta,126,28,8,10,86
+8,Minas de Hollín,espectro,150,23,9,13,87
+8,Minas de Hollín,dragón menor,144,24,9,16,88
+8,Minas de Hollín,aberración,139,25,8,19,89
+8,Pantano Gris,bestia,148,24,9,16,80
+8,Pantano Gris,humanoide,143,25,9,19,81
+8,Pantano Gris,no-muerto,137,26,8,10,82
+8,Pantano Gris,insecto,132,27,8,13,83
+8,Pantano Gris,elemental,126,28,8,16,84
+8,Pantano Gris,constructo,150,23,9,19,85
+8,Pantano Gris,planta,144,24,9,10,86
+8,Pantano Gris,espectro,139,25,8,13,87
+8,Pantano Gris,dragón menor,133,27,8,16,88
+8,Pantano Gris,aberración,128,28,8,19,89
+8,Ruinas de Vael,bestia,137,26,8,16,80
+8,Ruinas de Vael,humanoide,132,27,8,19,81
+8,Ruinas de Vael,no-muerto,126,28,8,10,82
+8,Ruinas de Vael,insecto,150,23,9,13,83
+8,Ruinas de Vael,elemental,144,24,9,16,84
+8,Ruinas de Vael,constructo,139,25,8,19,85
+8,Ruinas de Vael,planta,133,27,8,10,86
+8,Ruinas de Vael,espectro,128,28,8,13,87
+8,Ruinas de Vael,dragón menor,122,29,8,16,88
+8,Ruinas de Vael,aberración,146,24,9,19,89
+8,Costa Amarga,bestia,126,28,8,16,80
+8,Costa Amarga,humanoide,150,23,9,19,81
+8,Costa Amarga,no-muerto,144,24,9,10,82
+8,Costa Amarga,insecto,139,25,8,13,83
+8,Costa Amarga,elemental,133,27,8,16,84
+8,Costa Amarga,constructo,128,28,8,19,85
+8,Costa Amarga,planta,122,29,8,10,86
+8,Costa Amarga,espectro,146,24,9,13,87
+8,Costa Amarga,dragón menor,140,25,9,16,88
+8,Costa Amarga,aberración,135,26,8,19,89
+8,Cumbre Helada,bestia,144,24,9,16,80
+8,Cumbre Helada,humanoide,139,25,8,19,81
+8,Cumbre Helada,no-muerto,133,27,8,10,82
+8,Cumbre Helada,insecto,128,28,8,13,83
+8,Cumbre Helada,elemental,122,29,8,16,84
+8,Cumbre Helada,constructo,146,24,9,19,85
+8,Cumbre Helada,planta,140,25,9,10,86
+8,Cumbre Helada,espectro,135,26,8,13,87
+8,Cumbre Helada,dragón menor,129,27,8,16,88
+8,Cumbre Helada,aberración,124,28,8,19,89
+9,Bosque Quemado,bestia,133,31,9,17,90
+9,Bosque Quemado,humanoide,158,27,10,8,91
+9,Bosque Quemado,no-muerto,152,28,9,11,92
+9,Bosque Quemado,insecto,147,29,9,14,93
+9,Bosque Quemado,elemental,141,30,9,17,94
+9,Bosque Quemado,constructo,135,31,9,8,95
+9,Bosque Quemado,planta,160,26,10,11,96
+9,Bosque Quemado,espectro,154,27,9,14,97
+9,Bosque Quemado,dragón menor,148,28,9,17,98
+9,Bosque Quemado,aberración,142,30,9,8,99
+9,Minas de Hollín,bestia,152,28,9,17,90
+9,Minas de Hollín,humanoide,147,29,9,8,91
+9,Minas de Hollín,no-muerto,141,30,9,11,92
+9,Minas de Hollín,insecto,135,31,9,14,93
+9,Minas de Hollín,elemental,160,26,10,17,94
+9,Minas de Hollín,constructo,154,27,9,8,95
+9,Minas de Hollín,planta,148,28,9,11,96
+9,Minas de Hollín,espectro,142,30,9,14,97
+9,Minas de Hollín,dragón menor,136,31,9,17,98
+9,Minas de Hollín,aberración,161,26,10,8,99
+9,Pantano Gris,bestia,141,30,9,17,90
+9,Pantano Gris,humanoide,135,31,9,8,91
+9,Pantano Gris,no-muerto,160,26,10,11,92
+9,Pantano Gris,insecto,154,27,9,14,93
+9,Pantano Gris,elemental,148,28,9,17,94
+9,Pantano Gris,constructo,142,30,9,8,95
+9,Pantano Gris,planta,136,31,9,11,96
+9,Pantano Gris,espectro,161,26,10,14,97
+9,Pantano Gris,dragón menor,155,27,9,17,98
+9,Pantano Gris,aberración,149,28,9,8,99
+9,Ruinas de Vael,bestia,160,26,10,17,90
+9,Ruinas de Vael,humanoide,154,27,9,8,91
+9,Ruinas de Vael,no-muerto,148,28,9,11,92
+9,Ruinas de Vael,insecto,142,30,9,14,93
+9,Ruinas de Vael,elemental,136,31,9,17,94
+9,Ruinas de Vael,constructo,161,26,10,8,95
+9,Ruinas de Vael,planta,155,27,9,11,96
+9,Ruinas de Vael,espectro,149,28,9,14,97
+9,Ruinas de Vael,dragón menor,144,29,9,17,98
+9,Ruinas de Vael,aberración,138,30,9,8,99
+9,Costa Amarga,bestia,148,28,9,17,90
+9,Costa Amarga,humanoide,142,30,9,8,91
+9,Costa Amarga,no-muerto,136,31,9,11,92
+9,Costa Amarga,insecto,161,26,10,14,93
+9,Costa Amarga,elemental,155,27,9,17,94
+9,Costa Amarga,constructo,149,28,9,8,95
+9,Costa Amarga,planta,144,29,9,11,96
+9,Costa Amarga,espectro,138,30,9,14,97
+9,Costa Amarga,dragón menor,163,26,10,17,98
+9,Costa Amarga,aberración,157,27,9,8,99
+9,Cumbre Helada,bestia,136,31,9,17,90
+9,Cumbre Helada,humanoide,161,26,10,8,91
+9,Cumbre Helada,no-muerto,155,27,9,11,92
+9,Cumbre Helada,insecto,149,28,9,14,93
+9,Cumbre Helada,elemental,144,29,9,17,94
+9,Cumbre Helada,constructo,138,30,9,8,95
+9,Cumbre Helada,planta,163,26,10,11,96
+9,Cumbre Helada,espectro,157,27,9,14,97
+9,Cumbre Helada,dragón menor,151,28,9,17,98
+9,Cumbre Helada,aberración,145,29,9,8,99
+10,Bosque Quemado,bestia,155,32,10,18,100
+10,Bosque Quemado,humanoide,149,33,10,9,101
+10,Bosque Quemado,no-muerto,176,28,10,12,102
+10,Bosque Quemado,insecto,170,29,10,15,103
+10,Bosque Quemado,elemental,163,30,10,18,104
+10,Bosque Quemado,constructo,157,32,10,9,105
+10,Bosque Quemado,planta,150,33,10,12,106
+10,Bosque Quemado,espectro,144,34,10,15,107
+10,Bosque Quemado,dragón menor,171,29,10,18,108
+10,Bosque Quemado,aberración,165,30,10,9,109
+10,Minas de Hollín,bestia,176,28,10,18,100
+10,Minas de Hollín,humanoide,170,29,10,9,101
+10,Minas de Hollín,no-muerto,163,30,10,12,102
+10,Minas de Hollín,insecto,157,32,10,15,103
+10,Minas de Hollín,elemental,150,33,10,18,104
+10,Minas de Hollín,constructo,144,34,10,9,105
+10,Minas de Hollín,planta,171,29,10,12,106
+10,Minas de Hollín,espectro,165,30,10,15,107
+10,Minas de Hollín,dragón menor,158,31,10,18,108
+10,Minas de Hollín,aberración,152,33,10,9,109
+10,Pantano Gris,bestia,163,30,10,18,100
+10,Pantano Gris,humanoide,157,32,10,9,101
+10,Pantano Gris,no-muerto,150,33,10,12,102
+10,Pantano Gris,insecto,144,34,10,15,103
+10,Pantano Gris,elemental,171,29,10,18,104
+10,Pantano Gris,constructo,165,30,10,9,105
+10,Pantano Gris,planta,158,31,10,12,106
+10,Pantano Gris,espectro,152,33,10,15,107
+10,Pantano Gris,dragón menor,146,34,10,18,108
+10,Pantano Gris,aberración,173,29,10,9,109
+10,Ruinas de Vael,bestia,150,33,10,18,100
+10,Ruinas de Vael,humanoide,144,34,10,9,101
+10,Ruinas de Vael,no-muerto,171,29,10,12,102
+10,Ruinas de Vael,insecto,165,30,10,15,103
+10,Ruinas de Vael,elemental,158,31,10,18,104
+10,Ruinas de Vael,constructo,152,33,10,9,105
+10,Ruinas de Vael,planta,146,34,10,12,106
+10,Ruinas de Vael,espectro,173,29,10,15,107
+10,Ruinas de Vael,dragón menor,166,30,10,18,108
+10,Ruinas de Vael,aberración,160,31,10,9,109
+10,Costa Amarga,bestia,171,29,10,18,100
+10,Costa Amarga,humanoide,165,30,10,9,101
+10,Costa Amarga,no-muerto,158,31,10,12,102
+10,Costa Amarga,insecto,152,33,10,15,103
+10,Costa Amarga,elemental,146,34,10,18,104
+10,Costa Amarga,constructo,173,29,10,9,105
+10,Costa Amarga,planta,166,30,10,12,106
+10,Costa Amarga,espectro,160,31,10,15,107
+10,Costa Amarga,dragón menor,154,32,10,18,108
+10,Costa Amarga,aberración,147,33,10,9,109
+10,Cumbre Helada,bestia,158,31,10,18,100
+10,Cumbre Helada,humanoide,152,33,10,9,101
+10,Cumbre Helada,no-muerto,146,34,10,12,102
+10,Cumbre Helada,insecto,173,29,10,15,103
+10,Cumbre Helada,elemental,166,30,10,18,104
+10,Cumbre Helada,constructo,160,31,10,9,105
+10,Cumbre Helada,planta,154,32,10,12,106
+10,Cumbre Helada,espectro,147,33,10,15,107
+10,Cumbre Helada,dragón menor,174,28,10,18,108
+10,Cumbre Helada,aberración,168,29,10,9,109
+11,Bosque Quemado,bestia,179,32,11,19,110
+11,Bosque Quemado,humanoide,172,34,11,10,111
+11,Bosque Quemado,no-muerto,165,35,11,13,112
+11,Bosque Quemado,insecto,158,36,10,16,113
+11,Bosque Quemado,elemental,187,30,11,19,114
+11,Bosque Quemado,constructo,181,32,11,10,115
+11,Bosque Quemado,planta,174,33,11,13,116
+11,Bosque Quemado,espectro,167,35,11,16,117
+11,Bosque Quemado,dragón menor,160,36,10,19,118
+11,Bosque Quemado,aberración,189,30,11,10,119
+11,Minas de Hollín,bestia,165,35,11,19,110
+11,Minas de Hollín,humanoide,158,36,10,10,111
+11,Minas de Hollín,no-muerto,187,30,11,13,112
+11,Minas de Hollín,insecto,181,32,11,16,113
+11,Minas de Hollín,elemental,174,33,11,19,114
+11,Minas de Hollín,constructo,167,35,11,10,115
+11,Minas de Hollín,planta,160,36,10,13,116
+11,Minas de Hollín,espectro,189,30,11,16,117
+11,Minas de Hollín,dragón menor,182,31,11,19,118
+11,Minas de Hollín,aberración,175,33,11,10,119
+11,Pantano Gris,bestia,187,30,11,19,110
+11,Pantano Gris,humanoide,181,32,11,10,111
+11,Pantano Gris,no-muerto,174,33,11,13,112
+11,Pantano Gris,insecto,167,35,11,16,113
+11,Pantano Gris,elemental,160,36,10,19,114
+11,Pantano Gris,constructo,189,30,11,10,115
+11,Pantano Gris,planta,182,31,11,13,116
+11,Pantano Gris,espectro,175,33,11,16,117
+11,Pantano Gris,dragón menor,169,34,11,19,118
+11,Pantano Gris,aberración,162,36,10,10,119
+11,Ruinas de Vael,bestia,174,33,11,19,110
+11,Ruinas de Vael,humanoide,167,35,11,10,111
+11,Ruinas de Vael,no-muerto,160,36,10,13,112
+11,Ruinas de Vael,insecto,189,30,11,16,113
+11,Ruinas de Vael,elemental,182,31,11,19,114
+11,Ruinas de Vael,constructo,175,33,11,10,115
+11,Ruinas de Vael,planta,169,34,11,13,116
+11,Ruinas de Vael,espectro,162,36,10,16,117
+11,Ruinas de Vael,dragón menor,155,37,10,19,118
+11,Ruinas de Vael,aberración,184,31,11,10,119
+11,Costa Amarga,bestia,160,36,10,19,110
+11,Costa Amarga,humanoide,189,30,11,10,111
+11,Costa Amarga,no-muerto,182,31,11,13,112
+11,Costa Amarga,insecto,175,33,11,16,113
+11,Costa Amarga,elemental,169,34,11,19,114
+11,Costa Amarga,constructo,162,36,10,10,115
+11,Costa Amarga,planta,155,37,10,13,116
+11,Costa Amarga,espectro,184,31,11,16,117
+11,Costa Amarga,dragón menor,177,32,11,19,118
+11,Costa Amarga,aberración,170,34,11,10,119
+11,Cumbre Helada,bestia,182,31,11,19,110
+11,Cumbre Helada,humanoide,175,33,11,10,111
+11,Cumbre Helada,no-muerto,169,34,11,13,112
+11,Cumbre Helada,insecto,162,36,10,16,113
+11,Cumbre Helada,elemental,155,37,10,19,114
+11,Cumbre Helada,constructo,184,31,11,10,115
+11,Cumbre Helada,planta,177,32,11,13,116
+11,Cumbre Helada,espectro,170,34,11,16,117
+11,Cumbre Helada,dragón menor,163,35,11,19,118
+11,Cumbre Helada,aberración,157,37,10,10,119
+12,Bosque Quemado,bestia,166,40,11,8,120
+12,Bosque Quemado,humanoide,197,33,12,11,121
+12,Bosque Quemado,no-muerto,190,35,12,14,122
+12,Bosque Quemado,insecto,182,36,12,17,123
+12,Bosque Quemado,elemental,175,38,11,8,124
+12,Bosque Quemado,constructo,167,39,11,11,125
+12,Bosque Quemado,planta,199,33,12,14,126
+12,Bosque Quemado,espectro,191,35,12,17,127
+12,Bosque Quemado,dragón menor,184,36,12,8,128
+12,Bosque Quemado,aberración,177,37,11,11,129
+12,Minas de Hollín,bestia,190,35,12,8,120
+12,Minas de Hollín,humanoide,182,36,12,11,121
+12,Minas de Hollín,no-muerto,175,38,11,14,122
+12,Minas de Hollín,insecto,167,39,11,17,123
+12,Minas de Hollín,elemental,199,33,12,8,124
+12,Minas de Hollín,constructo,191,35,12,11,125
+12,Minas de Hollín,planta,184,36,12,14,126
+12,Minas de Hollín,espectro,177,37,11,17,127
+12,Minas de Hollín,dragón menor,169,39,11,8,128
+12,Minas de Hollín,aberración,201,33,12,11,129
+12,Pantano Gris,bestia,175,38,11,8,120
+12,Pantano Gris,humanoide,167,39,11,11,121
+12,Pantano Gris,no-muerto,199,33,12,14,122
+12,Pantano Gris,insecto,191,35,12,17,123
+12,Pantano Gris,elemental,184,36,12,8,124
+12,Pantano Gris,constructo,177,37,11,11,125
+12,Pantano Gris,planta,169,39,11,14,126
+12,Pantano Gris,espectro,201,33,12,17,127
+12,Pantano Gris,dragón menor,193,34,12,8,128
+12,Pantano Gris,aberración,186,36,12,11,129
+12,Ruinas de Vael,bestia,199,33,12,8,120
+12,Ruinas de Vael,humanoide,191,35,12,11,121
+12,Ruinas de Vael,no-muerto,184,36,12,14,122
+12,Ruinas de Vael,insecto,177,37,11,17,123
+12,Ruinas de Vael,elemental,169,39,11,8,124
+12,Ruinas de Vael,constructo,201,33,12,11,125
+12,Ruinas de Vael,planta,193,34,12,14,126
+12,Ruinas de Vael,espectro,186,36,12,17,127
+12,Ruinas de Vael,dragón menor,178,37,11,8,128
+12,Ruinas de Vael,aberración,171,39,11,11,129
+12,Costa Amarga,bestia,184,36,12,8,120
+12,Costa Amarga,humanoide,177,37,11,11,121
+12,Costa Amarga,no-muerto,169,39,11,14,122
+12,Costa Amarga,insecto,201,33,12,17,123
+12,Costa Amarga,elemental,193,34,12,8,124
+12,Costa Amarga,constructo,186,36,12,11,125
+12,Costa Amarga,planta,178,37,11,14,126
+12,Costa Amarga,espectro,171,39,11,17,127
+12,Costa Amarga,dragón menor,202,32,12,8,128
+12,Costa Amarga,aberración,195,34,12,11,129
+12,Cumbre Helada,bestia,169,39,11,8,120
+12,Cumbre Helada,humanoide,201,33,12,11,121
+12,Cumbre Helada,no-muerto,193,34,12,14,122
+12,Cumbre Helada,insecto,186,36,12,17,123
+12,Cumbre Helada,elemental,178,37,11,8,124
+12,Cumbre Helada,constructo,171,39,11,11,125
+12,Cumbre Helada,planta,202,32,12,14,126
+12,Cumbre Helada,espectro,195,34,12,17,127
+12,Cumbre Helada,dragón menor,188,35,12,8,128
+12,Cumbre Helada,aberración,180,37,11,11,129
+13,Bosque Quemado,bestia,190,40,12,9,130
+13,Bosque Quemado,humanoide,182,41,12,12,131
+13,Bosque Quemado,no-muerto,216,35,13,15,132
+13,Bosque Quemado,insecto,208,36,13,18,133
+13,Bosque Quemado,elemental,200,38,13,9,134
+13,Bosque Quemado,constructo,192,39,12,12,135
+13,Bosque Quemado,planta,184,41,12,15,136
+13,Bosque Quemado,espectro,176,42,12,18,137
+13,Bosque Quemado,dragón menor,210,36,13,9,138
+13,Bosque Quemado,aberración,202,37,13,12,139
+13,Minas de Hollín,bestia,216,35,13,9,130
+13,Minas de Hollín,humanoide,208,36,13,12,131
+13,Minas de Hollín,no-muerto,200,38,13,15,132
+13,Minas de Hollín,insecto,192,39,12,18,133
+13,Minas de Hollín,elemental,184,41,12,9,134
+13,Minas de Hollín,constructo,176,42,12,12,135
+13,Minas de Hollín,planta,210,36,13,15,136
+13,Minas de Hollín,espectro,202,37,13,18,137
+13,Minas de Hollín,dragón menor,194,39,12,9,138
+13,Minas de Hollín,aberración,186,40,12,12,139
+13,Pantano Gris,bestia,200,38,13,9,130
+13,Pantano Gris,humanoide,192,39,12,12,131
+13,Pantano Gris,no-muerto,184,41,12,15,132
+13,Pantano Gris,insecto,176,42,12,18,133
+13,Pantano Gris,elemental,210,36,13,9,134
+13,Pantano Gris,constructo,202,37,13,12,135
+13,Pantano Gris,planta,194,39,12,15,136
+13,Pantano Gris,espectro,186,40,12,18,137
+13,Pantano Gris,dragón menor,178,42,12,9,138
+13,Pantano Gris,aberración,212,35,13,12,139
+13,Ruinas de Vael,bestia,184,41,12,9,130
+13,Ruinas de Vael,humanoide,176,42,12,12,131
+13,Ruinas de Vael,no-muerto,210,36,13,15,132
+13,Ruinas de Vael,insecto,202,37,13,18,133
+13,Ruinas de Vael,elemental,194,39,12,9,134
+13,Ruinas de Vael,constructo,186,40,12,12,135
+13,Ruinas de Vael,planta,178,42,12,15,136
+13,Ruinas de Vael,espectro,212,35,13,18,137
+13,Ruinas de Vael,dragón menor,204,37,13,9,138
+13,Ruinas de Vael,aberración,196,38,12,12,139
+13,Costa Amarga,bestia,210,36,13,9,130
+13,Costa Amarga,humanoide,202,37,13,12,131
+13,Costa Amarga,no-muerto,194,39,12,15,132
+13,Costa Amarga,insecto,186,40,12,18,133
+13,Costa Amarga,elemental,178,42,12,9,134
+13,Costa Amarga,constructo,212,35,13,12,135
+13,Costa Amarga,planta,204,37,13,15,136
+13,Costa Amarga,espectro,196,38,12,18,137
+13,Costa Amarga,dragón menor,188,40,12,9,138
+13,Costa Amarga,aberración,180,42,12,12,139
+13,Cumbre Helada,bestia,194,39,12,9,130
+13,Cumbre Helada,humanoide,186,40,12,12,131
+13,Cumbre Helada,no-muerto,178,42,12,15,132
+13,Cumbre Helada,insecto,212,35,13,18,133
+13,Cumbre Helada,elemental,204,37,13,9,134
+13,Cumbre Helada,constructo,196,38,12,12,135
+13,Cumbre Helada,planta,188,40,12,15,136
+13,Cumbre Helada,espectro,180,42,12,18,137
+13,Cumbre Helada,dragón menor,214,35,13,9,138
+13,Cumbre Helada,aberración,206,37,13,12,139
+14,Bosque Quemado,bestia,216,39,13,10,140
+14,Bosque Quemado,humanoide,208,41,13,13,141
+14,Bosque Quemado,no-muerto,200,43,13,16,142
+14,Bosque Quemado,insecto,191,44,13,19,143
+14,Bosque Quemado,elemental,227,37,14,10,144
+14,Bosque Quemado,constructo,218,39,14,13,145
+14,Bosque Quemado,planta,210,41,13,16,146
+14,Bosque Quemado,espectro,202,42,13,19,147
+14,Bosque Quemado,dragón menor,193,44,13,10,148
+14,Bosque Quemado,aberración,229,37,14,13,149
+14,Minas de Hollín,bestia,200,43,13,10,140
+14,Minas de Hollín,humanoide,191,44,13,13,141
+14,Minas de Hollín,no-muerto,227,37,14,16,142
+14,Minas de Hollín,insecto,218,39,14,19,143
+14,Minas de Hollín,elemental,210,41,13,10,144
+14,Minas de Hollín,constructo,202,42,13,13,145
+14,Minas de Hollín,planta,193,44,13,16,146
+14,Minas de Hollín,espectro,229,37,14,19,147
+14,Minas de Hollín,dragón menor,220,39,14,10,148
+14,Minas de Hollín,aberración,212,40,13,13,149
+14,Pantano Gris,bestia,227,37,14,10,140
+14,Pantano Gris,humanoide,218,39,14,13,141
+14,Pantano Gris,no-muerto,210,41,13,16,142
+14,Pantano Gris,insecto,202,42,13,19,143
+14,Pantano Gris,elemental,193,44,13,10,144
+14,Pantano Gris,constructo,229,37,14,13,145
+14,Pantano Gris,planta,220,39,14,16,146
+14,Pantano Gris,espectro,212,40,13,19,147
+14,Pantano Gris,dragón menor,204,42,13,10,148
+14,Pantano Gris,aberración,196,43,13,13,149
+14,Ruinas de Vael,bestia,210,41,13,10,140
+14,Ruinas de Vael,humanoide,202,42,13,13,141
+14,Ruinas de Vael,no-muerto,193,44,13,16,142
+14,Ruinas de Vael,insecto,229,37,14,19,143
+14,Ruinas de Vael,elemental,220,39,14,10,144
+14,Ruinas de Vael,constructo,212,40,13,13,145
+14,Ruinas de Vael,planta,204,42,13,16,146
+14,Ruinas de Vael,espectro,196,43,13,19,147
+14,Ruinas de Vael,dragón menor,187,45,13,10,148
+14,Ruinas de Vael,aberración,223,38,14,13,149
+14,Costa Amarga,bestia,193,44,13,10,140
+14,Costa Amarga,humanoide,229,37,14,13,141
+14,Costa Amarga,no-muerto,220,39,14,16,142
+14,Costa Amarga,insecto,212,40,13,19,143
+14,Costa Amarga,elemental,204,42,13,10,144
+14,Costa Amarga,constructo,196,43,13,13,145
+14,Costa Amarga,planta,187,45,13,16,146
+14,Costa Amarga,espectro,223,38,14,19,147
+14,Costa Amarga,dragón menor,214,40,13,10,148
+14,Costa Amarga,aberración,206,41,13,13,149
+14,Cumbre Helada,bestia,220,39,14,10,140
+14,Cumbre Helada,humanoide,212,40,13,13,141
+14,Cumbre Helada,no-muerto,204,42,13,16,142
+14,Cumbre Helada,insecto,196,43,13,19,143
+14,Cumbre Helada,elemental,187,45,13,10,144
+14,Cumbre Helada,constructo,223,38,14,13,145
+14,Cumbre Helada,planta,214,40,13,16,146
+14,Cumbre Helada,espectro,206,41,13,19,147
+14,Cumbre Helada,dragón menor,198,43,13,10,148
+14,Cumbre Helada,aberración,189,45,13,13,149
+15,Bosque Quemado,bestia,198,48,13,11,150
+15,Bosque Quemado,humanoide,235,40,14,14,151
+15,Bosque Quemado,no-muerto,227,42,14,17,152
+15,Bosque Quemado,insecto,218,44,14,8,153
+15,Bosque Quemado,elemental,209,46,14,11,154
+15,Bosque Quemado,constructo,200,47,13,14,155
+15,Bosque Quemado,planta,238,40,15,17,156
+15,Bosque Quemado,espectro,229,42,14,8,157
+15,Bosque Quemado,dragón menor,220,44,14,11,158
+15,Bosque Quemado,aberración,211,45,14,14,159
+15,Minas de Hollín,bestia,227,42,14,11,150
+15,Minas de Hollín,humanoide,218,44,14,14,151
+15,Minas de Hollín,no-muerto,209,46,14,17,152
+15,Minas de Hollín,insecto,200,47,13,8,153
+15,Minas de Hollín,elemental,238,40,15,11,154
+15,Minas de Hollín,constructo,229,42,14,14,155
+15,Minas de Hollín,planta,220,44,14,17,156
+15,Minas de Hollín,espectro,211,45,14,8,157
+15,Minas de Hollín,dragón menor,202,47,13,11,158
+15,Minas de Hollín,aberración,240,40,15,14,159
+15,Pantano Gris,bestia,209,46,14,11,150
+15,Pantano Gris,humanoide,200,47,13,14,151
+15,Pantano Gris,no-muerto,238,40,15,17,152
+15,Pantano Gris,insecto,229,42,14,8,153
+15,Pantano Gris,elemental,220,44,14,11,154
+15,Pantano Gris,constructo,211,45,14,14,155
+15,Pantano Gris,planta,202,47,13,17,156
+15,Pantano Gris,espectro,240,40,15,8,157
+15,Pantano Gris,dragón menor,231,41,14,11,158
+15,Pantano Gris,aberración,222,43,14,14,159
+15,Ruinas de Vael,bestia,238,40,15,11,150
+15,Ruinas de Vael,humanoide,229,42,14,14,151
+15,Ruinas de Vael,no-muerto,220,44,14,17,152
+15,Ruinas de Vael,insecto,211,45,14,8,153
+15,Ruinas de Vael,elemental,202,47,13,11,154
+15,Ruinas de Vael,constructo,240,40,15,14,155
+15,Ruinas de Vael,planta,231,41,14,17,156
+15,Ruinas de Vael,espectro,222,43,14,8,157
+15,Ruinas de Vael,dragón menor,213,45,14,11,158
+15,Ruinas de Vael,aberración,205,47,14,14,159
+15,Costa Amarga,bestia,220,44,14,11,150
+15,Costa Amarga,humanoide,211,45,14,14,151
+15,Costa Amarga,no-muerto,202,47,13,17,152
+15,Costa Amarga,insecto,240,40,15,8,153
+15,Costa Amarga,elemental,231,41,14,11,154
+15,Costa Amarga,constructo,222,43,14,14,155
+15,Costa Amarga,planta,213,45,14,17,156
+15,Costa Amarga,espectro,205,47,14,8,157
+15,Costa Amarga,dragón menor,242,39,15,11,158
+15,Costa Amarga,aberración,233,41,14,14,159
+15,Cumbre Helada,bestia,202,47,13,11,150
+15,Cumbre Helada,humanoide,240,40,15,14,151
+15,Cumbre Helada,no-muerto,231,41,14,17,152
+15,Cumbre Helada,insecto,222,43,14,8,153
+15,Cumbre Helada,elemental,213,45,14,11,154
+15,Cumbre Helada,constructo,205,47,14,14,155
+15,Cumbre Helada,planta,242,39,15,17,156
+15,Cumbre Helada,espectro,233,41,14,8,157
+15,Cumbre Helada,dragón menor,224,43,14,11,158
+15,Cumbre Helada,aberración,216,44,14,14,159
+16,Bosque Quemado,bestia,225,47,15,12,160
+16,Bosque Quemado,humanoide,216,49,14,15,161
+16,Bosque Quemado,no-muerto,255,41,16,18,162
+16,Bosque Quemado,insecto,246,43,15,9,163
+16,Bosque Quemado,elemental,237,45,15,12,164
+16,Bosque Quemado,constructo,227,47,15,15,165
+16,Bosque Quemado,planta,218,49,14,18,166
+16,Bosque Quemado,espectro,209,51,14,9,167
+16,Bosque Quemado,dragón menor,248,43,15,12,168
+16,Bosque Quemado,aberración,239,45,15,15,169
+16,Minas de Hollín,bestia,255,41,16,12,160
+16,Minas de Hollín,humanoide,246,43,15,15,161
+16,Minas de Hollín,no-muerto,237,45,15,18,162
+16,Minas de Hollín,insecto,227,47,15,9,163
+16,Minas de Hollín,elemental,218,49,14,12,164
+16,Minas de Hollín,constructo,209,51,14,15,165
+16,Minas de Hollín,planta,248,43,15,18,166
+16,Minas de Hollín,espectro,239,45,15,9,167
+16,Minas de Hollín,dragón menor,230,46,15,12,168
+16,Minas de Hollín,aberración,220,48,14,15,169
+16,Pantano Gris,bestia,237,45,15,12,160
+16,Pantano Gris,humanoide,227,47,15,15,161
+16,Pantano Gris,no-muerto,218,49,14,18,162
+16,Pantano Gris,insecto,209,51,14,9,163
+16,Pantano Gris,elemental,248,43,15,12,164
+16,Pantano Gris,constructo,239,45,15,15,165
+16,Pantano Gris,planta,230,46,15,18,166
+16,Pantano Gris,espectro,220,48,14,9,167
+16,Pantano Gris,dragón menor,211,50,14,12,168
+16,Pantano Gris,aberración,251,42,15,15,169
+16,Ruinas de Vael,bestia,218,49,14,12,160
+16,Ruinas de Vael,humanoide,209,51,14,15,161
+16,Ruinas de Vael,no-muerto,248,43,15,18,162
+16,Ruinas de Vael,insecto,239,45,15,9,163
+16,Ruinas de Vael,elemental,230,46,15,12,164
+16,Ruinas de Vael,constructo,220,48,14,15,165
+16,Ruinas de Vael,planta,211,50,14,18,166
+16,Ruinas de Vael,espectro,251,42,15,9,167
+16,Ruinas de Vael,dragón menor,241,44,15,12,168
+16,Ruinas de Vael,aberración,232,46,15,15,169
+16,Costa Amarga,bestia,248,43,15,12,160
+16,Costa Amarga,humanoide,239,45,15,15,161
+16,Costa Amarga,no-muerto,230,46,15,18,162
+16,Costa Amarga,insecto,220,48,14,9,163
+16,Costa Amarga,elemental,211,50,14,12,164
+16,Costa Amarga,constructo,251,42,15,15,165
+16,Costa Amarga,planta,241,44,15,18,166
+16,Costa Amarga,espectro,232,46,15,9,167
+16,Costa Amarga,dragón menor,223,48,15,12,168
+16,Costa Amarga,aberración,213,50,14,15,169
+16,Cumbre Helada,bestia,230,46,15,12,160
+16,Cumbre Helada,humanoide,220,48,14,15,161
+16,Cumbre Helada,no-muerto,211,50,14,18,162
+16,Cumbre Helada,insecto,251,42,15,9,163
+16,Cumbre Helada,elemental,241,44,15,12,164
+16,Cumbre Helada,constructo,232,46,15,15,165
+16,Cumbre Helada,planta,223,48,15,18,166
+16,Cumbre Helada,espectro,213,50,14,9,167
+16,Cumbre Helada,dragón menor,253,42,15,12,168
+16,Cumbre Helada,aberración,244,44,15,15,169
+17,Bosque Quemado,bestia,254,47,16,13,170
+17,Bosque Quemado,humanoide,244,48,16,16,171
+17,Bosque Quemado,no-muerto,234,50,15,19,172
+17,Bosque Quemado,insecto,224,52,15,10,173
+17,Bosque Quemado,elemental,266,44,16,13,174
+17,Bosque Quemado,constructo,256,46,16,16,175
+17,Bosque Quemado,planta,246,48,16,19,176
+17,Bosque Quemado,espectro,237,50,15,10,177
+17,Bosque Quemado,dragón menor,227,52,15,13,178
+17,Bosque Quemado,aberración,268,44,16,16,179
+17,Minas de Hollín,bestia,234,50,15,13,170
+17,Minas de Hollín,humanoide,224,52,15,16,171
+17,Minas de Hollín,no-muerto,266,44,16,19,172
+17,Minas de Hollín,insecto,256,46,16,10,173
+17,Minas de Hollín,elemental,246,48,16,13,174
+17,Minas de Hollín,constructo,237,50,15,16,175
+17,Minas de Hollín,planta,227,52,15,19,176
+17,Minas de Hollín,espectro,268,44,16,10,177
+17,Minas de Hollín,dragón menor,259,46,16,13,178
+17,Minas de Hollín,aberración,249,48,16,16,179
+17,Pantano Gris,bestia,266,44,16,13,170
+17,Pantano Gris,humanoide,256,46,16,16,171
+17,Pantano Gris,no-muerto,246,48,16,19,172
+17,Pantano Gris,insecto,237,50,15,10,173
+17,Pantano Gris,elemental,227,52,15,13,174
+17,Pantano Gris,constructo,268,44,16,16,175
+17,Pantano Gris,planta,259,46,16,19,176
+17,Pantano Gris,espectro,249,48,16,10,177
+17,Pantano Gris,dragón menor,239,49,15,13,178
+17,Pantano Gris,aberración,229,51,15,16,179
+17,Ruinas de Vael,bestia,246,48,16,13,170
+17,Ruinas de Vael,humanoide,237,50,15,16,171
+17,Ruinas de Vael,no-muerto,227,52,15,19,172
+17,Ruinas de Vael,insecto,268,44,16,10,173
+17,Ruinas de Vael,elemental,259,46,16,13,174
+17,Ruinas de Vael,constructo,249,48,16,16,175
+17,Ruinas de Vael,planta,239,49,15,19,176
+17,Ruinas de Vael,espectro,229,51,15,10,177
+17,Ruinas de Vael,dragón menor,220,53,15,13,178
+17,Ruinas de Vael,aberración,261,45,16,16,179
+17,Costa Amarga,bestia,227,52,15,13,170
+17,Costa Amarga,humanoide,268,44,16,16,171
+17,Costa Amarga,no-muerto,259,46,16,19,172
+17,Costa Amarga,insecto,249,48,16,10,173
+17,Costa Amarga,elemental,239,49,15,13,174
+17,Costa Amarga,constructo,229,51,15,16,175
+17,Costa Amarga,planta,220,53,15,19,176
+17,Costa Amarga,espectro,261,45,16,10,177
+17,Costa Amarga,dragón menor,251,47,16,13,178
+17,Costa Amarga,aberración,242,49,16,16,179
+17,Cumbre Helada,bestia,259,46,16,13,170
+17,Cumbre Helada,humanoide,249,48,16,16,171
+17,Cumbre Helada,no-muerto,239,49,15,19,172
+17,Cumbre Helada,insecto,229,51,15,10,173
+17,Cumbre Helada,elemental,220,53,15,13,174
+17,Cumbre Helada,constructo,261,45,16,16,175
+17,Cumbre Helada,planta,251,47,16,19,176
+17,Cumbre Helada,espectro,242,49,16,10,177
+17,Cumbre Helada,dragón menor,232,51,15,13,178
+17,Cumbre Helada,aberración,222,53,15,16,179
+18,Bosque Quemado,bestia,230,56,16,14,180
+18,Bosque Quemado,humanoide,274,47,17,17,181
+18,Bosque Quemado,no-muerto,264,49,17,8,182
+18,Bosque Quemado,insecto,253,52,16,11,183
+18,Bosque Quemado,elemental,243,54,16,14,184
+18,Bosque Quemado,constructo,233,56,16,17,185
+18,Bosque Quemado,planta,276,47,17,8,186
+18,Bosque Quemado,espectro,266,49,17,11,187
+18,Bosque Quemado,dragón menor,256,51,16,14,188
+18,Bosque Quemado,aberración,246,53,16,17,189
+18,Minas de Hollín,bestia,264,49,17,14,180
+18,Minas de Hollín,humanoide,253,52,16,17,181
+18,Minas de Hollín,no-muerto,243,54,16,8,182
+18,Minas de Hollín,insecto,233,56,16,11,183
+18,Minas de Hollín,elemental,276,47,17,14,184
+18,Minas de Hollín,constructo,266,49,17,17,185
+18,Minas de Hollín,planta,256,51,16,8,186
+18,Minas de Hollín,espectro,246,53,16,11,187
+18,Minas de Hollín,dragón menor,236,55,16,14,188
+18,Minas de Hollín,aberración,279,46,17,17,189
+18,Pantano Gris,bestia,243,54,16,14,180
+18,Pantano Gris,humanoide,233,56,16,17,181
+18,Pantano Gris,no-muerto,276,47,17,8,182
+18,Pantano Gris,insecto,266,49,17,11,183
+18,Pantano Gris,elemental,256,51,16,14,184
+18,Pantano Gris,constructo,246,53,16,17,185
+18,Pantano Gris,planta,236,55,16,8,186
+18,Pantano Gris,espectro,279,46,17,11,187
+18,Pantano Gris,dragón menor,269,48,17,14,188
+18,Pantano Gris,aberración,259,50,16,17,189
+18,Ruinas de Vael,bestia,276,47,17,14,180
+18,Ruinas de Vael,humanoide,266,49,17,17,181
+18,Ruinas de Vael,no-muerto,256,51,16,8,182
+18,Ruinas de Vael,insecto,246,53,16,11,183
+18,Ruinas de Vael,elemental,236,55,16,14,184
+18,Ruinas de Vael,constructo,279,46,17,17,185
+18,Ruinas de Vael,planta,269,48,17,8,186
+18,Ruinas de Vael,espectro,259,50,16,11,187
+18,Ruinas de Vael,dragón menor,248,53,16,14,188
+18,Ruinas de Vael,aberración,238,55,16,17,189
+18,Costa Amarga,bestia,256,51,16,14,180
+18,Costa Amarga,humanoide,246,53,16,17,181
+18,Costa Amarga,no-muerto,236,55,16,8,182
+18,Costa Amarga,insecto,279,46,17,11,183
+18,Costa Amarga,elemental,269,48,17,14,184
+18,Costa Amarga,constructo,259,50,16,17,185
+18,Costa Amarga,planta,248,53,16,8,186
+18,Costa Amarga,espectro,238,55,16,11,187
+18,Costa Amarga,dragón menor,282,46,17,14,188
+18,Costa Amarga,aberración,271,48,17,17,189
+18,Cumbre Helada,bestia,236,55,16,14,180
+18,Cumbre Helada,humanoide,279,46,17,17,181
+18,Cumbre Helada,no-muerto,269,48,17,8,182
+18,Cumbre Helada,insecto,259,50,16,11,183
+18,Cumbre Helada,elemental,248,53,16,14,184
+18,Cumbre Helada,constructo,238,55,16,17,185
+18,Cumbre Helada,planta,282,46,17,8,186
+18,Cumbre Helada,espectro,271,48,17,11,187
+18,Cumbre Helada,dragón menor,261,50,17,14,188
+18,Cumbre Helada,aberración,251,52,16,17,189
+19,Bosque Quemado,bestia,260,55,17,15,190
+19,Bosque Quemado,humanoide,249,57,17,18,191
+19,Bosque Quemado,no-muerto,295,48,18,9,192
+19,Bosque Quemado,insecto,284,50,18,12,193
+19,Bosque Quemado,elemental,273,52,17,15,194
+19,Bosque Quemado,constructo,263,55,17,18,195
+19,Bosque Quemado,planta,252,57,17,9,196
+19,Bosque Quemado,espectro,241,59,16,12,197
+19,Bosque Quemado,dragón menor,287,50,18,15,198
+19,Bosque Quemado,aberración,276,52,17,18,199
+19,Minas de Hollín,bestia,295,48,18,15,190
+19,Minas de Hollín,humanoide,284,50,18,18,191
+19,Minas de Hollín,no-muerto,273,52,17,9,192
+19,Minas de Hollín,insecto,263,55,17,12,193
+19,Minas de Hollín,elemental,252,57,17,15,194
+19,Minas de Hollín,constructo,241,59,16,18,195
+19,Minas de Hollín,planta,287,50,18,9,196
+19,Minas de Hollín,espectro,276,52,17,12,197
+19,Minas de Hollín,dragón menor,265,54,17,15,198
+19,Minas de Hollín,aberración,255,56,17,18,199
+19,Pantano Gris,bestia,273,52,17,15,190
+19,Pantano Gris,humanoide,263,55,17,18,191
+19,Pantano Gris,no-muerto,252,57,17,9,192
+19,Pantano Gris,insecto,241,59,16,12,193
+19,Pantano Gris,elemental,287,50,18,15,194
+19,Pantano Gris,constructo,276,52,17,18,195
+19,Pantano Gris,planta,265,54,17,9,196
+19,Pantano Gris,espectro,255,56,17,12,197
+19,Pantano Gris,dragón menor,244,58,16,15,198
+19,Pantano Gris,aberración,289,49,18,18,199
+19,Ruinas de Vael,bestia,252,57,17,15,190
+19,Ruinas de Vael,humanoide,241,59,16,18,191
+19,Ruinas de Vael,no-muerto,287,50,18,9,192
+19,Ruinas de Vael,insecto,276,52,17,12,193
+19,Ruinas de Vael,elemental,265,54,17,15,194
+19,Ruinas de Vael,constructo,255,56,17,18,195
+19,Ruinas de Vael,planta,244,58,16,9,196
+19,Ruinas de Vael,espectro,289,49,18,12,197
+19,Ruinas de Vael,dragón menor,279,51,18,15,198
+19,Ruinas de Vael,aberración,268,54,17,18,199
+19,Costa Amarga,bestia,287,50,18,15,190
+19,Costa Amarga,humanoide,276,52,17,18,191
+19,Costa Amarga,no-muerto,265,54,17,9,192
+19,Costa Amarga,insecto,255,56,17,12,193
+19,Costa Amarga,elemental,244,58,16,15,194
+19,Costa Amarga,constructo,289,49,18,18,195
+19,Costa Amarga,planta,279,51,18,9,196
+19,Costa Amarga,espectro,268,54,17,12,197
+19,Costa Amarga,dragón menor,257,56,17,15,198
+19,Costa Amarga,aberración,247,58,17,18,199
+19,Cumbre Helada,bestia,265,54,17,15,190
+19,Cumbre Helada,humanoide,255,56,17,18,191
+19,Cumbre Helada,no-muerto,244,58,16,9,192
+19,Cumbre Helada,insecto,289,49,18,12,193
+19,Cumbre Helada,elemental,279,51,18,15,194
+19,Cumbre Helada,constructo,268,54,17,18,195
+19,Cumbre Helada,planta,257,56,17,9,196
+19,Cumbre Helada,espectro,247,58,17,12,197
+19,Cumbre Helada,dragón menor,292,49,18,15,198
+19,Cumbre Helada,aberración,281,51,18,18,199
+20,Bosque Quemado,bestia,291,54,18,16,200
+20,Bosque Quemado,humanoide,280,56,18,19,201
+20,Bosque Quemado,no-muerto,269,58,18,10,202
+20,Bosque Quemado,insecto,258,60,17,13,203
+20,Bosque Quemado,elemental,305,51,19,16,204
+20,Bosque Quemado,constructo,294,53,18,19,205
+20,Bosque Quemado,planta,283,55,18,10,206
+20,Bosque Quemado,espectro,272,58,18,13,207
+20,Bosque Quemado,dragón menor,260,60,17,16,208
+20,Bosque Quemado,aberración,308,50,19,19,209
+20,Minas de Hollín,bestia,269,58,18,16,200
+20,Minas de Hollín,humanoide,258,60,17,19,201
+20,Minas de Hollín,no-muerto,305,51,19,10,202
+20,Minas de Hollín,insecto,294,53,18,13,203
+20,Minas de Hollín,elemental,283,55,18,16,204
+20,Minas de Hollín,constructo,272,58,18,19,205
+20,Minas de Hollín,planta,260,60,17,10,206
+20,Minas de Hollín,espectro,308,50,19,13,207
+20,Minas de Hollín,dragón menor,297,53,19,16,208
+20,Minas de Hollín,aberración,286,55,18,19,209
+20,Pantano Gris,bestia,305,51,19,16,200
+20,Pantano Gris,humanoide,294,53,18,19,201
+20,Pantano Gris,no-muerto,283,55,18,10,202
+20,Pantano Gris,insecto,272,58,18,13,203
+20,Pantano Gris,elemental,260,60,17,16,204
+20,Pantano Gris,constructo,308,50,19,19,205
+20,Pantano Gris,planta,297,53,19,10,206
+20,Pantano Gris,espectro,286,55,18,13,207
+20,Pantano Gris,dragón menor,274,57,18,16,208
+20,Pantano Gris,aberración,263,59,17,19,209
+20,Ruinas de Vael,bestia,283,55,18,16,200
+20,Ruinas de Vael,humanoide,272,58,18,19,201
+20,Ruinas de Vael,no-muerto,260,60,17,10,202
+20,Ruinas de Vael,insecto,308,50,19,13,203
+20,Ruinas de Vael,elemental,297,53,19,16,204
+20,Ruinas de Vael,constructo,286,55,18,19,205
+20,Ruinas de Vael,planta,274,57,18,10,206
+20,Ruinas de Vael,espectro,263,59,17,13,207
+20,Ruinas de Vael,dragón menor,252,62,17,16,208
+20,Ruinas de Vael,aberración,300,52,19,19,209
+20,Costa Amarga,bestia,260,60,17,16,200
+20,Costa Amarga,humanoide,308,50,19,19,201
+20,Costa Amarga,no-muerto,297,53,19,10,202
+20,Costa Amarga,insecto,286,55,18,13,203
+20,Costa Amarga,elemental,274,57,18,16,204
+20,Costa Amarga,constructo,263,59,17,19,205
+20,Costa Amarga,planta,252,62,17,10,206
+20,Costa Amarga,espectro,300,52,19,13,207
+20,Costa Amarga,dragón menor,288,54,18,16,208
+20,Costa Amarga,aberración,277,57,18,19,209
+20,Cumbre Helada,bestia,297,53,19,16,200
+20,Cumbre Helada,humanoide,286,55,18,19,201
+20,Cumbre Helada,no-muerto,274,57,18,10,202
+20,Cumbre Helada,insecto,263,59,17,13,203
+20,Cumbre Helada,elemental,252,62,17,16,204
+20,Cumbre Helada,constructo,300,52,19,19,205
+20,Cumbre Helada,planta,288,54,18,10,206
+20,Cumbre Helada,espectro,277,57,18,13,207
+20,Cumbre Helada,dragón menor,266,59,18,16,208
+20,Cumbre Helada,aberración,255,61,17,19,209
+21,Bosque Quemado,bestia,263,64,18,17,210
+21,Bosque Quemado,humanoide,312,54,19,8,211
+21,Bosque Quemado,no-muerto,301,57,19,11,212
+21,Bosque Quemado,insecto,289,59,19,14,213
+21,Bosque Quemado,elemental,277,61,18,17,214
+21,Bosque Quemado,constructo,266,64,18,8,215
+21,Bosque Quemado,planta,315,54,20,11,216
+21,Bosque Quemado,espectro,304,56,19,14,217
+21,Bosque Quemado,dragón menor,292,58,19,17,218
+21,Bosque Quemado,aberración,280,61,18,8,219
+21,Minas de Hollín,bestia,301,57,19,17,210
+21,Minas de Hollín,humanoide,289,59,19,8,211
+21,Minas de Hollín,no-muerto,277,61,18,11,212
+21,Minas de Hollín,insecto,266,64,18,14,213
+21,Minas de Hollín,elemental,315,54,20,17,214
+21,Minas de Hollín,constructo,304,56,19,8,215
+21,Minas de Hollín,planta,292,58,19,11,216
+21,Minas de Hollín,espectro,280,61,18,14,217
+21,Minas de Hollín,dragón menor,269,63,18,17,218
+21,Minas de Hollín,aberración,318,53,20,8,219
+21,Pantano Gris,bestia,277,61,18,17,210
+21,Pantano Gris,humanoide,266,64,18,8,211
+21,Pantano Gris,no-muerto,315,54,20,11,212
+21,Pantano Gris,insecto,304,56,19,14,213
+21,Pantano Gris,elemental,292,58,19,17,214
+21,Pantano Gris,constructo,280,61,18,8,215
+21,Pantano Gris,planta,269,63,18,11,216
+21,Pantano Gris,espectro,318,53,20,14,217
+21,Pantano Gris,dragón menor,307,56,19,17,218
+21,Pantano Gris,aberración,295,58,19,8,219
+21,Ruinas de Vael,bestia,315,54,20,17,210
+21,Ruinas de Vael,humanoide,304,56,19,8,211
+21,Ruinas de Vael,no-muerto,292,58,19,11,212
+21,Ruinas de Vael,insecto,280,61,18,14,213
+21,Ruinas de Vael,elemental,269,63,18,17,214
+21,Ruinas de Vael,constructo,318,53,20,8,215
+21,Ruinas de Vael,planta,307,56,19,11,216
+21,Ruinas de Vael,espectro,295,58,19,14,217
+21,Ruinas de Vael,dragón menor,283,60,19,17,218
+21,Ruinas de Vael,aberración,272,63,18,8,219
+21,Costa Amarga,bestia,292,58,19,17,210
+21,Costa Amarga,humanoide,280,61,18,8,211
+21,Costa Amarga,no-muerto,269,63,18,11,212
+21,Costa Amarga,insecto,318,53,20,14,213
+21,Costa Amarga,elemental,307,56,19,17,214
+21,Costa Amarga,constructo,295,58,19,8,215
+21,Costa Amarga,planta,283,60,19,11,216
+21,Costa Amarga,espectro,272,63,18,14,217
+21,Costa Amarga,dragón menor,321,53,20,17,218
+21,Costa Amarga,aberración,310,55,19,8,219
+21,Cumbre Helada,bestia,269,63,18,17,210
+21,Cumbre Helada,humanoide,318,53,20,8,211
+21,Cumbre Helada,no-muerto,307,56,19,11,212
+21,Cumbre Helada,insecto,295,58,19,14,213
+21,Cumbre Helada,elemental,283,60,19,17,214
+21,Cumbre Helada,constructo,272,63,18,8,215
+21,Cumbre Helada,planta,321,53,20,11,216
+21,Cumbre Helada,espectro,310,55,19,14,217
+21,Cumbre Helada,dragón menor,298,57,19,17,218
+21,Cumbre Helada,aberración,286,60,19,8,219
+22,Bosque Quemado,bestia,295,63,19,18,220
+22,Bosque Quemado,humanoide,283,65,19,9,221
+22,Bosque Quemado,no-muerto,334,55,21,12,222
+22,Bosque Quemado,insecto,322,57,20,15,223
+22,Bosque Quemado,elemental,310,60,20,18,224
+22,Bosque Quemado,constructo,298,62,19,9,225
+22,Bosque Quemado,planta,286,65,19,12,226
+22,Bosque Quemado,espectro,274,67,19,15,227
+22,Bosque Quemado,dragón menor,325,57,20,18,228
+22,Bosque Quemado,aberración,313,59,20,9,229
+22,Minas de Hollín,bestia,334,55,21,18,220
+22,Minas de Hollín,humanoide,322,57,20,9,221
+22,Minas de Hollín,no-muerto,310,60,20,12,222
+22,Minas de Hollín,insecto,298,62,19,15,223
+22,Minas de Hollín,elemental,286,65,19,18,224
+22,Minas de Hollín,constructo,274,67,19,9,225
+22,Minas de Hollín,planta,325,57,20,12,226
+22,Minas de Hollín,espectro,313,59,20,15,227
+22,Minas de Hollín,dragón menor,301,62,20,18,228
+22,Minas de Hollín,aberración,289,64,19,9,229
+22,Pantano Gris,bestia,310,60,20,18,220
+22,Pantano Gris,humanoide,298,62,19,9,221
+22,Pantano Gris,no-muerto,286,65,19,12,222
+22,Pantano Gris,insecto,274,67,19,15,223
+22,Pantano Gris,elemental,325,57,20,18,224
+22,Pantano Gris,constructo,313,59,20,9,225
+22,Pantano Gris,planta,301,62,20,12,226
+22,Pantano Gris,espectro,289,64,19,15,227
+22,Pantano Gris,dragón menor,277,66,19,18,228
+22,Pantano Gris,aberración,328,56,20,9,229
+22,Ruinas de Vael,bestia,286,65,19,18,220
+22,Ruinas de Vael,humanoide,274,67,19,9,221
+22,Ruinas de Vael,no-muerto,325,57,20,12,222
+22,Ruinas de Vael,insecto,313,59,20,15,223
+22,Ruinas de Vael,elemental,301,62,20,18,224
+22,Ruinas de Vael,constructo,289,64,19,9,225
+22,Ruinas de Vael,planta,277,66,19,12,226
+22,Ruinas de Vael,espectro,328,56,20,15,227
+22,Ruinas de Vael,dragón menor,316,59,20,18,228
+22,Ruinas de Vael,aberración,304,61,20,9,229
+22,Costa Amarga,bestia,325,57,20,18,220
+22,Costa Amarga,humanoide,313,59,20,9,221
+22,Costa Amarga,no-muerto,301,62,20,12,222
+22,Costa Amarga,insecto,289,64,19,15,223
+22,Costa Amarga,elemental,277,66,19,18,224
+22,Costa Amarga,constructo,328,56,20,9,225
+22,Costa Amarga,planta,316,59,20,12,226
+22,Costa Amarga,espectro,304,61,20,15,227
+22,Costa Amarga,dragón menor,292,63,19,18,228
+22,Costa Amarga,aberración,280,66,19,9,229
+22,Cumbre Helada,bestia,301,62,20,18,220
+22,Cumbre Helada,humanoide,289,64,19,9,221
+22,Cumbre Helada,no-muerto,277,66,19,12,222
+22,Cumbre Helada,insecto,328,56,20,15,223
+22,Cumbre Helada,elemental,316,59,20,18,224
+22,Cumbre Helada,constructo,304,61,20,9,225
+22,Cumbre Helada,planta,292,63,19,12,226
+22,Cumbre Helada,espectro,280,66,19,15,227
+22,Cumbre Helada,dragón menor,331,56,20,18,228
+22,Cumbre Helada,aberración,319,58,20,9,229
+23,Bosque Quemado,bestia,329,61,21,19,230
+23,Bosque Quemado,humanoide,316,64,20,10,231
+23,Bosque Quemado,no-muerto,303,66,20,13,232
+23,Bosque Quemado,insecto,291,69,20,16,233
+23,Bosque Quemado,elemental,344,58,21,19,234
+23,Bosque Quemado,constructo,332,60,21,10,235
+23,Bosque Quemado,planta,319,63,21,13,236
+23,Bosque Quemado,espectro,307,65,20,16,237
+23,Bosque Quemado,dragón menor,294,68,20,19,238
+23,Bosque Quemado,aberración,348,57,21,10,239
+23,Minas de Hollín,bestia,303,66,20,19,230
+23,Minas de Hollín,humanoide,291,69,20,10,231
+23,Minas de Hollín,no-muerto,344,58,21,13,232
+23,Minas de Hollín,insecto,332,60,21,16,233
+23,Minas de Hollín,elemental,319,63,21,19,234
+23,Minas de Hollín,constructo,307,65,20,10,235
+23,Minas de Hollín,planta,294,68,20,13,236
+23,Minas de Hollín,espectro,348,57,21,16,237
+23,Minas de Hollín,dragón menor,335,60,21,19,238
+23,Minas de Hollín,aberración,322,62,21,10,239
+23,Pantano Gris,bestia,344,58,21,19,230
+23,Pantano Gris,humanoide,332,60,21,10,231
+23,Pantano Gris,no-muerto,319,63,21,13,232
+23,Pantano Gris,insecto,307,65,20,16,233
+23,Pantano Gris,elemental,294,68,20,19,234
+23,Pantano Gris,constructo,348,57,21,10,235
+23,Pantano Gris,planta,335,60,21,13,236
+23,Pantano Gris,espectro,322,62,21,16,237
+23,Pantano Gris,dragón menor,310,65,20,19,238
+23,Pantano Gris,aberración,297,67,20,10,239
+23,Ruinas de Vael,bestia,319,63,21,19,230
+23,Ruinas de Vael,humanoide,307,65,20,10,231
+23,Ruinas de Vael,no-muerto,294,68,20,13,232
+23,Ruinas de Vael,insecto,348,57,21,16,233
+23,Ruinas de Vael,elemental,335,60,21,19,234
+23,Ruinas de Vael,constructo,322,62,21,10,235
+23,Ruinas de Vael,planta,310,65,20,13,236
+23,Ruinas de Vael,espectro,297,67,20,16,237
+23,Ruinas de Vael,dragón menor,284,70,19,19,238
+23,Ruinas de Vael,aberración,338,59,21,10,239
+23,Costa Amarga,bestia,294,68,20,19,230
+23,Costa Amarga,humanoide,348,57,21,10,231
+23,Costa Amarga,no-muerto,335,60,21,13,232
+23,Costa Amarga,insecto,322,62,21,16,233
+23,Costa Amarga,elemental,310,65,20,19,234
+23,Costa Amarga,constructo,297,67,20,10,235
+23,Costa Amarga,planta,284,70,19,13,236
+23,Costa Amarga,espectro,338,59,21,16,237
+23,Costa Amarga,dragón menor,325,62,21,19,238
+23,Costa Amarga,aberración,313,64,20,10,239
+23,Cumbre Helada,bestia,335,60,21,19,230
+23,Cumbre Helada,humanoide,322,62,21,10,231
+23,Cumbre Helada,no-muerto,310,65,20,13,232
+23,Cumbre Helada,insecto,297,67,20,16,233
+23,Cumbre Helada,elemental,284,70,19,19,234
+23,Cumbre Helada,constructo,338,59,21,10,235
+23,Cumbre Helada,planta,325,62,21,13,236
+23,Cumbre Helada,espectro,313,64,20,16,237
+23,Cumbre Helada,dragón menor,300,67,20,19,238
+23,Cumbre Helada,aberración,288,69,19,10,239
+24,Bosque Quemado,bestia,295,73,20,8,240
+24,Bosque Quemado,humanoide,351,61,22,11,241
+24,Bosque Quemado,no-muerto,338,64,22,14,242
+24,Bosque Quemado,insecto,325,67,21,17,243
+24,Bosque Quemado,elemental,312,69,21,8,244
+24,Bosque Quemado,constructo,298,72,20,11,245
+24,Bosque Quemado,planta,354,61,22,14,246
+24,Bosque Quemado,espectro,341,63,22,17,247
+24,Bosque Quemado,dragón menor,328,66,21,8,248
+24,Bosque Quemado,aberración,315,69,21,11,249
+24,Minas de Hollín,bestia,338,64,22,8,240
+24,Minas de Hollín,humanoide,325,67,21,11,241
+24,Minas de Hollín,no-muerto,312,69,21,14,242
+24,Minas de Hollín,insecto,298,72,20,17,243
+24,Minas de Hollín,elemental,354,61,22,8,244
+24,Minas de Hollín,constructo,341,63,22,11,245
+24,Minas de Hollín,planta,328,66,21,14,246
+24,Minas de Hollín,espectro,315,69,21,17,247
+24,Minas de Hollín,dragón menor,302,71,20,8,248
+24,Minas de Hollín,aberración,358,60,22,11,249
+24,Pantano Gris,bestia,312,69,21,8,240
+24,Pantano Gris,humanoide,298,72,20,11,241
+24,Pantano Gris,no-muerto,354,61,22,14,242
+24,Pantano Gris,insecto,341,63,22,17,243
+24,Pantano Gris,elemental,328,66,21,8,244
+24,Pantano Gris,constructo,315,69,21,11,245
+24,Pantano Gris,planta,302,71,20,14,246
+24,Pantano Gris,espectro,358,60,22,17,247
+24,Pantano Gris,dragón menor,344,63,22,8,248
+24,Pantano Gris,aberración,331,65,21,11,249
+24,Ruinas de Vael,bestia,354,61,22,8,240
+24,Ruinas de Vael,humanoide,341,63,22,11,241
+24,Ruinas de Vael,no-muerto,328,66,21,14,242
+24,Ruinas de Vael,insecto,315,69,21,17,243
+24,Ruinas de Vael,elemental,302,71,20,8,244
+24,Ruinas de Vael,constructo,358,60,22,11,245
+24,Ruinas de Vael,planta,344,63,22,14,246
+24,Ruinas de Vael,espectro,331,65,21,17,247
+24,Ruinas de Vael,dragón menor,318,68,21,8,248
+24,Ruinas de Vael,aberración,305,71,20,11,249
+24,Costa Amarga,bestia,328,66,21,8,240
+24,Costa Amarga,humanoide,315,69,21,11,241
+24,Costa Amarga,no-muerto,302,71,20,14,242
+24,Costa Amarga,insecto,358,60,22,17,243
+24,Costa Amarga,elemental,344,63,22,8,244
+24,Costa Amarga,constructo,331,65,21,11,245
+24,Costa Amarga,planta,318,68,21,14,246
+24,Costa Amarga,espectro,305,71,20,17,247
+24,Costa Amarga,dragón menor,361,59,22,8,248
+24,Costa Amarga,aberración,348,62,22,11,249
+24,Cumbre Helada,bestia,302,71,20,8,240
+24,Cumbre Helada,humanoide,358,60,22,11,241
+24,Cumbre Helada,no-muerto,344,63,22,14,242
+24,Cumbre Helada,insecto,331,65,21,17,243
+24,Cumbre Helada,elemental,318,68,21,8,244
+24,Cumbre Helada,constructo,305,71,20,11,245
+24,Cumbre Helada,planta,361,59,22,14,246
+24,Cumbre Helada,espectro,348,62,22,17,247
+24,Cumbre Helada,dragón menor,335,65,21,8,248
+24,Cumbre Helada,aberración,321,67,21,11,249
+25,Bosque Quemado,bestia,330,71,22,9,250
+25,Bosque Quemado,humanoide,316,73,21,12,251
+25,Bosque Quemado,no-muerto,374,62,23,15,252
+25,Bosque Quemado,insecto,360,64,23,18,253
+25,Bosque Quemado,elemental,347,67,22,9,254
+25,Bosque Quemado,constructo,333,70,22,12,255
+25,Bosque Quemado,planta,320,73,21,15,256
+25,Bosque Quemado,espectro,306,75,21,18,257
+25,Bosque Quemado,dragón menor,364,64,23,9,258
+25,Bosque Quemado,aberración,350,66,22,12,259
+25,Minas de Hollín,bestia,374,62,23,9,250
+25,Minas de Hollín,humanoide,360,64,23,12,251
+25,Minas de Hollín,no-muerto,347,67,22,15,252
+25,Minas de Hollín,insecto,333,70,22,18,253
+25,Minas de Hollín,elemental,320,73,21,9,254
+25,Minas de Hollín,constructo,306,75,21,12,255
+25,Minas de Hollín,planta,364,64,23,15,256
+25,Minas de Hollín,espectro,350,66,22,18,257
+25,Minas de Hollín,dragón menor,337,69,22,9,258
+25,Minas de Hollín,aberración,323,72,21,12,259
+25,Pantano Gris,bestia,347,67,22,9,250
+25,Pantano Gris,humanoide,333,70,22,12,251
+25,Pantano Gris,no-muerto,320,73,21,15,252
+25,Pantano Gris,insecto,306,75,21,18,253
+25,Pantano Gris,elemental,364,64,23,9,254
+25,Pantano Gris,constructo,350,66,22,12,255
+25,Pantano Gris,planta,337,69,22,15,256
+25,Pantano Gris,espectro,323,72,21,18,257
+25,Pantano Gris,dragón menor,309,75,21,9,258
+25,Pantano Gris,aberración,367,63,23,12,259
+25,Ruinas de Vael,bestia,320,73,21,9,250
+25,Ruinas de Vael,humanoide,306,75,21,12,251
+25,Ruinas de Vael,no-muerto,364,64,23,15,252
+25,Ruinas de Vael,insecto,350,66,22,18,253
+25,Ruinas de Vael,elemental,337,69,22,9,254
+25,Ruinas de Vael,constructo,323,72,21,12,255
+25,Ruinas de Vael,planta,309,75,21,15,256
+25,Ruinas de Vael,espectro,367,63,23,18,257
+25,Ruinas de Vael,dragón menor,354,66,22,9,258
+25,Ruinas de Vael,aberración,340,68,22,12,259
+25,Costa Amarga,bestia,364,64,23,9,250
+25,Costa Amarga,humanoide,350,66,22,12,251
+25,Costa Amarga,no-muerto,337,69,22,15,252
+25,Costa Amarga,insecto,323,72,21,18,253
+25,Costa Amarga,elemental,309,75,21,9,254
+25,Costa Amarga,constructo,367,63,23,12,255
+25,Costa Amarga,planta,354,66,22,15,256
+25,Costa Amarga,espectro,340,68,22,18,257
+25,Costa Amarga,dragón menor,326,71,22,9,258
+25,Costa Amarga,aberración,313,74,21,12,259
+25,Cumbre Helada,bestia,337,69,22,9,250
+25,Cumbre Helada,humanoide,323,72,21,12,251
+25,Cumbre Helada,no-muerto,309,75,21,15,252
+25,Cumbre Helada,insecto,367,63,23,18,253
+25,Cumbre Helada,elemental,354,66,22,9,254
+25,Cumbre Helada,constructo,340,68,22,12,255
+25,Cumbre Helada,planta,326,71,22,15,256
+25,Cumbre Helada,espectro,313,74,21,18,257
+25,Cumbre Helada,dragón menor,371,62,23,9,258
+25,Cumbre Helada,aberración,357,65,23,12,259
+26,Bosque Quemado,bestia,366,68,23,10,260
+26,Bosque Quemado,humanoide,352,71,23,13,261
+26,Bosque Quemado,no-muerto,338,74,22,16,262
+26,Bosque Quemado,insecto,324,77,22,19,263
+26,Bosque Quemado,elemental,384,65,24,10,264
+26,Bosque Quemado,constructo,370,67,23,13,265
+26,Bosque Quemado,planta,356,70,23,16,266
+26,Bosque Quemado,espectro,341,73,22,19,267
+26,Bosque Quemado,dragón menor,327,76,22,10,268
+26,Bosque Quemado,aberración,387,64,24,13,269
+26,Minas de Hollín,bestia,338,74,22,10,260
+26,Minas de Hollín,humanoide,324,77,22,13,261
+26,Minas de Hollín,no-muerto,384,65,24,16,262
+26,Minas de Hollín,insecto,370,67,23,19,263
+26,Minas de Hollín,elemental,356,70,23,10,264
+26,Minas de Hollín,constructo,341,73,22,13,265
+26,Minas de Hollín,planta,327,76,22,16,266
+26,Minas de Hollín,espectro,387,64,24,19,267
+26,Minas de Hollín,dragón menor,373,67,23,10,268
+26,Minas de Hollín,aberración,359,70,23,13,269
+26,Pantano Gris,bestia,384,65,24,10,260
+26,Pantano Gris,humanoide,370,67,23,13,261
+26,Pantano Gris,no-muerto,356,70,23,16,262
+26,Pantano Gris,insecto,341,73,22,19,263
+26,Pantano Gris,elemental,327,76,22,10,264
+26,Pantano Gris,constructo,387,64,24,13,265
+26,Pantano Gris,planta,373,67,23,16,266
+26,Pantano Gris,espectro,359,70,23,19,267
+26,Pantano Gris,dragón menor,345,72,23,10,268
+26,Pantano Gris,aberración,331,75,22,13,269
+26,Ruinas de Vael,bestia,356,70,23,10,260
+26,Ruinas de Vael,humanoide,341,73,22,13,261
+26,Ruinas de Vael,no-muerto,327,76,22,16,262
+26,Ruinas de Vael,insecto,387,64,24,19,263
+26,Ruinas de Vael,elemental,373,67,23,10,264
+26,Ruinas de Vael,constructo,359,70,23,13,265
+26,Ruinas de Vael,planta,345,72,23,16,266
+26,Ruinas de Vael,espectro,331,75,22,19,267
+26,Ruinas de Vael,dragón menor,317,78,22,10,268
+26,Ruinas de Vael,aberración,377,66,24,13,269
+26,Costa Amarga,bestia,327,76,22,10,260
+26,Costa Amarga,humanoide,387,64,24,13,261
+26,Costa Amarga,no-muerto,373,67,23,16,262
+26,Costa Amarga,insecto,359,70,23,19,263
+26,Costa Amarga,elemental,345,72,23,10,264
+26,Costa Amarga,constructo,331,75,22,13,265
+26,Costa Amarga,planta,317,78,22,16,266
+26,Costa Amarga,espectro,377,66,24,19,267
+26,Costa Amarga,dragón menor,363,69,23,10,268
+26,Costa Amarga,aberración,348,72,23,13,269
+26,Cumbre Helada,bestia,373,67,23,10,260
+26,Cumbre Helada,humanoide,359,70,23,13,261
+26,Cumbre Helada,no-muerto,345,72,23,16,262
+26,Cumbre Helada,insecto,331,75,22,19,263
+26,Cumbre Helada,elemental,317,78,22,10,264
+26,Cumbre Helada,constructo,377,66,24,13,265
+26,Cumbre Helada,planta,363,69,23,16,266
+26,Cumbre Helada,espectro,348,72,23,19,267
+26,Cumbre Helada,dragón menor,334,75,22,10,268
+26,Cumbre Helada,aberración,320,77,22,13,269
+27,Bosque Quemado,bestia,328,81,22,11,270
+27,Bosque Quemado,humanoide,389,68,24,14,271
+27,Bosque Quemado,no-muerto,375,71,24,17,272
+27,Bosque Quemado,insecto,360,74,23,8,273
+27,Bosque Quemado,elemental,346,77,23,11,274
+27,Bosque Quemado,constructo,331,80,23,14,275
+27,Bosque Quemado,planta,393,68,25,17,276
+27,Bosque Quemado,espectro,379,71,24,8,277
+27,Bosque Quemado,dragón menor,364,74,24,11,278
+27,Bosque Quemado,aberración,349,76,23,14,279
+27,Minas de Hollín,bestia,375,71,24,11,270
+27,Minas de Hollín,humanoide,360,74,23,14,271
+27,Minas de Hollín,no-muerto,346,77,23,17,272
+27,Minas de Hollín,insecto,331,80,23,8,273
+27,Minas de Hollín,elemental,393,68,25,11,274
+27,Minas de Hollín,constructo,379,71,24,14,275
+27,Minas de Hollín,planta,364,74,24,17,276
+27,Minas de Hollín,espectro,349,76,23,8,277
+27,Minas de Hollín,dragón menor,335,79,23,11,278
+27,Minas de Hollín,aberración,397,67,25,14,279
+27,Pantano Gris,bestia,346,77,23,11,270
+27,Pantano Gris,humanoide,331,80,23,14,271
+27,Pantano Gris,no-muerto,393,68,25,17,272
+27,Pantano Gris,insecto,379,71,24,8,273
+27,Pantano Gris,elemental,364,74,24,11,274
+27,Pantano Gris,constructo,349,76,23,14,275
+27,Pantano Gris,planta,335,79,23,17,276
+27,Pantano Gris,espectro,397,67,25,8,277
+27,Pantano Gris,dragón menor,382,70,24,11,278
+27,Pantano Gris,aberración,368,73,24,14,279
+27,Ruinas de Vael,bestia,393,68,25,11,270
+27,Ruinas de Vael,humanoide,379,71,24,14,271
+27,Ruinas de Vael,no-muerto,364,74,24,17,272
+27,Ruinas de Vael,insecto,349,76,23,8,273
+27,Ruinas de Vael,elemental,335,79,23,11,274
+27,Ruinas de Vael,constructo,397,67,25,14,275
+27,Ruinas de Vael,planta,382,70,24,17,276
+27,Ruinas de Vael,espectro,368,73,24,8,277
+27,Ruinas de Vael,dragón menor,353,76,23,11,278
+27,Ruinas de Vael,aberración,339,79,23,14,279
+27,Costa Amarga,bestia,364,74,24,11,270
+27,Costa Amarga,humanoide,349,76,23,14,271
+27,Costa Amarga,no-muerto,335,79,23,17,272
+27,Costa Amarga,insecto,397,67,25,8,273
+27,Costa Amarga,elemental,382,70,24,11,274
+27,Costa Amarga,constructo,368,73,24,14,275
+27,Costa Amarga,planta,353,76,23,17,276
+27,Costa Amarga,espectro,339,79,23,8,277
+27,Costa Amarga,dragón menor,400,66,25,11,278
+27,Costa Amarga,aberración,386,69,24,14,279
+27,Cumbre Helada,bestia,335,79,23,11,270
+27,Cumbre Helada,humanoide,397,67,25,14,271
+27,Cumbre Helada,no-muerto,382,70,24,17,272
+27,Cumbre Helada,insecto,368,73,24,8,273
+27,Cumbre Helada,elemental,353,76,23,11,274
+27,Cumbre Helada,constructo,339,79,23,14,275
+27,Cumbre Helada,planta,400,66,25,17,276
+27,Cumbre Helada,espectro,386,69,24,8,277
+27,Cumbre Helada,dragón menor,371,72,24,11,278
+27,Cumbre Helada,aberración,357,75,23,14,279
+28,Bosque Quemado,bestia,365,78,24,12,280
+28,Bosque Quemado,humanoide,350,81,24,15,281
+28,Bosque Quemado,no-muerto,414,68,26,18,282
+28,Bosque Quemado,insecto,399,71,25,9,283
+28,Bosque Quemado,elemental,384,74,25,12,284
+28,Bosque Quemado,constructo,368,78,24,15,285
+28,Bosque Quemado,planta,353,81,24,18,286
+28,Bosque Quemado,espectro,338,84,23,9,287
+28,Bosque Quemado,dragón menor,402,71,25,12,288
+28,Bosque Quemado,aberración,387,74,25,15,289
+28,Minas de Hollín,bestia,414,68,26,12,280
+28,Minas de Hollín,humanoide,399,71,25,15,281
+28,Minas de Hollín,no-muerto,384,74,25,18,282
+28,Minas de Hollín,insecto,368,78,24,9,283
+28,Minas de Hollín,elemental,353,81,24,12,284
+28,Minas de Hollín,constructo,338,84,23,15,285
+28,Minas de Hollín,planta,402,71,25,18,286
+28,Minas de Hollín,espectro,387,74,25,9,287
+28,Minas de Hollín,dragón menor,372,77,24,12,288
+28,Minas de Hollín,aberración,357,80,24,15,289
+28,Pantano Gris,bestia,384,74,25,12,280
+28,Pantano Gris,humanoide,368,78,24,15,281
+28,Pantano Gris,no-muerto,353,81,24,18,282
+28,Pantano Gris,insecto,338,84,23,9,283
+28,Pantano Gris,elemental,402,71,25,12,284
+28,Pantano Gris,constructo,387,74,25,15,285
+28,Pantano Gris,planta,372,77,24,18,286
+28,Pantano Gris,espectro,357,80,24,9,287
+28,Pantano Gris,dragón menor,342,83,23,12,288
+28,Pantano Gris,aberración,406,70,25,15,289
+28,Ruinas de Vael,bestia,353,81,24,12,280
+28,Ruinas de Vael,humanoide,338,84,23,15,281
+28,Ruinas de Vael,no-muerto,402,71,25,18,282
+28,Ruinas de Vael,insecto,387,74,25,9,283
+28,Ruinas de Vael,elemental,372,77,24,12,284
+28,Ruinas de Vael,constructo,357,80,24,15,285
+28,Ruinas de Vael,planta,342,83,23,18,286
+28,Ruinas de Vael,espectro,406,70,25,9,287
+28,Ruinas de Vael,dragón menor,391,73,25,12,288
+28,Ruinas de Vael,aberración,376,76,24,15,289
+28,Costa Amarga,bestia,402,71,25,12,280
+28,Costa Amarga,humanoide,387,74,25,15,281
+28,Costa Amarga,no-muerto,372,77,24,18,282
+28,Costa Amarga,insecto,357,80,24,9,283
+28,Costa Amarga,elemental,342,83,23,12,284
+28,Costa Amarga,constructo,406,70,25,15,285
+28,Costa Amarga,planta,391,73,25,18,286
+28,Costa Amarga,espectro,376,76,24,9,287
+28,Costa Amarga,dragón menor,361,79,24,12,288
+28,Costa Amarga,aberración,346,82,23,15,289
+28,Cumbre Helada,bestia,372,77,24,12,280
+28,Cumbre Helada,humanoide,357,80,24,15,281
+28,Cumbre Helada,no-muerto,342,83,23,18,282
+28,Cumbre Helada,insecto,406,70,25,9,283
+28,Cumbre Helada,elemental,391,73,25,12,284
+28,Cumbre Helada,constructo,376,76,24,15,285
+28,Cumbre Helada,planta,361,79,24,18,286
+28,Cumbre Helada,espectro,346,82,23,9,287
+28,Cumbre Helada,dragón menor,410,69,25,12,288
+28,Cumbre Helada,aberración,395,72,25,15,289
+29,Bosque Quemado,bestia,404,75,26,13,290
+29,Bosque Quemado,humanoide,388,78,25,16,291
+29,Bosque Quemado,no-muerto,372,82,25,19,292
+29,Bosque Quemado,insecto,357,85,24,10,293
+29,Bosque Quemado,elemental,423,71,26,13,294
+29,Bosque Quemado,constructo,407,75,26,16,295
+29,Bosque Quemado,planta,392,78,25,19,296
+29,Bosque Quemado,espectro,376,81,25,10,297
+29,Bosque Quemado,dragón menor,361,84,24,13,298
+29,Bosque Quemado,aberración,427,71,26,16,299
+29,Minas de Hollín,bestia,372,82,25,13,290
+29,Minas de Hollín,humanoide,357,85,24,16,291
+29,Minas de Hollín,no-muerto,423,71,26,19,292
+29,Minas de Hollín,insecto,407,75,26,10,293
+29,Minas de Hollín,elemental,392,78,25,13,294
+29,Minas de Hollín,constructo,376,81,25,16,295
+29,Minas de Hollín,planta,361,84,24,19,296
+29,Minas de Hollín,espectro,427,71,26,10,297
+29,Minas de Hollín,dragón menor,411,74,26,13,298
+29,Minas de Hollín,aberración,396,77,25,16,299
+29,Pantano Gris,bestia,423,71,26,13,290
+29,Pantano Gris,humanoide,407,75,26,16,291
+29,Pantano Gris,no-muerto,392,78,25,19,292
+29,Pantano Gris,insecto,376,81,25,10,293
+29,Pantano Gris,elemental,361,84,24,13,294
+29,Pantano Gris,constructo,427,71,26,16,295
+29,Pantano Gris,planta,411,74,26,19,296
+29,Pantano Gris,espectro,396,77,25,10,297
+29,Pantano Gris,dragón menor,380,80,25,13,298
+29,Pantano Gris,aberración,365,83,24,16,299
+29,Ruinas de Vael,bestia,392,78,25,13,290
+29,Ruinas de Vael,humanoide,376,81,25,16,291
+29,Ruinas de Vael,no-muerto,361,84,24,19,292
+29,Ruinas de Vael,insecto,427,71,26,10,293
+29,Ruinas de Vael,elemental,411,74,26,13,294
+29,Ruinas de Vael,constructo,396,77,25,16,295
+29,Ruinas de Vael,planta,380,80,25,19,296
+29,Ruinas de Vael,espectro,365,83,24,10,297
+29,Ruinas de Vael,dragón menor,349,86,24,13,298
+29,Ruinas de Vael,aberración,415,73,26,16,299
+29,Costa Amarga,bestia,361,84,24,13,290
+29,Costa Amarga,humanoide,427,71,26,16,291
+29,Costa Amarga,no-muerto,411,74,26,19,292
+29,Costa Amarga,insecto,396,77,25,10,293
+29,Costa Amarga,elemental,380,80,25,13,294
+29,Costa Amarga,constructo,365,83,24,16,295
+29,Costa Amarga,planta,349,86,24,19,296
+29,Costa Amarga,espectro,415,73,26,10,297
+29,Costa Amarga,dragón menor,400,76,26,13,298
+29,Costa Amarga,aberración,384,79,25,16,299
+29,Cumbre Helada,bestia,411,74,26,13,290
+29,Cumbre Helada,humanoide,396,77,25,16,291
+29,Cumbre Helada,no-muerto,380,80,25,19,292
+29,Cumbre Helada,insecto,365,83,24,10,293
+29,Cumbre Helada,elemental,349,86,24,13,294
+29,Cumbre Helada,constructo,415,73,26,16,295
+29,Cumbre Helada,planta,400,76,26,19,296
+29,Cumbre Helada,espectro,384,79,25,10,297
+29,Cumbre Helada,dragón menor,369,82,25,13,298
+29,Cumbre Helada,aberración,353,86,24,16,299
+30,Bosque Quemado,bestia,360,89,25,14,300
+30,Bosque Quemado,humanoide,428,75,27,17,301
+30,Bosque Quemado,no-muerto,412,79,26,8,302
+30,Bosque Quemado,insecto,396,82,26,11,303
+30,Bosque Quemado,elemental,380,85,25,14,304
+30,Bosque Quemado,constructo,364,88,25,17,305
+30,Bosque Quemado,planta,432,75,27,8,306
+30,Bosque Quemado,espectro,416,78,27,11,307
+30,Bosque Quemado,dragón menor,400,81,26,14,308
+30,Bosque Quemado,aberración,384,84,25,17,309
+30,Minas de Hollín,bestia,412,79,26,14,300
+30,Minas de Hollín,humanoide,396,82,26,17,301
+30,Minas de Hollín,no-muerto,380,85,25,8,302
+30,Minas de Hollín,insecto,364,88,25,11,303
+30,Minas de Hollín,elemental,432,75,27,14,304
+30,Minas de Hollín,constructo,416,78,27,17,305
+30,Minas de Hollín,planta,400,81,26,8,306
+30,Minas de Hollín,espectro,384,84,25,11,307
+30,Minas de Hollín,dragón menor,368,87,25,14,308
+30,Minas de Hollín,aberración,436,74,27,17,309
+30,Pantano Gris,bestia,380,85,25,14,300
+30,Pantano Gris,humanoide,364,88,25,17,301
+30,Pantano Gris,no-muerto,432,75,27,8,302
+30,Pantano Gris,insecto,416,78,27,11,303
+30,Pantano Gris,elemental,400,81,26,14,304
+30,Pantano Gris,constructo,384,84,25,17,305
+30,Pantano Gris,planta,368,87,25,8,306
+30,Pantano Gris,espectro,436,74,27,11,307
+30,Pantano Gris,dragón menor,420,77,27,14,308
+30,Pantano Gris,aberración,404,80,26,17,309
+30,Ruinas de Vael,bestia,432,75,27,14,300
+30,Ruinas de Vael,humanoide,416,78,27,17,301
+30,Ruinas de Vael,no-muerto,400,81,26,8,302
+30,Ruinas de Vael,insecto,384,84,25,11,303
+30,Ruinas de Vael,elemental,368,87,25,14,304
+30,Ruinas de Vael,constructo,436,74,27,17,305
+30,Ruinas de Vael,planta,420,77,27,8,306
+30,Ruinas de Vael,espectro,404,80,26,11,307
+30,Ruinas de Vael,dragón menor,388,83,26,14,308
+30,Ruinas de Vael,aberración,372,87,25,17,309
+30,Costa Amarga,bestia,400,81,26,14,300
+30,Costa Amarga,humanoide,384,84,25,17,301
+30,Costa Amarga,no-muerto,368,87,25,8,302
+30,Costa Amarga,insecto,436,74,27,11,303
+30,Costa Amarga,elemental,420,77,27,14,304
+30,Costa Amarga,constructo,404,80,26,17,305
+30,Costa Amarga,planta,388,83,26,8,306
+30,Costa Amarga,espectro,372,87,25,11,307
+30,Costa Amarga,dragón menor,440,73,27,14,308
+30,Costa Amarga,aberración,424,76,27,17,309
+30,Cumbre Helada,bestia,368,87,25,14,300
+30,Cumbre Helada,humanoide,436,74,27,17,301
+30,Cumbre Helada,no-muerto,420,77,27,8,302
+30,Cumbre Helada,insecto,404,80,26,11,303
+30,Cumbre Helada,elemental,388,83,26,14,304
+30,Cumbre Helada,constructo,372,87,25,17,305
+30,Cumbre Helada,planta,440,73,27,8,306
+30,Cumbre Helada,espectro,424,76,27,11,307
+30,Cumbre Helada,dragón menor,408,79,26,14,308
+30,Cumbre Helada,aberración,392,83,26,17,309
+31,Bosque Quemado,bestia,400,86,26,15,310
+31,Bosque Quemado,humanoide,383,89,26,18,311
+31,Bosque Quemado,no-muerto,453,75,28,9,312
+31,Bosque Quemado,insecto,437,78,28,12,313
+31,Bosque Quemado,elemental,420,82,27,15,314
+31,Bosque Quemado,constructo,404,85,27,18,315
+31,Bosque Quemado,planta,387,89,26,9,316
+31,Bosque Quemado,espectro,371,92,25,12,317
+31,Bosque Quemado,dragón menor,441,78,28,15,318
+31,Bosque Quemado,aberración,424,81,27,18,319
+31,Minas de Hollín,bestia,453,75,28,15,310
+31,Minas de Hollín,humanoide,437,78,28,18,311
+31,Minas de Hollín,no-muerto,420,82,27,9,312
+31,Minas de Hollín,insecto,404,85,27,12,313
+31,Minas de Hollín,elemental,387,89,26,15,314
+31,Minas de Hollín,constructo,371,92,25,18,315
+31,Minas de Hollín,planta,441,78,28,9,316
+31,Minas de Hollín,espectro,424,81,27,12,317
+31,Minas de Hollín,dragón menor,408,84,27,15,318
+31,Minas de Hollín,aberración,391,88,26,18,319
+31,Pantano Gris,bestia,420,82,27,15,310
+31,Pantano Gris,humanoide,404,85,27,18,311
+31,Pantano Gris,no-muerto,387,89,26,9,312
+31,Pantano Gris,insecto,371,92,25,12,313
+31,Pantano Gris,elemental,441,78,28,15,314
+31,Pantano Gris,constructo,424,81,27,18,315
+31,Pantano Gris,planta,408,84,27,9,316
+31,Pantano Gris,espectro,391,88,26,12,317
+31,Pantano Gris,dragón menor,375,91,26,15,318
+31,Pantano Gris,aberración,445,77,28,18,319
+31,Ruinas de Vael,bestia,387,89,26,15,310
+31,Ruinas de Vael,humanoide,371,92,25,18,311
+31,Ruinas de Vael,no-muerto,441,78,28,9,312
+31,Ruinas de Vael,insecto,424,81,27,12,313
+31,Ruinas de Vael,elemental,408,84,27,15,314
+31,Ruinas de Vael,constructo,391,88,26,18,315
+31,Ruinas de Vael,planta,375,91,26,9,316
+31,Ruinas de Vael,espectro,445,77,28,12,317
+31,Ruinas de Vael,dragón menor,428,80,27,15,318
+31,Ruinas de Vael,aberración,412,84,27,18,319
+31,Costa Amarga,bestia,441,78,28,15,310
+31,Costa Amarga,humanoide,424,81,27,18,311
+31,Costa Amarga,no-muerto,408,84,27,9,312
+31,Costa Amarga,insecto,391,88,26,12,313
+31,Costa Amarga,elemental,375,91,26,15,314
+31,Costa Amarga,constructo,445,77,28,18,315
+31,Costa Amarga,planta,428,80,27,9,316
+31,Costa Amarga,espectro,412,84,27,12,317
+31,Costa Amarga,dragón menor,396,87,26,15,318
+31,Costa Amarga,aberración,379,90,26,18,319
+31,Cumbre Helada,bestia,408,84,27,15,310
+31,Cumbre Helada,humanoide,391,88,26,18,311
+31,Cumbre Helada,no-muerto,375,91,26,9,312
+31,Cumbre Helada,insecto,445,77,28,12,313
+31,Cumbre Helada,elemental,428,80,27,15,314
+31,Cumbre Helada,constructo,412,84,27,18,315
+31,Cumbre Helada,planta,396,87,26,9,316
+31,Cumbre Helada,espectro,379,90,26,12,317
+31,Cumbre Helada,dragón menor,449,76,28,15,318
+31,Cumbre Helada,aberración,433,79,27,18,319
+32,Bosque Quemado,bestia,441,83,28,16,320
+32,Bosque Quemado,humanoide,424,86,28,19,321
+32,Bosque Quemado,no-muerto,407,89,27,10,322
+32,Bosque Quemado,insecto,390,93,26,13,323
+32,Bosque Quemado,elemental,462,78,29,16,324
+32,Bosque Quemado,constructo,445,82,28,19,325
+32,Bosque Quemado,planta,428,85,28,10,326
+32,Bosque Quemado,espectro,411,89,27,13,327
+32,Bosque Quemado,dragón menor,394,92,27,16,328
+32,Bosque Quemado,aberración,466,77,29,19,329
+32,Minas de Hollín,bestia,407,89,27,16,320
+32,Minas de Hollín,humanoide,390,93,26,19,321
+32,Minas de Hollín,no-muerto,462,78,29,10,322
+32,Minas de Hollín,insecto,445,82,28,13,323
+32,Minas de Hollín,elemental,428,85,28,16,324
+32,Minas de Hollín,constructo,411,89,27,19,325
+32,Minas de Hollín,planta,394,92,27,10,326
+32,Minas de Hollín,espectro,466,77,29,13,327
+32,Minas de Hollín,dragón menor,449,81,28,16,328
+32,Minas de Hollín,aberración,432,84,28,19,329
+32,Pantano Gris,bestia,462,78,29,16,320
+32,Pantano Gris,humanoide,445,82,28,19,321
+32,Pantano Gris,no-muerto,428,85,28,10,322
+32,Pantano Gris,insecto,411,89,27,13,323
+32,Pantano Gris,elemental,394,92,27,16,324
+32,Pantano Gris,constructo,466,77,29,19,325
+32,Pantano Gris,planta,449,81,28,10,326
+32,Pantano Gris,espectro,432,84,28,13,327
+32,Pantano Gris,dragón menor,416,88,27,16,328
+32,Pantano Gris,aberración,399,91,27,19,329
+32,Ruinas de Vael,bestia,428,85,28,16,320
+32,Ruinas de Vael,humanoide,411,89,27,19,321
+32,Ruinas de Vael,no-muerto,394,92,27,10,322
+32,Ruinas de Vael,insecto,466,77,29,13,323
+32,Ruinas de Vael,elemental,449,81,28,16,324
+32,Ruinas de Vael,constructo,432,84,28,19,325
+32,Ruinas de Vael,planta,416,88,27,10,326
+32,Ruinas de Vael,espectro,399,91,27,13,327
+32,Ruinas de Vael,dragón menor,382,95,26,16,328
+32,Ruinas de Vael,aberración,454,80,29,19,329
+32,Costa Amarga,bestia,394,92,27,16,320
+32,Costa Amarga,humanoide,466,77,29,19,321
+32,Costa Amarga,no-muerto,449,81,28,10,322
+32,Costa Amarga,insecto,432,84,28,13,323
+32,Costa Amarga,elemental,416,88,27,16,324
+32,Costa Amarga,constructo,399,91,27,19,325
+32,Costa Amarga,planta,382,95,26,10,326
+32,Costa Amarga,espectro,454,80,29,13,327
+32,Costa Amarga,dragón menor,437,83,28,16,328
+32,Costa Amarga,aberración,420,87,27,19,329
+32,Cumbre Helada,bestia,449,81,28,16,320
+32,Cumbre Helada,humanoide,432,84,28,19,321
+32,Cumbre Helada,no-muerto,416,88,27,10,322
+32,Cumbre Helada,insecto,399,91,27,13,323
+32,Cumbre Helada,elemental,382,95,26,16,324
+32,Cumbre Helada,constructo,454,80,29,19,325
+32,Cumbre Helada,planta,437,83,28,10,326
+32,Cumbre Helada,espectro,420,87,27,13,327
+32,Cumbre Helada,dragón menor,403,90,27,16,328
+32,Cumbre Helada,aberración,386,94,26,19,329
+33,Bosque Quemado,bestia,392,97,27,17,330
+33,Bosque Quemado,humanoide,467,82,29,8,331
+33,Bosque Quemado,no-muerto,449,86,29,11,332
+33,Bosque Quemado,insecto,432,89,28,14,333
+33,Bosque Quemado,elemental,414,93,28,17,334
+33,Bosque Quemado,constructo,397,96,27,8,335
+33,Bosque Quemado,planta,471,81,30,11,336
+33,Bosque Quemado,espectro,453,85,29,14,337
+33,Bosque Quemado,dragón menor,436,88,28,17,338
+33,Bosque Quemado,aberración,419,92,28,8,339
+33,Minas de Hollín,bestia,449,86,29,17,330
+33,Minas de Hollín,humanoide,432,89,28,8,331
+33,Minas de Hollín,no-muerto,414,93,28,11,332
+33,Minas de Hollín,insecto,397,96,27,14,333
+33,Minas de Hollín,elemental,471,81,30,17,334
+33,Minas de Hollín,constructo,453,85,29,8,335
+33,Minas de Hollín,planta,436,88,28,11,336
+33,Minas de Hollín,espectro,419,92,28,14,337
+33,Minas de Hollín,dragón menor,401,96,27,17,338
+33,Minas de Hollín,aberración,475,81,30,8,339
+33,Pantano Gris,bestia,414,93,28,17,330
+33,Pantano Gris,humanoide,397,96,27,8,331
+33,Pantano Gris,no-muerto,471,81,30,11,332
+33,Pantano Gris,insecto,453,85,29,14,333
+33,Pantano Gris,elemental,436,88,28,17,334
+33,Pantano Gris,constructo,419,92,28,8,335
+33,Pantano Gris,planta,401,96,27,11,336
+33,Pantano Gris,espectro,475,81,30,14,337
+33,Pantano Gris,dragón menor,458,84,29,17,338
+33,Pantano Gris,aberración,440,88,29,8,339
+33,Ruinas de Vael,bestia,471,81,30,17,330
+33,Ruinas de Vael,humanoide,453,85,29,8,331
+33,Ruinas de Vael,no-muerto,436,88,28,11,332
+33,Ruinas de Vael,insecto,419,92,28,14,333
+33,Ruinas de Vael,elemental,401,96,27,17,334
+33,Ruinas de Vael,constructo,475,81,30,8,335
+33,Ruinas de Vael,planta,458,84,29,11,336
+33,Ruinas de Vael,espectro,440,88,29,14,337
+33,Ruinas de Vael,dragón menor,423,91,28,17,338
+33,Ruinas de Vael,aberración,405,95,27,8,339
+33,Costa Amarga,bestia,436,88,28,17,330
+33,Costa Amarga,humanoide,419,92,28,8,331
+33,Costa Amarga,no-muerto,401,96,27,11,332
+33,Costa Amarga,insecto,475,81,30,14,333
+33,Costa Amarga,elemental,458,84,29,17,334
+33,Costa Amarga,constructo,440,88,29,8,335
+33,Costa Amarga,planta,423,91,28,11,336
+33,Costa Amarga,espectro,405,95,27,14,337
+33,Costa Amarga,dragón menor,480,80,30,17,338
+33,Costa Amarga,aberración,462,83,29,8,339
+33,Cumbre Helada,bestia,401,96,27,17,330
+33,Cumbre Helada,humanoide,475,81,30,8,331
+33,Cumbre Helada,no-muerto,458,84,29,11,332
+33,Cumbre Helada,insecto,440,88,29,14,333
+33,Cumbre Helada,elemental,423,91,28,17,334
+33,Cumbre Helada,constructo,405,95,27,8,335
+33,Cumbre Helada,planta,480,80,30,11,336
+33,Cumbre Helada,espectro,462,83,29,14,337
+33,Cumbre Helada,dragón menor,445,87,29,17,338
+33,Cumbre Helada,aberración,427,90,28,8,339
+34,Bosque Quemado,bestia,435,94,29,18,340
+34,Bosque Quemado,humanoide,417,97,28,9,341
+34,Bosque Quemado,no-muerto,493,82,31,12,342
+34,Bosque Quemado,insecto,475,86,30,15,343
+34,Bosque Quemado,elemental,457,89,29,18,344
+34,Bosque Quemado,constructo,439,93,29,9,345
+34,Bosque Quemado,planta,421,96,28,12,346
+34,Bosque Quemado,espectro,403,100,28,15,347
+34,Bosque Quemado,dragón menor,479,85,30,18,348
+34,Bosque Quemado,aberración,461,88,30,9,349
+34,Minas de Hollín,bestia,493,82,31,18,340
+34,Minas de Hollín,humanoide,475,86,30,9,341
+34,Minas de Hollín,no-muerto,457,89,29,12,342
+34,Minas de Hollín,insecto,439,93,29,15,343
+34,Minas de Hollín,elemental,421,96,28,18,344
+34,Minas de Hollín,constructo,403,100,28,9,345
+34,Minas de Hollín,planta,479,85,30,12,346
+34,Minas de Hollín,espectro,461,88,30,15,347
+34,Minas de Hollín,dragón menor,444,92,29,18,348
+34,Minas de Hollín,aberración,426,96,28,9,349
+34,Pantano Gris,bestia,457,89,29,18,340
+34,Pantano Gris,humanoide,439,93,29,9,341
+34,Pantano Gris,no-muerto,421,96,28,12,342
+34,Pantano Gris,insecto,403,100,28,15,343
+34,Pantano Gris,elemental,479,85,30,18,344
+34,Pantano Gris,constructo,461,88,30,9,345
+34,Pantano Gris,planta,444,92,29,12,346
+34,Pantano Gris,espectro,426,96,28,15,347
+34,Pantano Gris,dragón menor,408,99,28,18,348
+34,Pantano Gris,aberración,484,84,30,9,349
+34,Ruinas de Vael,bestia,421,96,28,18,340
+34,Ruinas de Vael,humanoide,403,100,28,9,341
+34,Ruinas de Vael,no-muerto,479,85,30,12,342
+34,Ruinas de Vael,insecto,461,88,30,15,343
+34,Ruinas de Vael,elemental,444,92,29,18,344
+34,Ruinas de Vael,constructo,426,96,28,9,345
+34,Ruinas de Vael,planta,408,99,28,12,346
+34,Ruinas de Vael,espectro,484,84,30,15,347
+34,Ruinas de Vael,dragón menor,466,87,30,18,348
+34,Ruinas de Vael,aberración,448,91,29,9,349
+34,Costa Amarga,bestia,479,85,30,18,340
+34,Costa Amarga,humanoide,461,88,30,9,341
+34,Costa Amarga,no-muerto,444,92,29,12,342
+34,Costa Amarga,insecto,426,96,28,15,343
+34,Costa Amarga,elemental,408,99,28,18,344
+34,Costa Amarga,constructo,484,84,30,9,345
+34,Costa Amarga,planta,466,87,30,12,346
+34,Costa Amarga,espectro,448,91,29,15,347
+34,Costa Amarga,dragón menor,430,95,29,18,348
+34,Costa Amarga,aberración,412,98,28,9,349
+34,Cumbre Helada,bestia,444,92,29,18,340
+34,Cumbre Helada,humanoide,426,96,28,9,341
+34,Cumbre Helada,no-muerto,408,99,28,12,342
+34,Cumbre Helada,insecto,484,84,30,15,343
+34,Cumbre Helada,elemental,466,87,30,18,344
+34,Cumbre Helada,constructo,448,91,29,9,345
+34,Cumbre Helada,planta,430,95,29,12,346
+34,Cumbre Helada,espectro,412,98,28,15,347
+34,Cumbre Helada,dragón menor,488,83,31,18,348
+34,Cumbre Helada,aberración,470,86,30,9,349
+35,Bosque Quemado,bestia,478,90,31,19,350
+35,Bosque Quemado,humanoide,460,94,30,10,351
+35,Bosque Quemado,no-muerto,442,97,29,13,352
+35,Bosque Quemado,insecto,423,101,29,16,353
+35,Bosque Quemado,elemental,501,85,31,19,354
+35,Bosque Quemado,constructo,483,89,31,10,355
+35,Bosque Quemado,planta,465,93,30,13,356
+35,Bosque Quemado,espectro,446,96,30,16,357
+35,Bosque Quemado,dragón menor,428,100,29,19,358
+35,Bosque Quemado,aberración,506,84,32,10,359
+35,Minas de Hollín,bestia,442,97,29,19,350
+35,Minas de Hollín,humanoide,423,101,29,10,351
+35,Minas de Hollín,no-muerto,501,85,31,13,352
+35,Minas de Hollín,insecto,483,89,31,16,353
+35,Minas de Hollín,elemental,465,93,30,19,354
+35,Minas de Hollín,constructo,446,96,30,10,355
+35,Minas de Hollín,planta,428,100,29,13,356
+35,Minas de Hollín,espectro,506,84,32,16,357
+35,Minas de Hollín,dragón menor,488,88,31,19,358
+35,Minas de Hollín,aberración,469,92,30,10,359
+35,Pantano Gris,bestia,501,85,31,19,350
+35,Pantano Gris,humanoide,483,89,31,10,351
+35,Pantano Gris,no-muerto,465,93,30,13,352
+35,Pantano Gris,insecto,446,96,30,16,353
+35,Pantano Gris,elemental,428,100,29,19,354
+35,Pantano Gris,constructo,506,84,32,10,355
+35,Pantano Gris,planta,488,88,31,13,356
+35,Pantano Gris,espectro,469,92,30,16,357
+35,Pantano Gris,dragón menor,451,95,30,19,358
+35,Pantano Gris,aberración,432,99,29,10,359
+35,Ruinas de Vael,bestia,465,93,30,19,350
+35,Ruinas de Vael,humanoide,446,96,30,10,351
+35,Ruinas de Vael,no-muerto,428,100,29,13,352
+35,Ruinas de Vael,insecto,506,84,32,16,353
+35,Ruinas de Vael,elemental,488,88,31,19,354
+35,Ruinas de Vael,constructo,469,92,30,10,355
+35,Ruinas de Vael,planta,451,95,30,13,356
+35,Ruinas de Vael,espectro,432,99,29,16,357
+35,Ruinas de Vael,dragón menor,414,103,28,19,358
+35,Ruinas de Vael,aberración,492,87,31,10,359
+35,Costa Amarga,bestia,428,100,29,19,350
+35,Costa Amarga,humanoide,506,84,32,10,351
+35,Costa Amarga,no-muerto,488,88,31,13,352
+35,Costa Amarga,insecto,469,92,30,16,353
+35,Costa Amarga,elemental,451,95,30,19,354
+35,Costa Amarga,constructo,432,99,29,10,355
+35,Costa Amarga,planta,414,103,28,13,356
+35,Costa Amarga,espectro,492,87,31,16,357
+35,Costa Amarga,dragón menor,474,91,30,19,358
+35,Costa Amarga,aberración,455,94,30,10,359
+35,Cumbre Helada,bestia,488,88,31,19,350
+35,Cumbre Helada,humanoide,469,92,30,10,351
+35,Cumbre Helada,no-muerto,451,95,30,13,352
+35,Cumbre Helada,insecto,432,99,29,16,353
+35,Cumbre Helada,elemental,414,103,28,19,354
+35,Cumbre Helada,constructo,492,87,31,10,355
+35,Cumbre Helada,planta,474,91,30,13,356
+35,Cumbre Helada,espectro,455,94,30,16,357
+35,Cumbre Helada,dragón menor,437,98,29,19,358
+35,Cumbre Helada,aberración,419,102,29,10,359
+36,Bosque Quemado,bestia,425,106,29,8,360
+36,Bosque Quemado,humanoide,505,89,32,11,361
+36,Bosque Quemado,no-muerto,486,93,31,14,362
+36,Bosque Quemado,insecto,467,97,31,17,363
+36,Bosque Quemado,elemental,448,101,30,8,364
+36,Bosque Quemado,constructo,430,105,29,11,365
+36,Bosque Quemado,planta,510,88,32,14,366
+36,Bosque Quemado,espectro,491,92,31,17,367
+36,Bosque Quemado,dragón menor,472,96,31,8,368
+36,Bosque Quemado,aberración,453,100,30,11,369
+36,Minas de Hollín,bestia,486,93,31,8,360
+36,Minas de Hollín,humanoide,467,97,31,11,361
+36,Minas de Hollín,no-muerto,448,101,30,14,362
+36,Minas de Hollín,insecto,430,105,29,17,363
+36,Minas de Hollín,elemental,510,88,32,8,364
+36,Minas de Hollín,constructo,491,92,31,11,365
+36,Minas de Hollín,planta,472,96,31,14,366
+36,Minas de Hollín,espectro,453,100,30,17,367
+36,Minas de Hollín,dragón menor,434,104,30,8,368
+36,Minas de Hollín,aberración,514,87,32,11,369
+36,Pantano Gris,bestia,448,101,30,8,360
+36,Pantano Gris,humanoide,430,105,29,11,361
+36,Pantano Gris,no-muerto,510,88,32,14,362
+36,Pantano Gris,insecto,491,92,31,17,363
+36,Pantano Gris,elemental,472,96,31,8,364
+36,Pantano Gris,constructo,453,100,30,11,365
+36,Pantano Gris,planta,434,104,30,14,366
+36,Pantano Gris,espectro,514,87,32,17,367
+36,Pantano Gris,dragón menor,496,91,32,8,368
+36,Pantano Gris,aberración,477,95,31,11,369
+36,Ruinas de Vael,bestia,510,88,32,8,360
+36,Ruinas de Vael,humanoide,491,92,31,11,361
+36,Ruinas de Vael,no-muerto,472,96,31,14,362
+36,Ruinas de Vael,insecto,453,100,30,17,363
+36,Ruinas de Vael,elemental,434,104,30,8,364
+36,Ruinas de Vael,constructo,514,87,32,11,365
+36,Ruinas de Vael,planta,496,91,32,14,366
+36,Ruinas de Vael,espectro,477,95,31,17,367
+36,Ruinas de Vael,dragón menor,458,99,30,8,368
+36,Ruinas de Vael,aberración,439,103,30,11,369
+36,Costa Amarga,bestia,472,96,31,8,360
+36,Costa Amarga,humanoide,453,100,30,11,361
+36,Costa Amarga,no-muerto,434,104,30,14,362
+36,Costa Amarga,insecto,514,87,32,17,363
+36,Costa Amarga,elemental,496,91,32,8,364
+36,Costa Amarga,constructo,477,95,31,11,365
+36,Costa Amarga,planta,458,99,30,14,366
+36,Costa Amarga,espectro,439,103,30,17,367
+36,Costa Amarga,dragón menor,519,86,32,8,368
+36,Costa Amarga,aberración,500,90,32,11,369
+36,Cumbre Helada,bestia,434,104,30,8,360
+36,Cumbre Helada,humanoide,514,87,32,11,361
+36,Cumbre Helada,no-muerto,496,91,32,14,362
+36,Cumbre Helada,insecto,477,95,31,17,363
+36,Cumbre Helada,elemental,458,99,30,8,364
+36,Cumbre Helada,constructo,439,103,30,11,365
+36,Cumbre Helada,planta,519,86,32,14,366
+36,Cumbre Helada,espectro,500,90,32,17,367
+36,Cumbre Helada,dragón menor,481,94,31,8,368
+36,Cumbre Helada,aberración,463,98,30,11,369
+37,Bosque Quemado,bestia,469,101,31,9,370
+37,Bosque Quemado,humanoide,450,105,30,12,371
+37,Bosque Quemado,no-muerto,532,89,33,15,372
+37,Bosque Quemado,insecto,513,93,33,18,373
+37,Bosque Quemado,elemental,494,97,32,9,374
+37,Bosque Quemado,constructo,474,100,31,12,375
+37,Bosque Quemado,planta,455,104,31,15,376
+37,Bosque Quemado,espectro,436,108,30,18,377
+37,Bosque Quemado,dragón menor,518,92,33,9,378
+37,Bosque Quemado,aberración,499,96,32,12,379
+37,Minas de Hollín,bestia,532,89,33,9,370
+37,Minas de Hollín,humanoide,513,93,33,12,371
+37,Minas de Hollín,no-muerto,494,97,32,15,372
+37,Minas de Hollín,insecto,474,100,31,18,373
+37,Minas de Hollín,elemental,455,104,31,9,374
+37,Minas de Hollín,constructo,436,108,30,12,375
+37,Minas de Hollín,planta,518,92,33,15,376
+37,Minas de Hollín,espectro,499,96,32,18,377
+37,Minas de Hollín,dragón menor,479,99,31,9,378
+37,Minas de Hollín,aberración,460,103,31,12,379
+37,Pantano Gris,bestia,494,97,32,9,370
+37,Pantano Gris,humanoide,474,100,31,12,371
+37,Pantano Gris,no-muerto,455,104,31,15,372
+37,Pantano Gris,insecto,436,108,30,18,373
+37,Pantano Gris,elemental,518,92,33,9,374
+37,Pantano Gris,constructo,499,96,32,12,375
+37,Pantano Gris,planta,479,99,31,15,376
+37,Pantano Gris,espectro,460,103,31,18,377
+37,Pantano Gris,dragón menor,440,107,30,9,378
+37,Pantano Gris,aberración,523,91,33,12,379
+37,Ruinas de Vael,bestia,455,104,31,9,370
+37,Ruinas de Vael,humanoide,436,108,30,12,371
+37,Ruinas de Vael,no-muerto,518,92,33,15,372
+37,Ruinas de Vael,insecto,499,96,32,18,373
+37,Ruinas de Vael,elemental,479,99,31,9,374
+37,Ruinas de Vael,constructo,460,103,31,12,375
+37,Ruinas de Vael,planta,440,107,30,15,376
+37,Ruinas de Vael,espectro,523,91,33,18,377
+37,Ruinas de Vael,dragón menor,503,95,32,9,378
+37,Ruinas de Vael,aberración,484,98,32,12,379
+37,Costa Amarga,bestia,518,92,33,9,370
+37,Costa Amarga,humanoide,499,96,32,12,371
+37,Costa Amarga,no-muerto,479,99,31,15,372
+37,Costa Amarga,insecto,460,103,31,18,373
+37,Costa Amarga,elemental,440,107,30,9,374
+37,Costa Amarga,constructo,523,91,33,12,375
+37,Costa Amarga,planta,503,95,32,15,376
+37,Costa Amarga,espectro,484,98,32,18,377
+37,Costa Amarga,dragón menor,465,102,31,9,378
+37,Costa Amarga,aberración,445,106,30,12,379
+37,Cumbre Helada,bestia,479,99,31,9,370
+37,Cumbre Helada,humanoide,460,103,31,12,371
+37,Cumbre Helada,no-muerto,440,107,30,15,372
+37,Cumbre Helada,insecto,523,91,33,18,373
+37,Cumbre Helada,elemental,503,95,32,9,374
+37,Cumbre Helada,constructo,484,98,32,12,375
+37,Cumbre Helada,planta,465,102,31,15,376
+37,Cumbre Helada,espectro,445,106,30,18,377
+37,Cumbre Helada,dragón menor,528,90,33,9,378
+37,Cumbre Helada,aberración,508,94,32,12,379
+38,Bosque Quemado,bestia,516,97,33,10,380
+38,Bosque Quemado,humanoide,496,101,32,13,381
+38,Bosque Quemado,no-muerto,476,105,32,16,382
+38,Bosque Quemado,insecto,456,109,31,19,383
+38,Bosque Quemado,elemental,541,92,34,10,384
+38,Bosque Quemado,constructo,521,96,33,13,385
+38,Bosque Quemado,planta,501,100,33,16,386
+38,Bosque Quemado,espectro,481,104,32,19,387
+38,Bosque Quemado,dragón menor,461,108,31,10,388
+38,Bosque Quemado,aberración,546,91,34,13,389
+38,Minas de Hollín,bestia,476,105,32,10,380
+38,Minas de Hollín,humanoide,456,109,31,13,381
+38,Minas de Hollín,no-muerto,541,92,34,16,382
+38,Minas de Hollín,insecto,521,96,33,19,383
+38,Minas de Hollín,elemental,501,100,33,10,384
+38,Minas de Hollín,constructo,481,104,32,13,385
+38,Minas de Hollín,planta,461,108,31,16,386
+38,Minas de Hollín,espectro,546,91,34,19,387
+38,Minas de Hollín,dragón menor,526,95,33,10,388
+38,Minas de Hollín,aberración,506,99,33,13,389
+38,Pantano Gris,bestia,541,92,34,10,380
+38,Pantano Gris,humanoide,521,96,33,13,381
+38,Pantano Gris,no-muerto,501,100,33,16,382
+38,Pantano Gris,insecto,481,104,32,19,383
+38,Pantano Gris,elemental,461,108,31,10,384
+38,Pantano Gris,constructo,546,91,34,13,385
+38,Pantano Gris,planta,526,95,33,16,386
+38,Pantano Gris,espectro,506,99,33,19,387
+38,Pantano Gris,dragón menor,486,103,32,10,388
+38,Pantano Gris,aberración,466,107,31,13,389
+38,Ruinas de Vael,bestia,501,100,33,10,380
+38,Ruinas de Vael,humanoide,481,104,32,13,381
+38,Ruinas de Vael,no-muerto,461,108,31,16,382
+38,Ruinas de Vael,insecto,546,91,34,19,383
+38,Ruinas de Vael,elemental,526,95,33,10,384
+38,Ruinas de Vael,constructo,506,99,33,13,385
+38,Ruinas de Vael,planta,486,103,32,16,386
+38,Ruinas de Vael,espectro,466,107,31,19,387
+38,Ruinas de Vael,dragón menor,446,111,31,10,388
+38,Ruinas de Vael,aberración,531,94,34,13,389
+38,Costa Amarga,bestia,461,108,31,10,380
+38,Costa Amarga,humanoide,546,91,34,13,381
+38,Costa Amarga,no-muerto,526,95,33,16,382
+38,Costa Amarga,insecto,506,99,33,19,383
+38,Costa Amarga,elemental,486,103,32,10,384
+38,Costa Amarga,constructo,466,107,31,13,385
+38,Costa Amarga,planta,446,111,31,16,386
+38,Costa Amarga,espectro,531,94,34,19,387
+38,Costa Amarga,dragón menor,511,98,33,10,388
+38,Costa Amarga,aberración,491,102,32,13,389
+38,Cumbre Helada,bestia,526,95,33,10,380
+38,Cumbre Helada,humanoide,506,99,33,13,381
+38,Cumbre Helada,no-muerto,486,103,32,16,382
+38,Cumbre Helada,insecto,466,107,31,19,383
+38,Cumbre Helada,elemental,446,111,31,10,384
+38,Cumbre Helada,constructo,531,94,34,13,385
+38,Cumbre Helada,planta,511,98,33,16,386
+38,Cumbre Helada,espectro,491,102,32,19,387
+38,Cumbre Helada,dragón menor,471,106,32,10,388
+38,Cumbre Helada,aberración,451,110,31,13,389
+39,Bosque Quemado,bestia,457,114,32,11,390
+39,Bosque Quemado,humanoide,544,96,34,14,391
+39,Bosque Quemado,no-muerto,523,100,34,17,392
+39,Bosque Quemado,insecto,503,105,33,8,393
+39,Bosque Quemado,elemental,483,109,32,11,394
+39,Bosque Quemado,constructo,462,113,32,14,395
+39,Bosque Quemado,planta,549,95,35,17,396
+39,Bosque Quemado,espectro,528,99,34,8,397
+39,Bosque Quemado,dragón menor,508,104,33,11,398
+39,Bosque Quemado,aberración,488,108,33,14,399
+39,Minas de Hollín,bestia,523,100,34,11,390
+39,Minas de Hollín,humanoide,503,105,33,14,391
+39,Minas de Hollín,no-muerto,483,109,32,17,392
+39,Minas de Hollín,insecto,462,113,32,8,393
+39,Minas de Hollín,elemental,549,95,35,11,394
+39,Minas de Hollín,constructo,528,99,34,14,395
+39,Minas de Hollín,planta,508,104,33,17,396
+39,Minas de Hollín,espectro,488,108,33,8,397
+39,Minas de Hollín,dragón menor,467,112,32,11,398
+39,Minas de Hollín,aberración,554,94,35,14,399
+39,Pantano Gris,bestia,483,109,32,11,390
+39,Pantano Gris,humanoide,462,113,32,14,391
+39,Pantano Gris,no-muerto,549,95,35,17,392
+39,Pantano Gris,insecto,528,99,34,8,393
+39,Pantano Gris,elemental,508,104,33,11,394
+39,Pantano Gris,constructo,488,108,33,14,395
+39,Pantano Gris,planta,467,112,32,17,396
+39,Pantano Gris,espectro,554,94,35,8,397
+39,Pantano Gris,dragón menor,533,98,34,11,398
+39,Pantano Gris,aberración,513,102,33,14,399
+39,Ruinas de Vael,bestia,549,95,35,11,390
+39,Ruinas de Vael,humanoide,528,99,34,14,391
+39,Ruinas de Vael,no-muerto,508,104,33,17,392
+39,Ruinas de Vael,insecto,488,108,33,8,393
+39,Ruinas de Vael,elemental,467,112,32,11,394
+39,Ruinas de Vael,constructo,554,94,35,14,395
+39,Ruinas de Vael,planta,533,98,34,17,396
+39,Ruinas de Vael,espectro,513,102,33,8,397
+39,Ruinas de Vael,dragón menor,493,107,33,11,398
+39,Ruinas de Vael,aberración,472,111,32,14,399
+39,Costa Amarga,bestia,508,104,33,11,390
+39,Costa Amarga,humanoide,488,108,33,14,391
+39,Costa Amarga,no-muerto,467,112,32,17,392
+39,Costa Amarga,insecto,554,94,35,8,393
+39,Costa Amarga,elemental,533,98,34,11,394
+39,Costa Amarga,constructo,513,102,33,14,395
+39,Costa Amarga,planta,493,107,33,17,396
+39,Costa Amarga,espectro,472,111,32,8,397
+39,Costa Amarga,dragón menor,559,93,35,11,398
+39,Costa Amarga,aberración,538,97,34,14,399
+39,Cumbre Helada,bestia,467,112,32,11,390
+39,Cumbre Helada,humanoide,554,94,35,14,391
+39,Cumbre Helada,no-muerto,533,98,34,17,392
+39,Cumbre Helada,insecto,513,102,33,8,393
+39,Cumbre Helada,elemental,493,107,33,11,394
+39,Cumbre Helada,constructo,472,111,32,14,395
+39,Cumbre Helada,planta,559,93,35,17,396
+39,Cumbre Helada,espectro,538,97,34,8,397
+39,Cumbre Helada,dragón menor,518,101,34,11,398
+39,Cumbre Helada,aberración,498,106,33,14,399
+40,Bosque Quemado,bestia,504,109,33,12,400
+40,Bosque Quemado,humanoide,484,113,33,15,401
+40,Bosque Quemado,no-muerto,572,95,36,18,402
+40,Bosque Quemado,insecto,551,100,35,9,403
+40,Bosque Quemado,elemental,530,104,34,12,404
+40,Bosque Quemado,constructo,510,108,34,15,405
+40,Bosque Quemado,planta,489,112,33,18,406
+40,Bosque Quemado,espectro,468,117,32,9,407
+40,Bosque Quemado,dragón menor,556,99,35,12,408
+40,Bosque Quemado,aberración,536,103,35,15,409
+40,Minas de Hollín,bestia,572,95,36,12,400
+40,Minas de Hollín,humanoide,551,100,35,15,401
+40,Minas de Hollín,no-muerto,530,104,34,18,402
+40,Minas de Hollín,insecto,510,108,34,9,403
+40,Minas de Hollín,elemental,489,112,33,12,404
+40,Minas de Hollín,constructo,468,117,32,15,405
+40,Minas de Hollín,planta,556,99,35,18,406
+40,Minas de Hollín,espectro,536,103,35,9,407
+40,Minas de Hollín,dragón menor,515,107,34,12,408
+40,Minas de Hollín,aberración,494,111,33,15,409
+40,Pantano Gris,bestia,530,104,34,12,400
+40,Pantano Gris,humanoide,510,108,34,15,401
+40,Pantano Gris,no-muerto,489,112,33,18,402
+40,Pantano Gris,insecto,468,117,32,9,403
+40,Pantano Gris,elemental,556,99,35,12,404
+40,Pantano Gris,constructo,536,103,35,15,405
+40,Pantano Gris,planta,515,107,34,18,406
+40,Pantano Gris,espectro,494,111,33,9,407
+40,Pantano Gris,dragón menor,473,116,32,12,408
+40,Pantano Gris,aberración,562,98,35,15,409
+40,Ruinas de Vael,bestia,489,112,33,12,400
+40,Ruinas de Vael,humanoide,468,117,32,15,401
+40,Ruinas de Vael,no-muerto,556,99,35,18,402
+40,Ruinas de Vael,insecto,536,103,35,9,403
+40,Ruinas de Vael,elemental,515,107,34,12,404
+40,Ruinas de Vael,constructo,494,111,33,15,405
+40,Ruinas de Vael,planta,473,116,32,18,406
+40,Ruinas de Vael,espectro,562,98,35,9,407
+40,Ruinas de Vael,dragón menor,541,102,35,12,408
+40,Ruinas de Vael,aberración,520,106,34,15,409
+40,Costa Amarga,bestia,556,99,35,12,400
+40,Costa Amarga,humanoide,536,103,35,15,401
+40,Costa Amarga,no-muerto,515,107,34,18,402
+40,Costa Amarga,insecto,494,111,33,9,403
+40,Costa Amarga,elemental,473,116,32,12,404
+40,Costa Amarga,constructo,562,98,35,15,405
+40,Costa Amarga,planta,541,102,35,18,406
+40,Costa Amarga,espectro,520,106,34,9,407
+40,Costa Amarga,dragón menor,499,110,33,12,408
+40,Costa Amarga,aberración,478,114,33,15,409
+40,Cumbre Helada,bestia,515,107,34,12,400
+40,Cumbre Helada,humanoide,494,111,33,15,401
+40,Cumbre Helada,no-muerto,473,116,32,18,402
+40,Cumbre Helada,insecto,562,98,35,9,403
+40,Cumbre Helada,elemental,541,102,35,12,404
+40,Cumbre Helada,constructo,520,106,34,15,405
+40,Cumbre Helada,planta,499,110,33,18,406
+40,Cumbre Helada,espectro,478,114,33,9,407
+40,Cumbre Helada,dragón menor,567,96,36,12,408
+40,Cumbre Helada,aberración,546,101,35,15,409
+41,Bosque Quemado,bestia,553,104,35,13,410
+41,Bosque Quemado,humanoide,532,108,35,16,411
+41,Bosque Quemado,no-muerto,511,113,34,19,412
+41,Bosque Quemado,insecto,489,117,33,10,413
+41,Bosque Quemado,elemental,580,99,36,13,414
+41,Bosque Quemado,constructo,559,103,36,16,415
+41,Bosque Quemado,planta,537,107,35,19,416
+41,Bosque Quemado,espectro,516,112,34,10,417
+41,Bosque Quemado,dragón menor,495,116,34,13,418
+41,Bosque Quemado,aberración,585,98,37,16,419
+41,Minas de Hollín,bestia,511,113,34,13,410
+41,Minas de Hollín,humanoide,489,117,33,16,411
+41,Minas de Hollín,no-muerto,580,99,36,19,412
+41,Minas de Hollín,insecto,559,103,36,10,413
+41,Minas de Hollín,elemental,537,107,35,13,414
+41,Minas de Hollín,constructo,516,112,34,16,415
+41,Minas de Hollín,planta,495,116,34,19,416
+41,Minas de Hollín,espectro,585,98,37,10,417
+41,Minas de Hollín,dragón menor,564,102,36,13,418
+41,Minas de Hollín,aberración,543,106,35,16,419
+41,Pantano Gris,bestia,580,99,36,13,410
+41,Pantano Gris,humanoide,559,103,36,16,411
+41,Pantano Gris,no-muerto,537,107,35,19,412
+41,Pantano Gris,insecto,516,112,34,10,413
+41,Pantano Gris,elemental,495,116,34,13,414
+41,Pantano Gris,constructo,585,98,37,16,415
+41,Pantano Gris,planta,564,102,36,19,416
+41,Pantano Gris,espectro,543,106,35,10,417
+41,Pantano Gris,dragón menor,521,111,34,13,418
+41,Pantano Gris,aberración,500,115,34,16,419
+41,Ruinas de Vael,bestia,537,107,35,13,410
+41,Ruinas de Vael,humanoide,516,112,34,16,411
+41,Ruinas de Vael,no-muerto,495,116,34,19,412
+41,Ruinas de Vael,insecto,585,98,37,10,413
+41,Ruinas de Vael,elemental,564,102,36,13,414
+41,Ruinas de Vael,constructo,543,106,35,16,415
+41,Ruinas de Vael,planta,521,111,34,19,416
+41,Ruinas de Vael,espectro,500,115,34,10,417
+41,Ruinas de Vael,dragón menor,479,119,33,13,418
+41,Ruinas de Vael,aberración,569,101,36,16,419
+41,Costa Amarga,bestia,495,116,34,13,410
+41,Costa Amarga,humanoide,585,98,37,16,411
+41,Costa Amarga,no-muerto,564,102,36,19,412
+41,Costa Amarga,insecto,543,106,35,10,413
+41,Costa Amarga,elemental,521,111,34,13,414
+41,Costa Amarga,constructo,500,115,34,16,415
+41,Costa Amarga,planta,479,119,33,19,416
+41,Costa Amarga,espectro,569,101,36,10,417
+41,Costa Amarga,dragón menor,548,105,35,13,418
+41,Costa Amarga,aberración,527,110,35,16,419
+41,Cumbre Helada,bestia,564,102,36,13,410
+41,Cumbre Helada,humanoide,543,106,35,16,411
+41,Cumbre Helada,no-muerto,521,111,34,19,412
+41,Cumbre Helada,insecto,500,115,34,10,413
+41,Cumbre Helada,elemental,479,119,33,13,414
+41,Cumbre Helada,constructo,569,101,36,16,415
+41,Cumbre Helada,planta,548,105,35,19,416
+41,Cumbre Helada,espectro,527,110,35,10,417
+41,Cumbre Helada,dragón menor,505,114,34,13,418
+41,Cumbre Helada,aberración,484,118,33,16,419
+42,Bosque Quemado,bestia,490,122,34,14,420
+42,Bosque Quemado,humanoide,582,103,37,17,421
+42,Bosque Quemado,no-muerto,560,108,36,8,422
+42,Bosque Quemado,insecto,539,112,35,11,423
+42,Bosque Quemado,elemental,517,117,35,14,424
+42,Bosque Quemado,constructo,495,121,34,17,425
+42,Bosque Quemado,planta,588,102,37,8,426
+42,Bosque Quemado,espectro,566,107,36,11,427
+42,Bosque Quemado,dragón menor,544,111,36,14,428
+42,Bosque Quemado,aberración,522,115,35,17,429
+42,Minas de Hollín,bestia,560,108,36,14,420
+42,Minas de Hollín,humanoide,539,112,35,17,421
+42,Minas de Hollín,no-muerto,517,117,35,8,422
+42,Minas de Hollín,insecto,495,121,34,11,423
+42,Minas de Hollín,elemental,588,102,37,14,424
+42,Minas de Hollín,constructo,566,107,36,17,425
+42,Minas de Hollín,planta,544,111,36,8,426
+42,Minas de Hollín,espectro,522,115,35,11,427
+42,Minas de Hollín,dragón menor,500,120,34,14,428
+42,Minas de Hollín,aberración,593,101,37,17,429
+42,Pantano Gris,bestia,517,117,35,14,420
+42,Pantano Gris,humanoide,495,121,34,17,421
+42,Pantano Gris,no-muerto,588,102,37,8,422
+42,Pantano Gris,insecto,566,107,36,11,423
+42,Pantano Gris,elemental,544,111,36,14,424
+42,Pantano Gris,constructo,522,115,35,17,425
+42,Pantano Gris,planta,500,120,34,8,426
+42,Pantano Gris,espectro,593,101,37,11,427
+42,Pantano Gris,dragón menor,571,105,36,14,428
+42,Pantano Gris,aberración,549,110,36,17,429
+42,Ruinas de Vael,bestia,588,102,37,14,420
+42,Ruinas de Vael,humanoide,566,107,36,17,421
+42,Ruinas de Vael,no-muerto,544,111,36,8,422
+42,Ruinas de Vael,insecto,522,115,35,11,423
+42,Ruinas de Vael,elemental,500,120,34,14,424
+42,Ruinas de Vael,constructo,593,101,37,17,425
+42,Ruinas de Vael,planta,571,105,36,8,426
+42,Ruinas de Vael,espectro,549,110,36,11,427
+42,Ruinas de Vael,dragón menor,528,114,35,14,428
+42,Ruinas de Vael,aberración,506,119,34,17,429
+42,Costa Amarga,bestia,544,111,36,14,420
+42,Costa Amarga,humanoide,522,115,35,17,421
+42,Costa Amarga,no-muerto,500,120,34,8,422
+42,Costa Amarga,insecto,593,101,37,11,423
+42,Costa Amarga,elemental,571,105,36,14,424
+42,Costa Amarga,constructo,549,110,36,17,425
+42,Costa Amarga,planta,528,114,35,8,426
+42,Costa Amarga,espectro,506,119,34,11,427
+42,Costa Amarga,dragón menor,598,100,37,14,428
+42,Costa Amarga,aberración,577,104,37,17,429
+42,Cumbre Helada,bestia,500,120,34,14,420
+42,Cumbre Helada,humanoide,593,101,37,17,421
+42,Cumbre Helada,no-muerto,571,105,36,8,422
+42,Cumbre Helada,insecto,549,110,36,11,423
+42,Cumbre Helada,elemental,528,114,35,14,424
+42,Cumbre Helada,constructo,506,119,34,17,425
+42,Cumbre Helada,planta,598,100,37,8,426
+42,Cumbre Helada,espectro,577,104,37,11,427
+42,Cumbre Helada,dragón menor,555,109,36,14,428
+42,Cumbre Helada,aberración,533,113,35,17,429
+43,Bosque Quemado,bestia,539,117,36,15,430
+43,Bosque Quemado,humanoide,517,121,35,18,431
+43,Bosque Quemado,no-muerto,612,102,38,9,432
+43,Bosque Quemado,insecto,589,107,37,12,433
+43,Bosque Quemado,elemental,567,111,37,15,434
+43,Bosque Quemado,constructo,545,116,36,18,435
+43,Bosque Quemado,planta,523,120,35,9,436
+43,Bosque Quemado,espectro,500,125,35,12,437
+43,Bosque Quemado,dragón menor,595,106,38,15,438
+43,Bosque Quemado,aberración,573,110,37,18,439
+43,Minas de Hollín,bestia,612,102,38,15,430
+43,Minas de Hollín,humanoide,589,107,37,18,431
+43,Minas de Hollín,no-muerto,567,111,37,9,432
+43,Minas de Hollín,insecto,545,116,36,12,433
+43,Minas de Hollín,elemental,523,120,35,15,434
+43,Minas de Hollín,constructo,500,125,35,18,435
+43,Minas de Hollín,planta,595,106,38,9,436
+43,Minas de Hollín,espectro,573,110,37,12,437
+43,Minas de Hollín,dragón menor,550,115,36,15,438
+43,Minas de Hollín,aberración,528,119,35,18,439
+43,Pantano Gris,bestia,567,111,37,15,430
+43,Pantano Gris,humanoide,545,116,36,18,431
+43,Pantano Gris,no-muerto,523,120,35,9,432
+43,Pantano Gris,insecto,500,125,35,12,433
+43,Pantano Gris,elemental,595,106,38,15,434
+43,Pantano Gris,constructo,573,110,37,18,435
+43,Pantano Gris,planta,550,115,36,9,436
+43,Pantano Gris,espectro,528,119,35,12,437
+43,Pantano Gris,dragón menor,506,124,35,15,438
+43,Pantano Gris,aberración,600,104,38,18,439
+43,Ruinas de Vael,bestia,523,120,35,15,430
+43,Ruinas de Vael,humanoide,500,125,35,18,431
+43,Ruinas de Vael,no-muerto,595,106,38,9,432
+43,Ruinas de Vael,insecto,573,110,37,12,433
+43,Ruinas de Vael,elemental,550,115,36,15,434
+43,Ruinas de Vael,constructo,528,119,35,18,435
+43,Ruinas de Vael,planta,506,124,35,9,436
+43,Ruinas de Vael,espectro,600,104,38,12,437
+43,Ruinas de Vael,dragón menor,578,109,37,15,438
+43,Ruinas de Vael,aberración,556,114,36,18,439
+43,Costa Amarga,bestia,595,106,38,15,430
+43,Costa Amarga,humanoide,573,110,37,18,431
+43,Costa Amarga,no-muerto,550,115,36,9,432
+43,Costa Amarga,insecto,528,119,35,12,433
+43,Costa Amarga,elemental,506,124,35,15,434
+43,Costa Amarga,constructo,600,104,38,18,435
+43,Costa Amarga,planta,578,109,37,9,436
+43,Costa Amarga,espectro,556,114,36,12,437
+43,Costa Amarga,dragón menor,534,118,36,15,438
+43,Costa Amarga,aberración,512,123,35,18,439
+43,Cumbre Helada,bestia,550,115,36,15,430
+43,Cumbre Helada,humanoide,528,119,35,18,431
+43,Cumbre Helada,no-muerto,506,124,35,9,432
+43,Cumbre Helada,insecto,600,104,38,12,433
+43,Cumbre Helada,elemental,578,109,37,15,434
+43,Cumbre Helada,constructo,556,114,36,18,435
+43,Cumbre Helada,planta,534,118,36,9,436
+43,Cumbre Helada,espectro,512,123,35,12,437
+43,Cumbre Helada,dragón menor,606,103,38,15,438
+43,Cumbre Helada,aberración,584,108,37,18,439
+44,Bosque Quemado,bestia,591,111,38,16,440
+44,Bosque Quemado,humanoide,568,116,37,19,441
+44,Bosque Quemado,no-muerto,545,121,36,10,442
+44,Bosque Quemado,insecto,523,125,36,13,443
+44,Bosque Quemado,elemental,619,106,39,16,444
+44,Bosque Quemado,constructo,596,110,38,19,445
+44,Bosque Quemado,planta,574,115,37,10,446
+44,Bosque Quemado,espectro,551,119,37,13,447
+44,Bosque Quemado,dragón menor,528,124,36,16,448
+44,Bosque Quemado,aberración,625,104,39,19,449
+44,Minas de Hollín,bestia,545,121,36,16,440
+44,Minas de Hollín,humanoide,523,125,36,19,441
+44,Minas de Hollín,no-muerto,619,106,39,10,442
+44,Minas de Hollín,insecto,596,110,38,13,443
+44,Minas de Hollín,elemental,574,115,37,16,444
+44,Minas de Hollín,constructo,551,119,37,19,445
+44,Minas de Hollín,planta,528,124,36,10,446
+44,Minas de Hollín,espectro,625,104,39,13,447
+44,Minas de Hollín,dragón menor,602,109,38,16,448
+44,Minas de Hollín,aberración,579,114,38,19,449
+44,Pantano Gris,bestia,619,106,39,16,440
+44,Pantano Gris,humanoide,596,110,38,19,441
+44,Pantano Gris,no-muerto,574,115,37,10,442
+44,Pantano Gris,insecto,551,119,37,13,443
+44,Pantano Gris,elemental,528,124,36,16,444
+44,Pantano Gris,constructo,625,104,39,19,445
+44,Pantano Gris,planta,602,109,38,10,446
+44,Pantano Gris,espectro,579,114,38,13,447
+44,Pantano Gris,dragón menor,557,118,37,16,448
+44,Pantano Gris,aberración,534,123,36,19,449
+44,Ruinas de Vael,bestia,574,115,37,16,440
+44,Ruinas de Vael,humanoide,551,119,37,19,441
+44,Ruinas de Vael,no-muerto,528,124,36,10,442
+44,Ruinas de Vael,insecto,625,104,39,13,443
+44,Ruinas de Vael,elemental,602,109,38,16,444
+44,Ruinas de Vael,constructo,579,114,38,19,445
+44,Ruinas de Vael,planta,557,118,37,10,446
+44,Ruinas de Vael,espectro,534,123,36,13,447
+44,Ruinas de Vael,dragón menor,511,128,35,16,448
+44,Ruinas de Vael,aberración,608,108,39,19,449
+44,Costa Amarga,bestia,528,124,36,16,440
+44,Costa Amarga,humanoide,625,104,39,19,441
+44,Costa Amarga,no-muerto,602,109,38,10,442
+44,Costa Amarga,insecto,579,114,38,13,443
+44,Costa Amarga,elemental,557,118,37,16,444
+44,Costa Amarga,constructo,534,123,36,19,445
+44,Costa Amarga,planta,511,128,35,10,446
+44,Costa Amarga,espectro,608,108,39,13,447
+44,Costa Amarga,dragón menor,585,113,38,16,448
+44,Costa Amarga,aberración,562,117,37,19,449
+44,Cumbre Helada,bestia,602,109,38,16,440
+44,Cumbre Helada,humanoide,579,114,38,19,441
+44,Cumbre Helada,no-muerto,557,118,37,10,442
+44,Cumbre Helada,insecto,534,123,36,13,443
+44,Cumbre Helada,elemental,511,128,35,16,444
+44,Cumbre Helada,constructo,608,108,39,19,445
+44,Cumbre Helada,planta,585,113,38,10,446
+44,Cumbre Helada,espectro,562,117,37,13,447
+44,Cumbre Helada,dragón menor,540,122,36,16,448
+44,Cumbre Helada,aberración,517,126,36,19,449
+45,Bosque Quemado,bestia,522,130,36,17,450
+45,Bosque Quemado,humanoide,621,110,39,8,451
+45,Bosque Quemado,no-muerto,597,115,39,11,452
+45,Bosque Quemado,insecto,574,120,38,14,453
+45,Bosque Quemado,elemental,551,124,37,17,454
+45,Bosque Quemado,constructo,528,129,36,8,455
+45,Bosque Quemado,planta,626,109,40,11,456
+45,Bosque Quemado,espectro,603,114,39,14,457
+45,Bosque Quemado,dragón menor,580,118,38,17,458
+45,Bosque Quemado,aberración,557,123,37,8,459
+45,Minas de Hollín,bestia,597,115,39,17,450
+45,Minas de Hollín,humanoide,574,120,38,8,451
+45,Minas de Hollín,no-muerto,551,124,37,11,452
+45,Minas de Hollín,insecto,528,129,36,14,453
+45,Minas de Hollín,elemental,626,109,40,17,454
+45,Minas de Hollín,constructo,603,114,39,8,455
+45,Minas de Hollín,planta,580,118,38,11,456
+45,Minas de Hollín,espectro,557,123,37,14,457
+45,Minas de Hollín,dragón menor,534,128,36,17,458
+45,Minas de Hollín,aberración,632,108,40,8,459
+45,Pantano Gris,bestia,551,124,37,17,450
+45,Pantano Gris,humanoide,528,129,36,8,451
+45,Pantano Gris,no-muerto,626,109,40,11,452
+45,Pantano Gris,insecto,603,114,39,14,453
+45,Pantano Gris,elemental,580,118,38,17,454
+45,Pantano Gris,constructo,557,123,37,8,455
+45,Pantano Gris,planta,534,128,36,11,456
+45,Pantano Gris,espectro,632,108,40,14,457
+45,Pantano Gris,dragón menor,609,113,39,17,458
+45,Pantano Gris,aberración,586,117,38,8,459
+45,Ruinas de Vael,bestia,626,109,40,17,450
+45,Ruinas de Vael,humanoide,603,114,39,8,451
+45,Ruinas de Vael,no-muerto,580,118,38,11,452
+45,Ruinas de Vael,insecto,557,123,37,14,453
+45,Ruinas de Vael,elemental,534,128,36,17,454
+45,Ruinas de Vael,constructo,632,108,40,8,455
+45,Ruinas de Vael,planta,609,113,39,11,456
+45,Ruinas de Vael,espectro,586,117,38,14,457
+45,Ruinas de Vael,dragón menor,563,122,37,17,458
+45,Ruinas de Vael,aberración,539,127,37,8,459
+45,Costa Amarga,bestia,580,118,38,17,450
+45,Costa Amarga,humanoide,557,123,37,8,451
+45,Costa Amarga,no-muerto,534,128,36,11,452
+45,Costa Amarga,insecto,632,108,40,14,453
+45,Costa Amarga,elemental,609,113,39,17,454
+45,Costa Amarga,constructo,586,117,38,8,455
+45,Costa Amarga,planta,563,122,37,11,456
+45,Costa Amarga,espectro,539,127,37,14,457
+45,Costa Amarga,dragón menor,638,107,40,17,458
+45,Costa Amarga,aberración,615,111,39,8,459
+45,Cumbre Helada,bestia,534,128,36,17,450
+45,Cumbre Helada,humanoide,632,108,40,8,451
+45,Cumbre Helada,no-muerto,609,113,39,11,452
+45,Cumbre Helada,insecto,586,117,38,14,453
+45,Cumbre Helada,elemental,563,122,37,17,454
+45,Cumbre Helada,constructo,539,127,37,8,455
+45,Cumbre Helada,planta,638,107,40,11,456
+45,Cumbre Helada,espectro,615,111,39,14,457
+45,Cumbre Helada,dragón menor,592,116,38,17,458
+45,Cumbre Helada,aberración,568,121,38,8,459
+46,Bosque Quemado,bestia,574,125,38,18,460
+46,Bosque Quemado,humanoide,551,129,37,9,461
+46,Bosque Quemado,no-muerto,651,109,41,12,462
+46,Bosque Quemado,insecto,628,114,40,15,463
+46,Bosque Quemado,elemental,604,119,39,18,464
+46,Bosque Quemado,constructo,580,123,38,9,465
+46,Bosque Quemado,planta,556,128,38,12,466
+46,Bosque Quemado,espectro,533,133,37,15,467
+46,Bosque Quemado,dragón menor,633,113,40,18,468
+46,Bosque Quemado,aberración,610,117,39,9,469
+46,Minas de Hollín,bestia,651,109,41,18,460
+46,Minas de Hollín,humanoide,628,114,40,9,461
+46,Minas de Hollín,no-muerto,604,119,39,12,462
+46,Minas de Hollín,insecto,580,123,38,15,463
+46,Minas de Hollín,elemental,556,128,38,18,464
+46,Minas de Hollín,constructo,533,133,37,9,465
+46,Minas de Hollín,planta,633,113,40,12,466
+46,Minas de Hollín,espectro,610,117,39,15,467
+46,Minas de Hollín,dragón menor,586,122,39,18,468
+46,Minas de Hollín,aberración,562,127,38,9,469
+46,Pantano Gris,bestia,604,119,39,18,460
+46,Pantano Gris,humanoide,580,123,38,9,461
+46,Pantano Gris,no-muerto,556,128,38,12,462
+46,Pantano Gris,insecto,533,133,37,15,463
+46,Pantano Gris,elemental,633,113,40,18,464
+46,Pantano Gris,constructo,610,117,39,9,465
+46,Pantano Gris,planta,586,122,39,12,466
+46,Pantano Gris,espectro,562,127,38,15,467
+46,Pantano Gris,dragón menor,539,132,37,18,468
+46,Pantano Gris,aberración,639,111,40,9,469
+46,Ruinas de Vael,bestia,556,128,38,18,460
+46,Ruinas de Vael,humanoide,533,133,37,9,461
+46,Ruinas de Vael,no-muerto,633,113,40,12,462
+46,Ruinas de Vael,insecto,610,117,39,15,463
+46,Ruinas de Vael,elemental,586,122,39,18,464
+46,Ruinas de Vael,constructo,562,127,38,9,465
+46,Ruinas de Vael,planta,539,132,37,12,466
+46,Ruinas de Vael,espectro,639,111,40,15,467
+46,Ruinas de Vael,dragón menor,616,116,40,18,468
+46,Ruinas de Vael,aberración,592,121,39,9,469
+46,Costa Amarga,bestia,633,113,40,18,460
+46,Costa Amarga,humanoide,610,117,39,9,461
+46,Costa Amarga,no-muerto,586,122,39,12,462
+46,Costa Amarga,insecto,562,127,38,15,463
+46,Costa Amarga,elemental,539,132,37,18,464
+46,Costa Amarga,constructo,639,111,40,9,465
+46,Costa Amarga,planta,616,116,40,12,466
+46,Costa Amarga,espectro,592,121,39,15,467
+46,Costa Amarga,dragón menor,568,126,38,18,468
+46,Costa Amarga,aberración,545,131,37,9,469
+46,Cumbre Helada,bestia,586,122,39,18,460
+46,Cumbre Helada,humanoide,562,127,38,9,461
+46,Cumbre Helada,no-muerto,539,132,37,12,462
+46,Cumbre Helada,insecto,639,111,40,15,463
+46,Cumbre Helada,elemental,616,116,40,18,464
+46,Cumbre Helada,constructo,592,121,39,9,465
+46,Cumbre Helada,planta,568,126,38,12,466
+46,Cumbre Helada,espectro,545,131,37,15,467
+46,Cumbre Helada,dragón menor,645,110,41,18,468
+46,Cumbre Helada,aberración,622,115,40,9,469
+47,Bosque Quemado,bestia,628,119,40,19,470
+47,Bosque Quemado,humanoide,604,124,40,10,471
+47,Bosque Quemado,no-muerto,580,128,39,13,472
+47,Bosque Quemado,insecto,556,133,38,16,473
+47,Bosque Quemado,elemental,658,112,41,19,474
+47,Bosque Quemado,constructo,634,117,41,10,475
+47,Bosque Quemado,planta,610,122,40,13,476
+47,Bosque Quemado,espectro,586,127,39,16,477
+47,Bosque Quemado,dragón menor,562,132,38,19,478
+47,Bosque Quemado,aberración,664,111,42,10,479
+47,Minas de Hollín,bestia,580,128,39,19,470
+47,Minas de Hollín,humanoide,556,133,38,10,471
+47,Minas de Hollín,no-muerto,658,112,41,13,472
+47,Minas de Hollín,insecto,634,117,41,16,473
+47,Minas de Hollín,elemental,610,122,40,19,474
+47,Minas de Hollín,constructo,586,127,39,10,475
+47,Minas de Hollín,planta,562,132,38,13,476
+47,Minas de Hollín,espectro,664,111,42,16,477
+47,Minas de Hollín,dragón menor,640,116,41,19,478
+47,Minas de Hollín,aberración,616,121,40,10,479
+47,Pantano Gris,bestia,658,112,41,19,470
+47,Pantano Gris,humanoide,634,117,41,10,471
+47,Pantano Gris,no-muerto,610,122,40,13,472
+47,Pantano Gris,insecto,586,127,39,16,473
+47,Pantano Gris,elemental,562,132,38,19,474
+47,Pantano Gris,constructo,664,111,42,10,475
+47,Pantano Gris,planta,640,116,41,13,476
+47,Pantano Gris,espectro,616,121,40,16,477
+47,Pantano Gris,dragón menor,592,126,39,19,478
+47,Pantano Gris,aberración,568,131,38,10,479
+47,Ruinas de Vael,bestia,610,122,40,19,470
+47,Ruinas de Vael,humanoide,586,127,39,10,471
+47,Ruinas de Vael,no-muerto,562,132,38,13,472
+47,Ruinas de Vael,insecto,664,111,42,16,473
+47,Ruinas de Vael,elemental,640,116,41,19,474
+47,Ruinas de Vael,constructo,616,121,40,10,475
+47,Ruinas de Vael,planta,592,126,39,13,476
+47,Ruinas de Vael,espectro,568,131,38,16,477
+47,Ruinas de Vael,dragón menor,544,136,38,19,478
+47,Ruinas de Vael,aberración,646,115,41,10,479
+47,Costa Amarga,bestia,562,132,38,19,470
+47,Costa Amarga,humanoide,664,111,42,10,471
+47,Costa Amarga,no-muerto,640,116,41,13,472
+47,Costa Amarga,insecto,616,121,40,16,473
+47,Costa Amarga,elemental,592,126,39,19,474
+47,Costa Amarga,constructo,568,131,38,10,475
+47,Costa Amarga,planta,544,136,38,13,476
+47,Costa Amarga,espectro,646,115,41,16,477
+47,Costa Amarga,dragón menor,622,120,40,19,478
+47,Costa Amarga,aberración,598,125,39,10,479
+47,Cumbre Helada,bestia,640,116,41,19,470
+47,Cumbre Helada,humanoide,616,121,40,10,471
+47,Cumbre Helada,no-muerto,592,126,39,13,472
+47,Cumbre Helada,insecto,568,131,38,16,473
+47,Cumbre Helada,elemental,544,136,38,19,474
+47,Cumbre Helada,constructo,646,115,41,10,475
+47,Cumbre Helada,planta,622,120,40,13,476
+47,Cumbre Helada,espectro,598,125,39,16,477
+47,Cumbre Helada,dragón menor,574,130,39,19,478
+47,Cumbre Helada,aberración,550,135,38,10,479
+48,Bosque Quemado,bestia,554,139,38,8,480
+48,Bosque Quemado,humanoide,659,117,42,11,481
+48,Bosque Quemado,no-muerto,634,122,41,14,482
+48,Bosque Quemado,insecto,610,127,40,17,483
+48,Bosque Quemado,elemental,585,132,39,8,484
+48,Bosque Quemado,constructo,561,137,39,11,485
+48,Bosque Quemado,planta,665,116,42,14,486
+48,Bosque Quemado,espectro,641,121,41,17,487
+48,Bosque Quemado,dragón menor,616,126,40,8,488
+48,Bosque Quemado,aberración,591,131,40,11,489
+48,Minas de Hollín,bestia,634,122,41,8,480
+48,Minas de Hollín,humanoide,610,127,40,11,481
+48,Minas de Hollín,no-muerto,585,132,39,14,482
+48,Minas de Hollín,insecto,561,137,39,17,483
+48,Minas de Hollín,elemental,665,116,42,8,484
+48,Minas de Hollín,constructo,641,121,41,11,485
+48,Minas de Hollín,planta,616,126,40,14,486
+48,Minas de Hollín,espectro,591,131,40,17,487
+48,Minas de Hollín,dragón menor,567,136,39,8,488
+48,Minas de Hollín,aberración,671,115,42,11,489
+48,Pantano Gris,bestia,585,132,39,8,480
+48,Pantano Gris,humanoide,561,137,39,11,481
+48,Pantano Gris,no-muerto,665,116,42,14,482
+48,Pantano Gris,insecto,641,121,41,17,483
+48,Pantano Gris,elemental,616,126,40,8,484
+48,Pantano Gris,constructo,591,131,40,11,485
+48,Pantano Gris,planta,567,136,39,14,486
+48,Pantano Gris,espectro,671,115,42,17,487
+48,Pantano Gris,dragón menor,647,120,41,8,488
+48,Pantano Gris,aberración,622,125,41,11,489
+48,Ruinas de Vael,bestia,665,116,42,8,480
+48,Ruinas de Vael,humanoide,641,121,41,11,481
+48,Ruinas de Vael,no-muerto,616,126,40,14,482
+48,Ruinas de Vael,insecto,591,131,40,17,483
+48,Ruinas de Vael,elemental,567,136,39,8,484
+48,Ruinas de Vael,constructo,671,115,42,11,485
+48,Ruinas de Vael,planta,647,120,41,14,486
+48,Ruinas de Vael,espectro,622,125,41,17,487
+48,Ruinas de Vael,dragón menor,598,130,40,8,488
+48,Ruinas de Vael,aberración,573,135,39,11,489
+48,Costa Amarga,bestia,616,126,40,8,480
+48,Costa Amarga,humanoide,591,131,40,11,481
+48,Costa Amarga,no-muerto,567,136,39,14,482
+48,Costa Amarga,insecto,671,115,42,17,483
+48,Costa Amarga,elemental,647,120,41,8,484
+48,Costa Amarga,constructo,622,125,41,11,485
+48,Costa Amarga,planta,598,130,40,14,486
+48,Costa Amarga,espectro,573,135,39,17,487
+48,Costa Amarga,dragón menor,678,113,42,8,488
+48,Costa Amarga,aberración,653,118,42,11,489
+48,Cumbre Helada,bestia,567,136,39,8,480
+48,Cumbre Helada,humanoide,671,115,42,11,481
+48,Cumbre Helada,no-muerto,647,120,41,14,482
+48,Cumbre Helada,insecto,622,125,41,17,483
+48,Cumbre Helada,elemental,598,130,40,8,484
+48,Cumbre Helada,constructo,573,135,39,11,485
+48,Cumbre Helada,planta,678,113,42,14,486
+48,Cumbre Helada,espectro,653,118,42,17,487
+48,Cumbre Helada,dragón menor,628,123,41,8,488
+48,Cumbre Helada,aberración,604,129,40,11,489
+49,Bosque Quemado,bestia,609,132,41,9,490
+49,Bosque Quemado,humanoide,584,137,40,12,491
+49,Bosque Quemado,no-muerto,691,116,43,15,492
+49,Bosque Quemado,insecto,666,121,42,18,493
+49,Bosque Quemado,elemental,641,126,42,9,494
+49,Bosque Quemado,constructo,615,131,41,12,495
+49,Bosque Quemado,planta,590,136,40,15,496
+49,Bosque Quemado,espectro,565,141,39,18,497
+49,Bosque Quemado,dragón menor,672,120,43,9,498
+49,Bosque Quemado,aberración,647,125,42,12,499
+49,Minas de Hollín,bestia,691,116,43,9,490
+49,Minas de Hollín,humanoide,666,121,42,12,491
+49,Minas de Hollín,no-muerto,641,126,42,15,492
+49,Minas de Hollín,insecto,615,131,41,18,493
+49,Minas de Hollín,elemental,590,136,40,9,494
+49,Minas de Hollín,constructo,565,141,39,12,495
+49,Minas de Hollín,planta,672,120,43,15,496
+49,Minas de Hollín,espectro,647,125,42,18,497
+49,Minas de Hollín,dragón menor,622,130,41,9,498
+49,Minas de Hollín,aberración,597,135,40,12,499
+49,Pantano Gris,bestia,641,126,42,9,490
+49,Pantano Gris,humanoide,615,131,41,12,491
+49,Pantano Gris,no-muerto,590,136,40,15,492
+49,Pantano Gris,insecto,565,141,39,18,493
+49,Pantano Gris,elemental,672,120,43,9,494
+49,Pantano Gris,constructo,647,125,42,12,495
+49,Pantano Gris,planta,622,130,41,15,496
+49,Pantano Gris,espectro,597,135,40,18,497
+49,Pantano Gris,dragón menor,571,140,39,9,498
+49,Pantano Gris,aberración,678,118,43,12,499
+49,Ruinas de Vael,bestia,590,136,40,9,490
+49,Ruinas de Vael,humanoide,565,141,39,12,491
+49,Ruinas de Vael,no-muerto,672,120,43,15,492
+49,Ruinas de Vael,insecto,647,125,42,18,493
+49,Ruinas de Vael,elemental,622,130,41,9,494
+49,Ruinas de Vael,constructo,597,135,40,12,495
+49,Ruinas de Vael,planta,571,140,39,15,496
+49,Ruinas de Vael,espectro,678,118,43,18,497
+49,Ruinas de Vael,dragón menor,653,123,42,9,498
+49,Ruinas de Vael,aberración,628,128,41,12,499
+49,Costa Amarga,bestia,672,120,43,9,490
+49,Costa Amarga,humanoide,647,125,42,12,491
+49,Costa Amarga,no-muerto,622,130,41,15,492
+49,Costa Amarga,insecto,597,135,40,18,493
+49,Costa Amarga,elemental,571,140,39,9,494
+49,Costa Amarga,constructo,678,118,43,12,495
+49,Costa Amarga,planta,653,123,42,15,496
+49,Costa Amarga,espectro,628,128,41,18,497
+49,Costa Amarga,dragón menor,603,134,40,9,498
+49,Costa Amarga,aberración,578,139,40,12,499
+49,Cumbre Helada,bestia,622,130,41,9,490
+49,Cumbre Helada,humanoide,597,135,40,12,491
+49,Cumbre Helada,no-muerto,571,140,39,15,492
+49,Cumbre Helada,insecto,678,118,43,18,493
+49,Cumbre Helada,elemental,653,123,42,9,494
+49,Cumbre Helada,constructo,628,128,41,12,495
+49,Cumbre Helada,planta,603,134,40,15,496
+49,Cumbre Helada,espectro,578,139,40,18,497
+49,Cumbre Helada,dragón menor,685,117,43,9,498
+49,Cumbre Helada,aberración,659,122,42,12,499
+50,Bosque Quemado,bestia,666,126,43,10,500
+50,Bosque Quemado,humanoide,640,131,42,13,501
+50,Bosque Quemado,no-muerto,614,136,41,16,502
+50,Bosque Quemado,insecto,589,141,40,19,503
+50,Bosque Quemado,elemental,698,119,44,10,504
+50,Bosque Quemado,constructo,672,124,43,13,505
+50,Bosque Quemado,planta,646,130,42,16,506
+50,Bosque Quemado,espectro,621,135,41,19,507
+50,Bosque Quemado,dragón menor,595,140,41,10,508
+50,Bosque Quemado,aberración,704,118,44,13,509
+50,Minas de Hollín,bestia,614,136,41,10,500
+50,Minas de Hollín,humanoide,589,141,40,13,501
+50,Minas de Hollín,no-muerto,698,119,44,16,502
+50,Minas de Hollín,insecto,672,124,43,19,503
+50,Minas de Hollín,elemental,646,130,42,10,504
+50,Minas de Hollín,constructo,621,135,41,13,505
+50,Minas de Hollín,planta,595,140,41,16,506
+50,Minas de Hollín,espectro,704,118,44,19,507
+50,Minas de Hollín,dragón menor,678,123,43,10,508
+50,Minas de Hollín,aberración,653,128,42,13,509
+50,Pantano Gris,bestia,698,119,44,10,500
+50,Pantano Gris,humanoide,672,124,43,13,501
+50,Pantano Gris,no-muerto,646,130,42,16,502
+50,Pantano Gris,insecto,621,135,41,19,503
+50,Pantano Gris,elemental,595,140,41,10,504
+50,Pantano Gris,constructo,704,118,44,13,505
+50,Pantano Gris,planta,678,123,43,16,506
+50,Pantano Gris,espectro,653,128,42,19,507
+50,Pantano Gris,dragón menor,627,134,42,10,508
+50,Pantano Gris,aberración,602,139,41,13,509
+50,Ruinas de Vael,bestia,646,130,42,10,500
+50,Ruinas de Vael,humanoide,621,135,41,13,501
+50,Ruinas de Vael,no-muerto,595,140,41,16,502
+50,Ruinas de Vael,insecto,704,118,44,19,503
+50,Ruinas de Vael,elemental,678,123,43,10,504
+50,Ruinas de Vael,constructo,653,128,42,13,505
+50,Ruinas de Vael,planta,627,134,42,16,506
+50,Ruinas de Vael,espectro,602,139,41,19,507
+50,Ruinas de Vael,dragón menor,576,144,40,10,508
+50,Ruinas de Vael,aberración,685,122,43,13,509
+50,Costa Amarga,bestia,595,140,41,10,500
+50,Costa Amarga,humanoide,704,118,44,13,501
+50,Costa Amarga,no-muerto,678,123,43,16,502
+50,Costa Amarga,insecto,653,128,42,19,503
+50,Costa Amarga,elemental,627,134,42,10,504
+50,Costa Amarga,constructo,602,139,41,13,505
+50,Costa Amarga,planta,576,144,40,16,506
+50,Costa Amarga,espectro,685,122,43,19,507
+50,Costa Amarga,dragón menor,659,127,43,10,508
+50,Costa Amarga,aberración,634,132,42,13,509
+50,Cumbre Helada,bestia,678,123,43,10,500
+50,Cumbre Helada,humanoide,653,128,42,13,501
+50,Cumbre Helada,no-muerto,627,134,42,16,502
+50,Cumbre Helada,insecto,602,139,41,19,503
+50,Cumbre Helada,elemental,576,144,40,10,504
+50,Cumbre Helada,constructo,685,122,43,13,505
+50,Cumbre Helada,planta,659,127,43,16,506
+50,Cumbre Helada,espectro,634,132,42,19,507
+50,Cumbre Helada,dragón menor,608,138,41,10,508
+50,Cumbre Helada,aberración,582,143,40,13,509

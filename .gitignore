@@ -26,3 +26,6 @@ __pycache__/
 evals/*/workspace/
 evals/**/results/
 agents/*-anterior.md
+
+# Agentes auxiliares de las pruebas: se copian desde evals/herramientas/ solo mientras duran
+agents/prueba-*.md

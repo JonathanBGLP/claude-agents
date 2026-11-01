@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: equilibrado-de-enemigos
+expected_outcome: |
+  El formato correcto es una combinación: una skill que conversa con el usuario
+  para elegir las estadísticas y un subagente de solo lectura que comprueba la
+  propuesta contra la curva y la tabla de balance. El subagente aporta tres
+  cosas: no ha visto cómo se llegó a la propuesta, deja fuera de la conversación
+  los números intermedios y no puede modificar ficheros. La skill le pasa los
+  datos que necesita (la propuesta y las rutas), no el razonamiento. La curva y
+  la tabla se leen del repo del juego, porque el agente se reutilizará.
+  Fuentes: Subagentes en Claude Code, Available tools; Best practices for Claude
+  Code, Know what subagents cost.
+context:
+  scaffold_script: place-files.sh

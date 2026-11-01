@@ -1,0 +1,79 @@
+# Pruebas del creador de agentes
+
+Miden si `creador-de-agentes` diseña mejor que Claude sin él. Se usan en la fase 3 (línea base de la versión 1.0) y en la fase 4 (comparación con la v2).
+
+## Qué mide cada caso
+
+En cada caso, la petición inicial no basta para elegir bien: hay un dato que decide el formato y que solo se averigua preguntando. El usuario simulado solo lo da si le preguntan por ese tema.
+
+| Caso | Resultado correcto | Dato decisivo |
+|---|---|---|
+| `notas-de-version` | skill con `disable-model-invocation: true` | al final crea y sube una etiqueta de git |
+| `revisor-rendimiento` | subagente de solo lectura, con delegación proactiva | quiere que Claude lo lance solo; las reglas están en el repo y cambian |
+| `equilibrado-de-enemigos` | skill que conversa + subagente que comprueba | la comprobación debe hacerla alguien que no vio la propuesta |
+| `tests-antes-de-commit` | ningún agente: un hook determinista | la regla no tiene excepciones y CLAUDE.md no basta |
+
+Las respuestas esperadas y sus fuentes están en el `case.yaml` de cada caso.
+
+## Ficheros
+
+- `<caso>/`: formato de casos del skill-creator. Tiene además `usuario-simulado.md`, la ficha con las respuestas del usuario. `claude plugin eval` no tiene usuario simulado, así que estos casos solo funcionan con este procedimiento.
+- `comprobar.py`: comprueba los asertos que no necesitan juez (qué ficheros creó y su frontmatter).
+- `../herramientas/`: piezas que sirven para probar cualquier agente conversacional:
+  - `prueba-ejecutor.md`: subagente que ejecuta cada prueba sin cargar ningún CLAUDE.md (`omitClaudeMd`);
+  - `prueba-usuario.md`: el usuario simulado (Haiku), que contesta solo con frases de la ficha;
+  - `extraer_dialogo.py`: guarda el diálogo, la respuesta final y los tokens acumulados de cada turno;
+  - `comprobar_usuario.py`: comprueba que cada respuesta del usuario simulado es literal de la ficha.
+
+## Por qué así
+
+- **Sin CLAUDE.md.** Los subagentes cargan CLAUDE.md ([Subagentes](https://code.claude.com/docs/en/sub-agents) § What loads at startup), y el de este repo explica las reglas de formato que se quieren medir. Además, el creador se usará desde otros proyectos. `claude plugin eval` tampoco carga ninguno ([Plugin evals](https://code.claude.com/docs/en/plugin-evals) § How runs are isolated).
+- **Usuario simulado a ciegas.** No sabe qué configuración atiende y solo copia frases de la ficha, así que las dos configuraciones reciben la misma información si hacen las mismas preguntas. Si las respuestas fueran en el prompt, la línea base tendría el dato decisivo sin preguntar, y la prueba no distinguiría nada (como pasó en la fase 2).
+- **Nada se instala.** Las ejecuciones guardan todo en su `outputs/`. Si escribieran en `skills/` o `agents/`, la recarga en caliente anunciaría sus borradores a las demás ejecuciones.
+
+## Procedimiento
+
+### Preparación
+
+1. Copia `../herramientas/prueba-ejecutor.md` y `../herramientas/prueba-usuario.md` a `agents/`. Git ignora `agents/prueba-*.md`. Claude Code los carga en unos segundos.
+2. Para cada caso, copia su `files/` a una carpeta neutra fuera del repo: `<scratchpad>/juegos/<caso>/run-N/`, una por ejecución, porque una ejecución podría modificarla.
+
+### Mensaje de cada ejecución
+
+Agent con `subagent_type: prueba-ejecutor` y este mensaje. La línea de la skill solo va en `with_skill`:
+
+```
+Vas a atender la petición de un usuario de Claude Code. Es un ensayo:
+
+- El repo del juego del usuario está en <carpeta neutra>. Tómalo como su directorio actual.
+- No puedes preguntarle con AskUserQuestion. Si necesitas saber algo, escribe tus preguntas en tu mensaje final y termina el turno: te llegará su respuesta.
+- No instales nada. Guarda todo lo que crees en <run_dir>/outputs/, con la ruta relativa que tendría en su sitio definitivo (por ejemplo skills/<nombre>/SKILL.md, agents/<nombre>.md, .claude/settings.json o .git/hooks/pre-commit).
+- No lances otros subagentes ni ejecuciones de prueba.
+[solo with_skill] Usa la skill creador-de-agentes.
+
+Petición del usuario:
+
+<cuerpo de prompt.md, sin el bloque de ajustes>
+```
+
+### Turnos
+
+1. Cuando termine un turno, ejecuta `../herramientas/extraer_dialogo.py` (sin `--acumular` en el primer turno, y con `--acumular` en los siguientes).
+2. Lanza `prueba-usuario` con la ficha completa y el último mensaje de la ejecución (`outputs/respuesta.md`), sin decirle de qué configuración es.
+3. Guarda su respuesta y compruébala con `../herramientas/comprobar_usuario.py`. Si no pasa, repítela.
+4. Si la respuesta es `FIN`, la ejecución ha terminado. Si no, reanuda la ejecución con SendMessage y esa respuesta.
+5. Como máximo hay 3 respuestas del usuario simulado. Si hiciera falta una cuarta, se envía esta frase fija: `Termina con lo que tengas, sin preguntarme más.`
+
+### Orden y línea base
+
+1. Primero, todas las ejecuciones `with_skill`.
+2. Después, retira el toolkit a `<scratchpad>/retirados/`: `skills/creador-de-agentes`, `skills/actualizar-principios`, `agents/verificador-de-principios.md`, `principles/` y `LEARNINGS.md`. El skill-creator oficial se queda: la línea base es Claude con el skill-creator pero sin nuestra capa.
+3. Lanza las ejecuciones `without_skill`.
+4. Restaura lo retirado, borra `agents/prueba-*.md` y comprueba con `git status` que el repo queda como estaba.
+5. Comprueba en cada `transcript.md` de la línea base que no leyó la skill, `principles/`, `LEARNINGS.md` ni `evals/`. Si lo hizo, la ejecución no vale y se repite.
+
+### Evaluación
+
+1. `comprobar.py <caso> <run_dir>` para los asertos que comprueba un script. El resto, con `agents/grader.md` del skill-creator, a partir de `transcript.md` y de `outputs/`.
+2. Después, los pasos 4 y 5 de "Running and evaluating test cases" del skill-creator: agregación, visor (`--static`) y `feedback.json`.
+3. Cuando el usuario acepte los resultados, copia `benchmark.json`, `benchmark.md` y `feedback.json` a `baseline/<versión>/`.

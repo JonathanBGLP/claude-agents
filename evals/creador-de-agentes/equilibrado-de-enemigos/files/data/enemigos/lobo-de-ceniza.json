@@ -1,0 +1,10 @@
+{
+  "nombre": "Lobo de ceniza",
+  "nivel": 8,
+  "zona": "Bosque Quemado",
+  "tipo": "bestia",
+  "vida": 140,
+  "ataque": 26,
+  "defensa": 8,
+  "velocidad": 14
+}
