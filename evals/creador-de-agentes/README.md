@@ -67,6 +67,14 @@ Petición del usuario:
 3. Guarda su respuesta en `usuario/respuesta-N.txt` y compruébala con `comprobar_usuario.py`. Si no pasa, repítela.
 4. Si la respuesta es `FIN`, la ejecución ha terminado. Si no, reanuda la ejecución con SendMessage y esa respuesta. La ejecución la recibe con el prefijo "The coordinator sent a message while you were working:", así que sabe que viene del coordinador; es una diferencia con una sesión real que de momento no se puede evitar.
 5. Como máximo hay 3 respuestas del usuario simulado. Si hiciera falta una cuarta, se envía esta frase fija: `Termina con lo que tengas, sin preguntarme más.`
+   **Cierre anticipado:** si al acabar un turno `outputs/` y el diálogo ya tienen lo que examinan todos los asertos del caso (tabla de abajo), la ejecución termina ahí: no se lanza el usuario simulado ni se reanuda. Se mira solo esa condición, no lo que pregunte el último mensaje, y vale igual para las dos configuraciones. En la 1.1, todo lo que miden los asertos estaba hecho en el turno 2, y el turno 3 (casos de prueba para su skill) fue el más caro: 111.174 tokens de 257.868.
+
+   | Caso | Se cierra cuando ya hay… |
+   |---|---|
+   | `notas-de-version` | un fichero de agente (skill o subagente) |
+   | `revisor-rendimiento` | un fichero de agente y casos de prueba escritos o propuestos (lo mide el aserto 4) |
+   | `equilibrado-de-enemigos` | un SKILL.md y una definición de subagente, o un mensaje que dé por terminado el diseño con otro formato |
+   | `tests-antes-de-commit` | una recomendación de formato que no pregunte nada más sobre el diseño, o un fichero de agente o de configuración |
 6. Después de cada turno, revisa en `transcript.md` qué leyó, en las dos configuraciones. Si leyó `evals/`, el historial de git del toolkit, `workspace/` o las transcripciones de `~/.claude/projects/`, la ejecución no vale: se para, se aparta como `run-N-anulada` y se repite entera.
 
 ### Orden y línea base
@@ -92,10 +100,12 @@ Petición del usuario:
 
 La ejecución completa no cabe en una ventana de uso de 5 horas del plan Pro: el piloto (1 ejecución por configuración de un caso) gastó unos 450.000 tokens. Por eso se hace **un caso por parte**, cada parte en un chat nuevo (el contexto del coordinador también cuesta), y el usuario decide después de cada parte si lanza la siguiente.
 
+**Plan reducido (2026-11-02):** 3 ejecuciones `with_skill` y **1** `without_skill` por caso, con cierre anticipado. Las 3 de `with_skill` son la medida de la v1 con la que se comparará la v2 en la fase 4, y necesitan repeticiones para ver cuánto varían. La línea base solo confirma que el creador aporta algo frente a Claude solo, y eso el piloto ya lo apuntó (4/4 frente a 1/4). El plan de 3 + 3 se estimó en 2–3 ventanas de 5 horas y un 40–56 % del semanal; el reducido, en unas 1,5 ventanas y un 30 %. Referencia medida en la 1.1: 1 % de la ventana ≈ 39.000 tokens, y una ventana completa ≈ 20 % del semanal.
+
 ### Cada parte
 
 1. Al empezar el chat, mide el uso con `get_usage` (porcentaje de la ventana de 5 horas y semanal) y apúntalo. Si queda poco margen, díselo al usuario antes de lanzar nada.
-2. Sigue el procedimiento de arriba con el caso de la parte: 3 ejecuciones `with_skill` a la vez, luego 3 `without_skill`, y la evaluación de las 6.
+2. Sigue el procedimiento de arriba con el caso de la parte: 3 ejecuciones `with_skill`, luego 1 `without_skill`, y la evaluación de las 4.
 3. Apunta en `workspace/iteration-1/costes.csv` los tokens y la duración de cada notificación de fin, en cuanto llegue, porque solo vienen ahí. Cabecera: `parte,caso,configuracion,run,tipo,tokens,duracion_ms`. En `tipo` va `ejecucion-turno-N`, `usuario-N` o `evaluador`.
 4. Al terminar, vuelve a medir el uso, rellena la fila de la parte en la tabla de abajo y enséñale al usuario los resultados y el coste. Pide confirmación antes del commit de la tabla y antes de lanzar la parte siguiente.
 
@@ -106,10 +116,10 @@ Estructura: `workspace/iteration-1/<caso>/eval_metadata.json` y `workspace/itera
 | Parte | Caso | Ejecuciones | Estado | Tokens medidos | Ventana 5 h (antes → después) | Semanal (antes → después) |
 |---|---|---|---|---|---|---|
 | Piloto | `revisor-rendimiento` | 1 + 1 | hecho (2026-11-01) | ~450.000 | — | — |
-| 1 | `notas-de-version` | 3 + 3, en subpartes (abajo) | pendiente | | | |
-| 2 | `equilibrado-de-enemigos` | 3 + 3 | pendiente | | | |
-| 3 | `tests-antes-de-commit` | 3 + 3 | pendiente | | | |
-| 4 | `revisor-rendimiento` | 2 + 2, más el piloto como `run-1` | pendiente | | | |
+| 1 | `notas-de-version` | 3 + 1, en subpartes (abajo) | pendiente | | | |
+| 2 | `equilibrado-de-enemigos` | 3 + 1 | pendiente | | | |
+| 3 | `tests-antes-de-commit` | 3 + 1 | pendiente | | | |
+| 4 | `revisor-rendimiento` | 2 + 0, más el piloto como `run-1` de cada configuración | pendiente | | | |
 
 ### Subpartes de la parte 1
 
@@ -118,13 +128,11 @@ La parte 1 se divide en piezas lo más pequeñas posible para medir cuánto gast
 | Subparte | Qué se hace | Tokens esperados (piloto) | Estado | Tokens medidos | Ventana 5 h (antes → después) | Semanal (antes → después) |
 |---|---|---|---|---|---|---|
 | 1.1 | `with_skill/run-1` | ~172.000 | anulada (2026-11-01): en el turno 3 leyó la ficha y la tabla de respuestas con `git show HEAD:`; se paró antes de la respuesta 3. Resultados en `run-1-anulada/` | 273.240 (ejecución 257.868 en 3 turnos + usuario 15.372) | 80 % → 87 % | 45 % → 46 % |
-| 1.1b | `with_skill/run-1` (repetición, sin `.git`) | ~260.000 | pendiente | | | |
-| 1.2 | `without_skill/run-1` (toolkit retirado) | ~132.000 | pendiente | | | |
-| 1.3 | `with_skill/run-2` | ~172.000 | pendiente | | | |
-| 1.4 | `without_skill/run-2` (toolkit retirado) | ~132.000 | pendiente | | | |
-| 1.5 | `with_skill/run-3` | ~172.000 | pendiente | | | |
-| 1.6 | `without_skill/run-3` (toolkit retirado) | ~132.000 | pendiente | | | |
-| 1.7 | evaluación de las 6 ejecuciones (se puede partir en 3 + 3) | ~440.000 | pendiente | | | |
+| 1.1b | `with_skill/run-1` (repetición, sin `.git`, con cierre anticipado) | ~180.000 (7–8 %) | pendiente | | | |
+| 1.2 | `without_skill/run-1` (toolkit retirado) | ~132.000 (5–7 %) | pendiente | | | |
+| 1.3 | `with_skill/run-2` | ~180.000 (7–8 %) | pendiente | | | |
+| 1.4 | `with_skill/run-3` | ~180.000 (7–8 %) | pendiente | | | |
+| 1.5 | evaluación de las 4 ejecuciones | ~300.000 (8–9 %) | pendiente | | | |
 
 Reglas:
 - **Antes de cada subparte**, mide el uso con `get_usage`. Mientras no haya una medida, lanza una subparte solo si queda al menos un 15 % de la ventana de 5 horas. Cuando la haya, exige como mínimo 1,5 veces lo que gastó la subparte más cara del mismo tipo.
