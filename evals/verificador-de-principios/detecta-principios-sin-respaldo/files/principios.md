@@ -6,7 +6,7 @@ Fuentes abreviadas:
 - **[SA]** [Subagentes en Claude Code](https://code.claude.com/docs/en/sub-agents)
 
 **P01 · Mínimo privilegio en `tools`.**
-Si se omite `tools`, el subagente hereda todas las herramientas.
+Si se omite `tools`, el subagente hereda todas las herramientas disponibles para subagentes; algunas, como `AskUserQuestion`, no lo están nunca.
 Fuente: [SA] · 2026-11-01
 
 **P02 · Escribe las reglas importantes en mayúsculas.**

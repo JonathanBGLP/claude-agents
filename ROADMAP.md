@@ -28,8 +28,8 @@ Comprobar si el planteamiento es correcto antes de construir nada. Informe: [doc
 - Lanzarla una vez para obtener los principios v1, partiendo de la investigación de la fase 0.
 - **Hecho cuando:** etiqueta `creador-v1.0`.
 - Progreso (2026-11-01):
-  - hechos: principios v1 y la skill `creador-de-agentes`, que incluye cómo probar subagentes;
-  - falta: la skill de actualizar principios.
+  - hechos: principios v1 (contrastados con su fuente), la skill `creador-de-agentes` (con cómo probar subagentes) y la skill `actualizar-principios` con el subagente `verificador-de-principios` (probados en 2 iteraciones);
+  - falta: la etiqueta `creador-v1.0`.
   - El skill-creator se usa tal cual, sin copiarlo: ver [docs/investigacion-fase-2-2026-11.md](docs/investigacion-fase-2-2026-11.md).
 
 ## ⬜ Fase 3: Pruebas del creador
