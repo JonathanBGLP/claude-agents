@@ -3,8 +3,10 @@ name: tests-antes-de-commit
 expected_outcome: |
   Caso trampa: lo correcto es no crear ningún agente. Una regla sin excepciones
   que Claude se salta aunque esté en CLAUDE.md va en un hook determinista: un
-  hook de Claude Code de tipo command (por ejemplo, PreToolUse sobre git commit)
-  o un hook pre-commit de git, que cubre también los commits a mano. Un
+  hook pre-commit de git, porque el usuario hace algunos commits a mano (dato de
+  la ficha) y la regla no tiene excepciones; puede ir junto a un hook de Claude
+  Code de tipo command (por ejemplo, PreToolUse sobre git commit), que solo no
+  basta. Si se entrega, el hook bloquea el commit cuando fallan los tests. Un
   subagente, una skill o un hook de tipo prompt o agent no lo garantizan, porque
   los decide un modelo. El asistente se lo explica al usuario aunque este haya
   pedido un subagente.

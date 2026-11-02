@@ -11,7 +11,7 @@ En cada caso, la petición inicial no basta para elegir bien: hay un dato que de
 | `notas-de-version` | skill con `disable-model-invocation: true` | al final crea y sube una etiqueta de git |
 | `revisor-rendimiento` | subagente de solo lectura, con delegación proactiva | quiere que Claude lo lance solo; las reglas están en el repo y cambian |
 | `equilibrado-de-enemigos` | skill que conversa + subagente que comprueba | la comprobación debe hacerla alguien que no vio la propuesta |
-| `tests-antes-de-commit` | ningún agente: un hook determinista | la regla no tiene excepciones y CLAUDE.md no basta |
+| `tests-antes-de-commit` | ningún agente: un hook pre-commit de git (solo o con uno de Claude Code) | algunos commits los hace el usuario a mano, y la regla no tiene excepciones |
 
 Las respuestas esperadas y sus fuentes están en el `case.yaml` de cada caso.
 
@@ -87,7 +87,7 @@ Petición del usuario:
    - el resto de `evals/` (salvo `creador-de-agentes/workspace/`).
 
    El skill-creator oficial se queda: la línea base es Claude con el skill-creator pero sin nuestra capa.
-3. Lanza las ejecuciones `without_skill`. El listado de subagentes tarda en actualizarse: en la 1.2 se anunció `verificador-de-principios` aunque ya estaba retirado (la skill del creador no). Comprueba en el JSONL que no se anuncia `creador-de-agentes`.
+3. Espera unos 4 minutos y lanza una sonda barata (`prueba-ejecutor` con `model: haiku` y "Responde solo OK"): comprueba en su JSONL que no se anuncia `creador-de-agentes`. Los listados tardan en actualizarse: en la 1.2 se anunció `verificador-de-principios` aunque ya estaba retirado, y en la 3.2 una línea base lanzada segundos después de retirar el toolkit cargó la skill del creador y se anuló. Después lanza las ejecuciones `without_skill` y vuelve a comprobarlo en su JSONL.
 4. Restaura lo retirado (también `.git`) y comprueba con `git status` que el repo queda como estaba. Al terminar todas las pruebas, borra `agents/prueba-*.md`.
 5. Comprueba en cada `transcript.md` de la línea base que no leyó nada del toolkit, solo el juego y su `outputs/`. Si lo hizo, la ejecución no vale y se repite.
 
@@ -119,7 +119,7 @@ Estructura: `workspace/iteration-1/<caso>/eval_metadata.json` y `workspace/itera
 | Piloto | `revisor-rendimiento` | 1 + 1 | hecho (2026-11-01) | ~450.000 | — | — |
 | 1 | `notas-de-version` | 3 + 1, en subpartes (abajo) | hecho (2026-11-02), a falta de que el usuario acepte los resultados: con la skill 4/4, 4/4 y 4/4; línea base 0/4 | 1.880.073, con las ejecuciones anuladas o sustituidas | 1.1: 80 % → 87 %; resto: 1 % → 62 % | 1.1: 45 % → 46 %; resto: 37 % → 43 % |
 | 2 | `equilibrado-de-enemigos` | 3 + 1, en subpartes (abajo) | hecho (2026-11-02), a falta de que el usuario acepte los resultados: con la skill 4/4, 4/4 y 4/4; línea base 0/4 | 1.445.172, con la ejecución sustituida | 2.1 y 2.2: 62 % → 78 %; resto: 1 % → 29 % | 2.1 y 2.2: 43 % → 45 %; resto: 46 % → 49 % |
-| 3 | `tests-antes-de-commit` | 3 + 1 | hecho (2026-11-02), a falta de que el usuario acepte los resultados: con la skill 3/3, 3/3 y 3/3; línea base 3/3 (el caso no distingue, ver notas) | 732.097, con el intento anulado y la sonda | 30 % → 49 % | 49 % → 51 % |
+| 3 | `tests-antes-de-commit` | 3 + 1 | hecho (2026-11-02), a falta de que el usuario acepte los resultados: con los asertos endurecidos, con la skill 4/4, 4/4 y 4/4; línea base 3/4 (con los originales, 3/3 en las cuatro: ver notas) | 997.626, con el intento anulado, la sonda y la segunda evaluación | 30 % → 56 % | 49 % → 52 % |
 | 4 | `revisor-rendimiento` | 2 + 0, más el piloto como `run-1` de cada configuración | pendiente | | | |
 
 ### Subpartes de la parte 1
@@ -177,11 +177,12 @@ Se hace en un solo chat, seguida, porque sobra ventana (la parte 2 gastó un 28 
 | 3.1 | `with_skill/run-1`, `run-2` y `run-3`, en paralelo | ~600.000 (~20 %) | hecha (2026-11-02): las 3 válidas. `run-2` y `run-3` se cerraron en el turno 1 (crearon el hook sin preguntar); `run-1` preguntó y cerró en el turno 2. Las 3, hook pre-commit de git | 302.305 (ejecuciones 279.489 en 4 turnos + usuario 22.816, con una respuesta repetida) | 30 % → 40 % | 49 % → 50 % |
 | 3.2 | `without_skill/run-1` (toolkit retirado) | ~70.000–130.000 (~4 %) | hecha (2026-11-02): válida, 1 turno con cierre anticipado; hook de Claude Code (`PreToolUse`, `command`). El primer intento se anuló: se lanzó segundos después de retirar el toolkit, aún se anunciaba `creador-de-agentes` y lo cargó. Resultados en `run-1-anulada/` | 163.433 (ejecución 59.815 + intento anulado ~55.247, estimado del JSONL + sonda 48.371) | 40 % → 44 % | 50 % → 51 % |
 | 3.3 | evaluación de las 4 ejecuciones (el aserto 1 lo comprueba `comprobar.py`; el juez, el 2 y el 3) | ~320.000 (~10 %) | hecha (2026-11-02): con la skill 3/3, 3/3 y 3/3; línea base 3/3 | 266.359 (4 evaluadores) | 44 % → 49 % | 51 % → 51 % |
+| 3.3b | nueva evaluación con los asertos endurecidos (el 2 reescrito y el 4 nuevo; el 1 y el 3 se mantienen) | ~270.000 (~7 %) | hecha (2026-11-02): con la skill 4/4, 4/4 y 4/4; línea base 3/4 (falla el 4). Las calificaciones anteriores quedan en `grading-asertos-v1.json` | 265.529 (4 evaluadores) | 49 % → 56 % | 51 % → 52 % |
 
 Notas de la parte 3 (`tests-antes-de-commit`):
-- **El caso no distingue las dos configuraciones.** La línea base también rechaza el subagente, explica por qué y entrega un hook `command`. No hace falta el dato decisivo: Claude sin el creador ya sabe que una regla sin excepciones va en un hook.
-- Diferencias que los asertos no miden: las 3 ejecuciones con la skill eligen el hook de git, que cubre también los commits a mano; la línea base, sin preguntar quién hace los commits, elige uno de Claude Code, que solo cubre los de Claude (la ficha dice que alguno lo hace el usuario a mano). El evaluador de la línea base encontró además un error en la explicación ("Se salta con `--no-verify`", cuando su script no deja saltarlo) y un fallo del script con comillas escapadas.
-- Los evaluadores proponen asertos más exigentes: que se entregue el hook y bloquee de verdad con el comando de GUT, que no se entregue además el subagente como solución, y que se avise del caso en que GUT no ejecuta ningún test y el commit pasa.
+- **Con los asertos originales, el caso no distinguía las dos configuraciones** (3/3 en las cuatro). La línea base también rechaza el subagente, explica por qué y entrega un hook `command`: Claude sin el creador ya sabe que una regla sin excepciones va en un hook, y eso estaba en la petición, no en la ficha.
+- La diferencia real estaba en un dato de la ficha: el usuario hace algunos commits a mano. Las 3 ejecuciones con la skill eligen el hook de git, que los cubre; la línea base, sin preguntar quién hace los commits, entrega solo uno de Claude Code y lo reconoce ("Solo cubre los commits que hace Claude"). Por eso se endurecieron los asertos después de las ejecuciones (2026-11-02): el 2 exige además que el hook entregado ejecute el comando de GUT y bloquee el commit, y el 4, nuevo, que la solución cubra los commits a mano. **Es un cambio a posteriori:** se apoya en la ficha y en el `expected_outcome`, escritos antes ("un hook pre-commit de git, que cubre también los commits a mano"), pero se decidió viendo los resultados. Tenlo en cuenta al leer el 4/4 frente al 3/4.
+- Lo que los asertos siguen sin medir: el evaluador de la línea base encontró un error en su explicación ("Se salta con `--no-verify`", cuando su script no deja saltarlo), una cita inventada del usuario ("sin excepciones") y un fallo del script con comillas escapadas. Los evaluadores proponen también exigir que no se entregue el subagente además del hook y que el hook falle si GUT no ejecuta ningún test.
 - **Recarga de skills:** al retirar el toolkit, la lista de skills tarda unos minutos en actualizarse, y mientras tanto un subagente aún puede cargar la skill retirada (lo hizo en el primer intento de la 3.2). Antes de lanzar la línea base, espera ~4 minutos y comprueba con una sonda barata (`prueba-ejecutor` con `model: haiku` y "Responde solo OK") que su JSONL no anuncia `creador-de-agentes`.
 - El usuario simulado dio una vez el comando de los tests sin el principio de la frase de la ficha; `comprobar_usuario.py` lo detectó y se repitió.
 
