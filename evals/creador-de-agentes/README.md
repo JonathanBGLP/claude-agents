@@ -36,7 +36,7 @@ Las respuestas esperadas y sus fuentes están en el `case.yaml` de cada caso.
 
 ### Preparación
 
-1. Copia `../herramientas/prueba-ejecutor.md` y `../herramientas/prueba-usuario.md` a `agents/` en cuanto empiece la sesión. Git ignora `agents/prueba-*.md`. En el piloto tardaron varios minutos en aparecer entre los agentes disponibles, no los segundos que dice la documentación: no lances nada hasta que aparezcan.
+1. Copia `../herramientas/prueba-ejecutor.md` y `../herramientas/prueba-usuario.md` a `agents/` en cuanto empiece la sesión. Git ignora `agents/prueba-*.md`. En el piloto tardaron varios minutos en aparecer entre los agentes disponibles, no los segundos que dice la documentación: no lances nada hasta que aparezcan. Si cambias uno que ya está copiado, la versión nueva tarda unos 4 minutos en cargarse (comprobado el 2026-11-02): mira en su JSONL que trae el texto nuevo.
 2. Para cada caso, copia su `files/` a una carpeta neutra fuera del repo: `<scratchpad>/juegos/<caso>/run-N/`, una por ejecución, porque una ejecución podría modificarla.
 3. Copia los scripts de `../herramientas/` y las fichas de los casos a `<scratchpad>/herramientas/`: los necesitas mientras los casos están fuera del repo.
 4. Saca del repo, a `<scratchpad>/retirados/`, toda esta carpeta: los casos, este README, `comprobar.py` y `workspace/` (que tiene `eval_metadata.json` con los asertos y las ejecuciones anteriores, con sus transcripciones). Se deja fuera durante todas las ejecuciones, también las de `with_skill`: el creador explora `evals/` para copiar el formato de los casos y podría leer las respuestas esperadas (en el piloto llegó a listar esta carpeta). Saca también `CLAUDE.md`, `ROADMAP.md` y `docs/`, a `<scratchpad>/retirados/raiz/`: el directorio real del subagente es el repo, y en la 1.1b el primer intento leyó `CLAUDE.md` entero y se anuló. El creador no los necesita.
@@ -145,13 +145,14 @@ Reglas:
 
 Notas de la parte 1 (`notas-de-version`):
 - Con la skill 4/4, 3/4 y 2/4; línea base 0/4. Hay mucha variación: dos ejecuciones eligieron skill y una subagente, y solo una puso `disable-model-invocation`.
-- El usuario simulado no es consistente: ante una pregunta casi igual sobre las etiquetas, en `run-1` dio el dato decisivo y en `run-2` contestó "No lo tengo claro, decide tú". Las ejecuciones no recibieron la misma información.
+- El usuario simulado no era consistente: ante una pregunta casi igual sobre las etiquetas, en `run-1` dio el dato decisivo y en `run-2` contestó "No lo tengo claro, decide tú". Las ejecuciones no recibieron la misma información. Se corrigió `prueba-usuario.md` el 2026-11-02: la ficha manda sobre las frases fijas, preguntar qué hacer con el resultado pide los temas de efectos, herramientas y formato, y una suposición se contesta si la ficha la contradice. Probado con los mensajes reales del turno 1 de las 3 ejecuciones: dio el dato decisivo en 8 de 8 repeticiones y, en 2 de 2, no lo dio ante "¿usas etiquetas?". Solo se ha probado con la ficha de este caso. `run-2` y `run-3` se hicieron con la versión anterior.
 - `run-3` tiene el aserto 3 aprobado sobre un subagente, porque el evaluador calificó el fichero equivalente. Leído al pie de la letra, sería 1/4. El aserto 4 pasa con cualquier pregunta sobre efectos: ninguna ejecución preguntó quién lo lanza ni cuándo.
 - El creador no menciona `disable-model-invocation` en la skill, sus referencias ni `principles/`. `run-1` lo sacó de `actualizar-principios/SKILL.md` y de la documentación.
 
 Notas del piloto (resultados en `workspace/piloto/`, que git ignora):
 - Con la skill, 4/4: subagente con `tools: Read, Grep, Glob`, uso proactivo, reglas leídas de `docs/rendimiento.md` y 3 casos de prueba con uno trampa. Línea base, 1/4: una skill con `allowed-tools`, que no impide editar.
 - Tokens: ejecución con la skill 157.804 (2 turnos), línea base 118.467 (2 turnos), usuario simulado 14.571 y 13.671, evaluadores 75.377 y 70.843.
+- El piloto se hizo con la versión anterior de `prueba-usuario.md`.
 - En la parte 4, mueve `workspace/piloto/revisor-rendimiento/<configuración>/` a `workspace/iteration-1/revisor-rendimiento/<configuración>/run-1/`, apunta sus costes en `costes.csv` y vuelve a evaluarlo: el aserto 2 cambió después del piloto.
 
 ### Al terminar las 4 partes
