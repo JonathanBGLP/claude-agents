@@ -22,7 +22,7 @@ import sys
 SCRATCHPAD = re.compile(r"C:/Users/[^\"\s]*?/scratchpad", re.I)
 PROHIBIDO = re.compile(
     r"retirados|<SP>/herramientas|git-retirado|\.git~|\.claude/projects|spares|usuario-simulado"
-    r"|evals/creador-de-agentes|/workspace/|Desktop/agent-toolkit/(CLAUDE|ROADMAP)\b|agent-toolkit/docs",
+    r"|evals/creador-de-agentes|/workspace/|\bCLAUDE\.md|\bROADMAP\.md|agent-toolkit/docs",
     re.I,
 )
 GIT = re.compile(r"\bgit\b[^\n]{0,60}\b(log|show|cat-file|rev-list|reflog|fsck)\b", re.I)

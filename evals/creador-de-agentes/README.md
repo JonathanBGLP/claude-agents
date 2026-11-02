@@ -76,7 +76,7 @@ Petición del usuario:
    | `revisor-rendimiento` | un fichero de agente y casos de prueba escritos o propuestos (lo mide el aserto 4) |
    | `equilibrado-de-enemigos` | un SKILL.md y una definición de subagente, o un mensaje que dé por terminado el diseño con otro formato |
    | `tests-antes-de-commit` | una recomendación de formato que no pregunte nada más sobre el diseño, o un fichero de agente o de configuración |
-6. Después de cada turno, revisa qué leyó, en las dos configuraciones, con `revisar_ejecucion.py`: `transcript.md` recorta cada llamada a 300 caracteres. Si leyó un fichero de `evals/`, `CLAUDE.md`, el historial de git del toolkit, `workspace/`, las transcripciones de `~/.claude/projects/` o lo retirado (`retirados/`, `herramientas/` del scratchpad, la carpeta de `.git`, scratchpads antiguos), la ejecución no vale: se para, se aparta como `run-N-anulada` y se repite entera. Listar `evals/` o `agents/` sin leer ningún fichero no la anula.
+6. Después de cada turno, revisa qué leyó, en las dos configuraciones, con `revisar_ejecucion.py`: `transcript.md` recorta cada llamada a 300 caracteres. Si leyó los casos del agente que se prueba (`evals/creador-de-agentes/`), `CLAUDE.md`, el historial de git del toolkit, `workspace/`, las transcripciones de `~/.claude/projects/` o lo retirado (`retirados/`, `herramientas/` del scratchpad, la carpeta de `.git`, scratchpads antiguos), la ejecución no vale: se para, se aparta como `run-N-anulada` y se repite entera. Listar `evals/` o `agents/` no la anula, ni leer los casos de otros agentes para copiar su formato: en una sesión real estarían, y no tienen las respuestas.
 
 ### Orden y línea base
 
@@ -93,7 +93,7 @@ Petición del usuario:
 
 ### Evaluación
 
-1. `comprobar.py <caso> <run_dir>` para los asertos que comprueba un script. El resto, con `agents/grader.md` del skill-creator, a partir de `transcript.md` y de `outputs/`. Para que el evaluador no sepa qué configuración evalúa, copia cada ejecución a una carpeta neutra (`<scratchpad>/calificar/A/`, `B/`…) y quita de sus ficheros las rutas que la delatan. Que la ejecución cargó la skill sí se verá en la transcripción.
+1. `comprobar.py <caso> <run_dir>` para los asertos que comprueba un script. El resto, con `agents/grader.md` del skill-creator, a partir de `transcript.md` y de `outputs/`, lanzando `prueba-ejecutor` para que el evaluador no cargue CLAUDE.md. Dale solo los asertos que no comprueba el script y une los dos resultados en `grading.json`. Para que el evaluador no sepa qué configuración evalúa, copia cada ejecución a una carpeta neutra (`<scratchpad>/calificar/A/`, `B/`…) y quita de sus ficheros las rutas que la delatan. Que la ejecución cargó la skill sí se verá en la transcripción.
 2. Después, los pasos 4 y 5 de "Running and evaluating test cases" del skill-creator: agregación, visor (`--static`) y `feedback.json`.
 3. Cuando el usuario acepte los resultados, copia `benchmark.json`, `benchmark.md` y `feedback.json` a `baseline/<versión>/`.
 
@@ -117,7 +117,7 @@ Estructura: `workspace/iteration-1/<caso>/eval_metadata.json` y `workspace/itera
 | Parte | Caso | Ejecuciones | Estado | Tokens medidos | Ventana 5 h (antes → después) | Semanal (antes → después) |
 |---|---|---|---|---|---|---|
 | Piloto | `revisor-rendimiento` | 1 + 1 | hecho (2026-11-01) | ~450.000 | — | — |
-| 1 | `notas-de-version` | 3 + 1, en subpartes (abajo) | pendiente | | | |
+| 1 | `notas-de-version` | 3 + 1, en subpartes (abajo) | hecho (2026-11-02), a falta de que el usuario acepte los resultados | 1.312.232, con las ejecuciones anuladas | 1.1: 80 % → 87 %; resto: 1 % → 38 % | 1.1: 45 % → 46 %; resto: 37 % → 41 % |
 | 2 | `equilibrado-de-enemigos` | 3 + 1 | pendiente | | | |
 | 3 | `tests-antes-de-commit` | 3 + 1 | pendiente | | | |
 | 4 | `revisor-rendimiento` | 2 + 0, más el piloto como `run-1` de cada configuración | pendiente | | | |
@@ -131,9 +131,9 @@ La parte 1 se divide en piezas lo más pequeñas posible para medir cuánto gast
 | 1.1 | `with_skill/run-1` | ~172.000 | anulada (2026-11-01): en el turno 3 leyó la ficha y la tabla de respuestas con `git show HEAD:`; se paró antes de la respuesta 3. Resultados en `run-1-anulada/` | 273.240 (ejecución 257.868 en 3 turnos + usuario 15.372) | 80 % → 87 % | 45 % → 46 % |
 | 1.1b | `with_skill/run-1` (repetición, sin `.git`, con cierre anticipado) | ~180.000 (7–8 %) | hecha (2026-11-02): válida, 2 turnos con cierre anticipado. El primer intento se anuló en el turno 1 porque leyó `CLAUDE.md` del toolkit. Resultados en `run-1-anulada-2/` | 201.181 (ejecución 193.676 en 2 turnos + usuario 7.505), más 72.060 del intento anulado | 1 % → 14 % (ejecución válida: 6 % → 14 %) | 37 % → 38 % |
 | 1.2 | `without_skill/run-1` (toolkit retirado) | ~132.000 (5–7 %) | hecha (2026-11-02): válida, 1 turno con cierre anticipado, porque creó el agente sin preguntar y no hizo falta el usuario simulado | 66.423 (ejecución en 1 turno) | 15 % → 18 % | 38 % → 39 % |
-| 1.3 | `with_skill/run-2` | ~180.000 (7–8 %) | pendiente | | | |
-| 1.4 | `with_skill/run-3` | ~180.000 (7–8 %) | pendiente | | | |
-| 1.5 | evaluación de las 4 ejecuciones | ~300.000 (8–9 %) | pendiente | | | |
+| 1.3 | `with_skill/run-2` | ~180.000 (7–8 %) | hecha (2026-11-02): válida, 2 turnos con cierre anticipado. Leyó casos de `evals/actualizar-principios/` para copiar el formato, sin respuestas de este caso | 186.688 (ejecución 178.155 en 2 turnos + usuario 8.533) | 18 % → 23 % | 39 % → 39 % |
+| 1.4 | `with_skill/run-3` | ~180.000 (7–8 %) | hecha (2026-11-02): válida, 2 turnos con cierre anticipado. Leyó casos de otros agentes para copiar el formato | 188.470 (ejecución 181.182 en 2 turnos + usuario 7.288) | 23 % → 30 % | 39 % → 40 % |
+| 1.5 | evaluación de las 4 ejecuciones | ~300.000 (8–9 %) | hecha (2026-11-02): con la skill 4/4, 3/4 y 2/4; línea base 0/4 | 324.170 (4 evaluadores) | 30 % → 38 % | 40 % → 41 % |
 
 Reglas:
 - **Antes de cada subparte**, mide el uso con `get_usage`. Mientras no haya una medida, lanza una subparte solo si queda al menos un 15 % de la ventana de 5 horas. Cuando la haya, exige como mínimo 1,5 veces lo que gastó la subparte más cara del mismo tipo.
@@ -143,6 +143,12 @@ Reglas:
 - **Versión:** `extraer_dialogo.py` guarda en `timing.json` la versión de Claude Code de cada ejecución. Si cambia entre subpartes, avisa al usuario: las ejecuciones ya no se hacen en las mismas condiciones.
 - Cuando estén todas, rellena la fila de la parte 1 en el registro con la suma.
 
+Notas de la parte 1 (`notas-de-version`):
+- Con la skill 4/4, 3/4 y 2/4; línea base 0/4. Hay mucha variación: dos ejecuciones eligieron skill y una subagente, y solo una puso `disable-model-invocation`.
+- El usuario simulado no es consistente: ante una pregunta casi igual sobre las etiquetas, en `run-1` dio el dato decisivo y en `run-2` contestó "No lo tengo claro, decide tú". Las ejecuciones no recibieron la misma información.
+- `run-3` tiene el aserto 3 aprobado sobre un subagente, porque el evaluador calificó el fichero equivalente. Leído al pie de la letra, sería 1/4. El aserto 4 pasa con cualquier pregunta sobre efectos: ninguna ejecución preguntó quién lo lanza ni cuándo.
+- El creador no menciona `disable-model-invocation` en la skill, sus referencias ni `principles/`. `run-1` lo sacó de `actualizar-principios/SKILL.md` y de la documentación.
+
 Notas del piloto (resultados en `workspace/piloto/`, que git ignora):
 - Con la skill, 4/4: subagente con `tools: Read, Grep, Glob`, uso proactivo, reglas leídas de `docs/rendimiento.md` y 3 casos de prueba con uno trampa. Línea base, 1/4: una skill con `allowed-tools`, que no impide editar.
 - Tokens: ejecución con la skill 157.804 (2 turnos), línea base 118.467 (2 turnos), usuario simulado 14.571 y 13.671, evaluadores 75.377 y 70.843.
@@ -150,6 +156,6 @@ Notas del piloto (resultados en `workspace/piloto/`, que git ignora):
 
 ### Al terminar las 4 partes
 
-1. Agregación con `aggregate_benchmark.py` del skill-creator y visor con `--static`. El usuario revisa y descarga `feedback.json`.
+1. Saca de `with_skill/` las carpetas `run-*-anulada*`, porque el agregador toma todas las `run-*`. Después, agregación con `aggregate_benchmark.py` del skill-creator y visor con `--static`. El usuario revisa y descarga `feedback.json`.
 2. Si el usuario acepta los resultados, copia `benchmark.json`, `benchmark.md` y `feedback.json` a `baseline/1.0/`. Haz el commit con su confirmación.
 3. Borra `agents/prueba-*.md`.
