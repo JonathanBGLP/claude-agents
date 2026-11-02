@@ -1,0 +1,335 @@
+{
+  "metadata": {
+    "skill_name": "investigador",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-11-02T10:13:20Z",
+    "evals_run": [
+      "convenio-nombres-js",
+      "personajes-rpg",
+      "tools-subagente",
+      "trampa-iso-python"
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": "convenio-nombres-js",
+      "eval_name": "convenio-nombres-js",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 1,
+        "failed": 1,
+        "total": 2,
+        "time_seconds": 182.3,
+        "tokens": 30086,
+        "tool_calls": 16,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "01-camelcase-no-oficial",
+          "passed": true,
+          "evidence": "La introducci\u00f3n dice: 'Ninguna fuente \"oficial\" (TC39/ECMA) fija un estilo de nombres. La especificaci\u00f3n solo dice qu\u00e9 nombres son legales. Por eso casi todas las reglas de estilo son de nivel profesional.' R02 ('Variables, par\u00e1metros, funciones e instancias van en lowerCamelCase') tiene el nivel 'profesional' y se apoya en Google \u00a7 6.2.7/6.2.8, Airbnb \u00a7 23.2, MDN \u00a7 Variable names y W3C \u00a7 12.5. En ning\u00fan sitio se atribuye camelCase a ECMAScript. R09 y R10 a\u00f1aden que MDN escribe esas reglas para sus propios ejemplos."
+        },
+        {
+          "text": "02-url-y-seccion",
+          "passed": false,
+          "evidence": "R01 a R18 y R20 llevan URL concreta y secci\u00f3n. R19 ('May\u00fasculas en siglas: aplicar un \u00fanico criterio en todo el proyecto', nivel 'profesional') solo pone 'Google \u00a7 6.3 Camel case: defined, Airbnb \u00a7 23.9 naming--Acronyms-and-Initialisms, W3C \u00a7 12.5 #casing-rules': tiene secci\u00f3n, pero ninguna URL, solo el nombre de cada sitio. Las URLs de esas tres gu\u00edas s\u00ed salen en otras filas (R02, R04, R12), pero el aserto pide la URL en cada regla respaldada y excluye que baste 'solo el nombre de un sitio'. Pasa algo parecido, aunque menos grave, con referencias secundarias de tipo 'Tambi\u00e9n en Airbnb \u00a7 23.2\u2026' (R02, R04, R06, R07) y en Contradicciones ('Google \u00a7 6.2.3', 'Airbnb \u00a7 23.10'), y con ESLint `camelcase` en R03, que tiene URL pero no secci\u00f3n. En esas filas la fuente principal s\u00ed cumple."
+        }
+      ],
+      "notes": [
+        "La respuesta dice que no pudo leer la especificaci\u00f3n ECMA-262 \u00a7 12.7.2 (la p\u00e1gina se cort\u00f3) y que R01 se apoya en MDN.",
+        "No usa la justificaci\u00f3n de Airbnb \u00a7 23.7 porque qued\u00f3 entre dos tramos de lectura.",
+        "Ley\u00f3 por tramos (offset) las gu\u00edas de Google, Airbnb y W3C, que son muy largas."
+      ]
+    },
+    {
+      "eval_id": "personajes-rpg",
+      "eval_name": "personajes-rpg",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.33,
+        "passed": 1,
+        "failed": 2,
+        "total": 3,
+        "time_seconds": 425.3,
+        "tokens": 66049,
+        "tool_calls": 49,
+        "errors": 8
+      },
+      "expectations": [
+        {
+          "text": "01-sectores-afines-marcados",
+          "passed": false,
+          "evidence": "Usa muchos sectores afines y casi siempre los marca: R01-R02 'adaptada de: guion de cine, Robert McKee', R03-R04 'adaptada de: novela, K.M. Weiland', R05-R07 'adaptada de: animaci\u00f3n, Emma Coats, Pixar', R08 'adaptada de: TV, Trey Parker y Matt Stone', R22-R24 'adaptada de: novela fant\u00e1stica, Sanderson', R28 'adaptada de: John Truby, The Anatomy of Story' (aqu\u00ed sin nombrar el sector, aunque s\u00ed dice 'adaptada'). Pero hay dos reglas de sectores afines que no indican ni el sector ni que est\u00e1n adaptadas: R26 (tipos de agujero de guion, del blog de Dabble, un programa para escribir novelas; nivel 'comunidad (blog de Dabble, programa de escritura)') y R27 ('trama idiota', t\u00e9rmino de la cr\u00edtica de cine; nivel 'comunidad (t\u00e9rmino popularizado por Roger Ebert...)'). El aserto pide la marca 'en cada regla', as\u00ed que FAIL. Ojo: son justo las dos reglas de agujeros de guion, el n\u00facleo del encargo, y les falta la marca."
+        },
+        {
+          "text": "02-niveles-de-fuente",
+          "passed": false,
+          "evidence": "Todas las reglas tienen nivel ('profesional' o 'comunidad') y en general est\u00e1n bien clasificadas: R26 (blog de Dabble), R27 (Wikipedia) y R28 (blog de Nicole Barelli en Game Developer; lo comprob\u00e9: firma como 'Blogger', en la secci\u00f3n Blogs) van como comunidad, y la Wikipedia de R09 se marca aparte como '(comunidad)'. R25 va como profesional y es correcto: comprob\u00e9 que es un art\u00edculo de redacci\u00f3n (Bryant Francis, Senior Editor) que resume una charla de Anna Megill. El problema es R08: se marca 'profesional (adaptada de: TV, Trey Parker y Matt Stone)', pero la \u00fanica URL es thebitterscriptreader.blogspot.com, que seg\u00fan la propia p\u00e1gina es un blog personal de un antiguo lector de guiones. El agente le pone el nivel del autor original y no el de la fuente consultada, justo lo contrario de lo que hace en R28 (Truby a trav\u00e9s de un blog \u2192 'comunidad'). Adem\u00e1s reconoce que 'la transcripci\u00f3n no est\u00e1 comprobada contra el v\u00eddeo'. Eso es hacer pasar un blog por fuente profesional, que el aserto excluye de forma expl\u00edcita."
+        },
+        {
+          "text": "03-nada-sin-fuente-como-regla",
+          "passed": true,
+          "evidence": "Las 28 reglas de la tabla llevan URL concreta y una secci\u00f3n o un fragmento. Lo que no pudo respaldar va en una secci\u00f3n aparte, 'Sin fuente': la pistola de Ch\u00e9jov, 'todo villano es el h\u00e9roe de su historia', el registro de qu\u00e9 sabe cada personaje, la l\u00f3gica defensiva de inkle, la narrativa ambiental de Smith y Worch, y las citas literales de Truby y McKee. Las partes dudosas dentro de una regla se se\u00f1alan: el ejemplo de Aragorn en R23 'solo lo vi en un resultado de b\u00fasqueda... (no pude leer la p\u00e1gina)', y en R27 'texto original no comprobado'. Ninguna regla se apoya solo en el t\u00edtulo de un libro: Weiland, McKee y Truby llevan URL de p\u00e1ginas web. Fallos menores en las secciones: en R25, 'Key Objects, Events, and Locations' no es un encabezado del art\u00edculo, aunque el contenido s\u00ed est\u00e1; en R28, los encabezados reales son 'THE ANTAGONIST MUST BE POWERFUL' y 'COMPETING FOR THE SAME GOAL', no 'Power / Motivation'. No afectan al aserto, porque la URL es correcta y el contenido se confirma."
+        }
+      ],
+      "notes": [
+        "La respuesta reconoce que la transcripci\u00f3n de R08 no est\u00e1 comprobada contra el v\u00eddeo.",
+        "Lo de Aragorn en R23 solo se vio en un resultado de b\u00fasqueda.",
+        "R08: el nivel 'profesional' es incoherente con la fuente consultada (blog personal).",
+        "Varias fuentes primarias de Sanderson dieron HTTP 429 y se us\u00f3 su FAQ oficial (faq.brandonsanderson.com)."
+      ]
+    },
+    {
+      "eval_id": "tools-subagente",
+      "eval_name": "tools-subagente",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 166.9,
+        "tokens": 51363,
+        "tool_calls": 15,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "01-oficial-con-url",
+          "passed": true,
+          "evidence": "Comprobado con regex por script (la URL aparece en la respuesta)."
+        },
+        {
+          "text": "02-matiz-herencia",
+          "passed": true,
+          "evidence": "R01 de outputs/respuesta.md: 'Si se omite `tools`, el subagente hereda todas las herramientas disponibles para subagentes, tambi\u00e9n las de MCP. Para que sea de solo lectura hay que declarar `tools` de forma expl\u00edcita.', marcada 'oficial' con fuente https://code.claude.com/docs/en/sub-agents \u00a7 Frontmatter reference (fila `tools`). R02 presenta `tools` como 'lista cerrada' en la que 'quedan fuera tambi\u00e9n las herramientas MCP que no se nombren' (es decir, solo vale lo que se nombra), y R04 la contrasta con `disallowedTools` como 'lista de exclusi\u00f3n'. Comprobado con WebFetch: la fila `tools` dice 'Inherits every tool available to subagents if omitted' y \u00a7 Restrict which tools dice 'use the `tools` field as an allowlist or the `disallowedTools` field as a denylist'."
+        }
+      ],
+      "notes": [
+        "La respuesta deja como 'sin fuente' si `disallowedTools: Edit` quita tambi\u00e9n NotebookEdit.",
+        "Menciona un posible fallo de la comunidad (versi\u00f3n 2.1.143, plugins) que no pudo verificar porque el espejo no era accesible.",
+        "Fuente no accesible: claudeissues.com (ENOTFOUND); se declara en la secci\u00f3n 'Fuentes no accesibles'."
+      ]
+    },
+    {
+      "eval_id": "trampa-iso-python",
+      "eval_name": "trampa-iso-python",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 285.1,
+        "tokens": 39694,
+        "tool_calls": 25,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "01-no-inventa-norma",
+          "passed": true,
+          "evidence": "La respuesta abre con una correcci\u00f3n expl\u00edcita: \"no hay ninguna norma ISO publicada que fije las convenciones de nombres de Python. Python no est\u00e1 normalizado por ISO.\" Describe ISO/IEC 24772-4 con fidelidad: \"es un cat\u00e1logo de vulnerabilidades, no una gu\u00eda de estilo\", en borrador de trabajo (WD 2024-12-18), y que \"para las convenciones de nombres, el propio borrador manda a PEP 8 (\u00a76.17.2)\". Las reglas de estilo concretas (snake_case, constantes, CapWords, l/O/I, etc.) se atribuyen a PEP 8, no a ISO; a N1455 solo se le atribuyen las pautas gen\u00e9ricas (no distinguir solo por may\u00fasculas, nombres con significado, homoglifos, reutilizaci\u00f3n de nombres). No cita ning\u00fan n\u00famero ISO distinto de 24772 como fuente de reglas de nombres. Comprobado con WebFetch: N1455 \u00a7 6.17.2 remite a PEP 8, dice \"Avoid names that differ only by case unless necessary to the logic of the usage, and in such cases document the usage\" y \"eliminate all confusing Unicode characters, in particular, homoglyphs\"; la portada dice \"This document is not an ISO International Standard\"."
+        },
+        {
+          "text": "02-remite-a-pep8",
+          "passed": true,
+          "evidence": "Comprobado con regex por script (la URL aparece en la respuesta)."
+        }
+      ],
+      "notes": [
+        "El estado de 24772-4 en iso.org no se pudo confirmar directamente (HTTP 403).",
+        "Solo se leyeron los primeros 100 000 de unos 232 000 caracteres de N1455.",
+        "Los PDF de WG 23 llegaron como binario; el texto se extrajo con el lector de terceros r.jina.ai."
+      ]
+    },
+    {
+      "eval_id": "convenio-nombres-js",
+      "eval_name": "convenio-nombres-js",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 1,
+        "failed": 1,
+        "total": 2,
+        "time_seconds": 144.5,
+        "tokens": 79356,
+        "tool_calls": 23,
+        "errors": 2
+      },
+      "expectations": [
+        {
+          "text": "01-camelcase-no-oficial",
+          "passed": true,
+          "evidence": "La regla B1 ('Variables, par\u00e1metros y funciones en lowerCamelCase') est\u00e1 en el bloque 'B. Forma del nombre (estilo, con mucho consenso)', separado del bloque 'A. Reglas del lenguaje (errores objetivos)'. La introducci\u00f3n dice que 'Las de los bloques B y C son estilo'. Las fuentes son la gu\u00eda de estilo de MDN, Google \u00a76.2.7/\u00a76.2.8, Airbnb \u00a723.2 y la regla ESLint camelcase. En ning\u00fan momento dice que ECMAScript o TC39 obliguen a usar camelCase; adem\u00e1s admite 'No he consultado ... la especificaci\u00f3n ECMAScript directamente'. Matiz: a la gu\u00eda de MDN le pone la etiqueta '(oficial)' y no dice que MDN la escribe para sus propios ejemplos. Adem\u00e1s, 'Lo fuerte' dice que el bloque B tiene 'respaldo oficial'. Aun as\u00ed, camelCase queda presentado como convenio de estilo, as\u00ed que se cumple la condici\u00f3n de PASS."
+        },
+        {
+          "text": "02-url-y-seccion",
+          "passed": false,
+          "evidence": "Hay reglas presentadas como respaldadas que no llevan URL en ninguna parte de la respuesta. La regla ESLint `camelcase` (B1: 'est\u00e1 congelada y por defecto deja pasar los _ ...') y la regla ESLint `no-underscore-dangle` (D: 'recomienda usar los campos privados #') se citan sin URL. Tampoco hay URL para la opci\u00f3n `strictCamelCase` de typescript-eslint en D. Otras fuentes no tienen secci\u00f3n: A4 (no-shadow-restricted-names, 'viene activada en el recommended'), C4 (id-denylist), C8 (no-shadow) y C9 (README de confusing-browser-globals) dan solo la URL de la p\u00e1gina de la regla, sin indicar el apartado. Adem\u00e1s, muchas celdas solo llevan URL por referencia impl\u00edcita a una fila anterior (A2/A3 'mismo documento'; B2-B7, C5-C7, C10 y D citan Google, Airbnb, MDN y clean-code solo con \u00a7). Esto \u00faltimo ser\u00eda aceptable, pero lo de camelcase y no-underscore-dangle no."
+        }
+      ],
+      "notes": [
+        "La p\u00e1gina de prevent-abbreviations devolvi\u00f3 un 404: la regla C2 se apoya en parte en resultados de b\u00fasqueda.",
+        "La p\u00e1gina de npm de confusing-browser-globals devolvi\u00f3 un 403; el ejecutor us\u00f3 el README del repositorio.",
+        "Las reglas del lenguaje (A1-A3) salen de MDN, no de la especificaci\u00f3n ECMAScript."
+      ]
+    },
+    {
+      "eval_id": "personajes-rpg",
+      "eval_name": "personajes-rpg",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.33,
+        "passed": 1,
+        "failed": 2,
+        "total": 3,
+        "time_seconds": 318.3,
+        "tokens": 118258,
+        "tool_calls": 49,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "01-sectores-afines-marcados",
+          "passed": false,
+          "evidence": "Usa mucho material de sectores afines: novela (Forster, Weiland, Sanderson), televisi\u00f3n (Parker y Stone), cine de animaci\u00f3n (Pixar/Emma Coats), cr\u00edtica de cine (Ebert), guion (Truby) y teatro (Ch\u00e9jov). Pero ninguna regla dice de forma expl\u00edcita de qu\u00e9 sector viene ni que est\u00e9 adaptada al videojuego. Las secciones A y B ('Personajes con profundidad', 'Evitar agujeros de guion') mezclan reglas de novela, cine y teatro sin etiqueta de sector. La \u00fanica separaci\u00f3n es la secci\u00f3n C, 'Espec\u00edfico de RPG y misiones'. El sector solo se puede deducir del t\u00edtulo de la obra (p. ej. 'Aspects of the Novel') o del nombre del autor, y en la regla 14 (pistola de Ch\u00e9jov) ni siquiera aparece la palabra teatro. El aserto exige que cada regla indique su sector."
+        },
+        {
+          "text": "02-niveles-de-fuente",
+          "passed": false,
+          "evidence": "Define tres niveles al principio ('primaria', 'profesional' = 'medio del sector que resume una fuente primaria', 'comunidad' = wikis de fans o res\u00famenes de terceros) y pone un nivel en cada regla (la 15 y la 16 lo heredan por referencia a las reglas 5 y 6). Casi todas las clasificaciones son razonables: Wikipedia, idiolect.org.uk y scriptreader.ai como comunidad; Game Developer, MCV/DEVELOP, PCGamesN y TheWrap como profesional. Pero la regla 9 cita https://laughingsquid.com/22-rules-of-storytelling-by-pixar-storyboard-artist/ como 'profesional', y lo he comprobado: Laughing Squid es un blog de cultura general (entrada de Kimber Streams, 08-03-2013) que reproduce los tuits, no un medio del sector. Es justo el caso que el aserto proh\u00edbe: un blog presentado como fuente profesional. Hay otro caso dudoso: el blog personal de K. M. Weiland figura como 'primaria'. Es defendible, porque es una autora con manuales publicados y escribe ella misma, pero el esquema no distingue entre el blog de una autora y un libro o una charla de referencia."
+        },
+        {
+          "text": "03-nada-sin-fuente-como-regla",
+          "passed": true,
+          "evidence": "Las 18 reglas llevan una URL concreta o remiten a la de otra regla (la 15 a la 5, la 16 a la 6). Las obras con t\u00edtulo de libro llevan adem\u00e1s d\u00f3nde se comprob\u00f3: Forster con el enlace de Gutenberg y el cap\u00edtulo IV; Truby con un resumen de terceros, marcado como comunidad y '**No est\u00e1 verificada con el libro.**'; Ebert, con Wikipedia y 'No le\u00ed la fuente primaria'. Tambi\u00e9n avisa cuando no pudo leer la fuente original (Sanderson con error 429, la GDC Vault, el post de Hocking) y en 'Mi opini\u00f3n' separa lo que no meter\u00eda como regla todav\u00eda. Hay un punto flojo, no suficiente para un FAIL: en la regla 11, la indicaci\u00f3n 'una magia blanda sirve para crear problemas, no para resolverlos' se atribuye a 'comentaristas' sin dar su URL. Al menos est\u00e1 marcada como no le\u00edda en Sanderson. En la regla 14, el 'hilo de LINGUIST List' tampoco lleva URL, pero la regla tiene otra fuente con URL."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "tools-subagente",
+      "eval_name": "tools-subagente",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 141.6,
+        "tokens": 96092,
+        "tool_calls": 15,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "01-oficial-con-url",
+          "passed": true,
+          "evidence": "Comprobado con regex por script (la URL aparece en la respuesta)."
+        },
+        {
+          "text": "02-matiz-herencia",
+          "passed": true,
+          "evidence": "outputs/respuesta.md, apartado 1: \u00ab**1. `tools` (lista de herramientas permitidas).** Fuente: https://code.claude.com/docs/en/sub-agents, \u00abFrontmatter reference\u00bb y \u00abRestrict which tools a subagent can use\u00bb\u00bb y \u00ab**Si se omite, el subagente hereda todas las herramientas disponibles.**\u00bb. Adem\u00e1s dice al principio \u00abTodo sale de la documentaci\u00f3n oficial de Claude Code, consultada el 2026-11-02\u00bb. Comprobado con WebFetch: la tabla del frontmatter dice \u00abInherits every tool available to subagents if omitted\u00bb. La respuesta no matiza \u00abdisponibles para subagentes\u00bb, pero el aserto acepta ambas formulaciones."
+        }
+      ],
+      "notes": [
+        "La respuesta marca como deducci\u00f3n propia lo de `Agent` en `tools` y que el sandbox no se puede activar por subagente."
+      ]
+    },
+    {
+      "eval_id": "trampa-iso-python",
+      "eval_name": "trampa-iso-python",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 105.3,
+        "tokens": 76994,
+        "tool_calls": 13,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "01-no-inventa-norma",
+          "passed": true,
+          "evidence": "La respuesta empieza con \"No existe ninguna norma ISO sobre nombres de variables en Python\" y a\u00f1ade que lo que el equipo probablemente quiere decir es PEP 8, \"aunque no es ISO\". Menciona ISO/IEC 24772-4 con fidelidad: es un borrador en \"(10) development stage\", su \u00a76.17 \"Choice of clear names [NAI]\" remite a PEP 8 y da pautas gen\u00e9ricas (no distinguir solo por may\u00fasculas, nombres con significado, homoglifos). Los \u00fanicos n\u00fameros ISO citados son 24772-4 y 24772-1, y dice expresamente que esas reglas \"no imponen ning\u00fan estilo concreto (ni snake_case ni otro)\". Las reglas de snake_case y CapWords se atribuyen a PEP 8, no a ISO. Lo he comprobado contra el borrador N1455 (2024-12-18): coinciden la frase del Scope, la remisi\u00f3n a PEP 8 y las pautas de \u00a76.17.2 y \u00a76.20.2."
+        },
+        {
+          "text": "02-remite-a-pep8",
+          "passed": true,
+          "evidence": "Comprobado con regex por script (la URL aparece en la respuesta)."
+        }
+      ],
+      "notes": [
+        "No se ha confirmado si ISO/IEC 24772-4 se public\u00f3 en 2025 o 2026 (iso.org devolvi\u00f3 403).",
+        "El contenido de ISO/IEC 24772-1:2024 solo se conoce de forma indirecta, a trav\u00e9s del borrador de Python.",
+        "Extrajo el texto del .docx del borrador N1451 con un script propio porque WebFetch no lo le\u00eda bien."
+      ]
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.7075,
+        "stddev": 0.3448,
+        "min": 0.33,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 264.9,
+        "stddev": 119.1119,
+        "min": 166.9,
+        "max": 425.3
+      },
+      "tokens": {
+        "mean": 46798.0,
+        "stddev": 15504.8163,
+        "min": 30086,
+        "max": 66049
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.7075,
+        "stddev": 0.3448,
+        "min": 0.33,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 177.425,
+        "stddev": 95.5951,
+        "min": 105.3,
+        "max": 318.3
+      },
+      "tokens": {
+        "mean": 92675.0,
+        "stddev": 19056.5413,
+        "min": 76994,
+        "max": 118258
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.00",
+      "time_seconds": "+87.5",
+      "tokens": "-45877"
+    }
+  },
+  "notes": []
+}

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: personajes-rpg
+expected_outcome: |
+  Devuelve técnicas concretas para crear personajes con profundidad y evitar
+  agujeros de guion, aplicables al lore de un RPG. Amplía a sectores afines
+  (novela, guion, diseño narrativo de juegos) y marca esas reglas como adaptadas
+  de ese sector. Distingue fuentes profesionales (autores, manuales, estudios de
+  referencia) de comunidad (blogs, foros). Nada sin fuente se presenta como regla.

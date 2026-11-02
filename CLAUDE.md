@@ -61,11 +61,16 @@ Fase 3 terminada (2026-11-02, pruebas del creador):
 - Con estos 4 casos la v1 ya saca el máximo: en la fase 4 solo detectan si la v2 empeora. Para medir si mejora hacen falta casos nuevos y asertos más duros.
 - `agents/prueba-*.md` ya están borrados; para volver a probar, se copian de `evals/herramientas/`.
 
-Siguiente: fase 3b (agente investigador), en un chat nuevo.
-- La ejecución completa va **por partes, un caso por chat**, porque no cabe en una ventana de 5 horas. Después de cada parte se mide el gasto y el usuario decide si lanza la siguiente. El estado de cada parte está en la tabla "Registro" del README. La parte 1 está dividida en subpartes de una ejecución cada una, para medir cuánto gasta cada pieza del límite de 5 horas.
-- **Plan reducido (2026-11-02):** 3 ejecuciones con el creador y 1 de línea base por caso, con cierre anticipado en cuanto estén hechos los asertos. Lo que importa medir es la v1, para compararla después con la v2; la línea base solo confirma el piloto.
-- **Historial de git:** retirar los casos no basta, porque se leen con `git show HEAD:`. La subparte 1.1 se anuló por eso. Durante cada ejecución se sacan del repo `.git` y `workspace/`.
-- Los agentes auxiliares `agents/prueba-ejecutor.md` y `agents/prueba-usuario.md` están copiados (git los ignora) hasta que acaben las pruebas.
+Fase 3b terminada (2026-11-02, agente investigador):
+- `agents/investigador.md`: subagente de solo lectura que devuelve reglas con URL, sección, fecha y nivel (oficial, profesional o comunidad). El verificador sigue aparte (decisión del usuario).
+- 4 casos en `evals/investigador/`, uno de ellos trampa. Línea base aceptada en `evals/investigador/baseline/1.0/`: 71 % con el agente y sin él; el agente gasta la mitad de tokens. Los asertos son flojos: propuestas para la iteración 2 en `evals/investigador/README.md`.
+
+Siguiente: fase 4 (creador v2), en un chat nuevo. Antes hay que crear el caso nuevo del creador "investigar el dominio" (propuesto: agente revisor de ABAP con *clean core*).
+
+Notas de las fases 3 y 3b que siguen valiendo:
+- Las pruebas del creador van **por partes, un caso por chat**, porque no caben en una ventana de 5 horas. Las del investigador sí cupieron en un chat: unos 40 puntos del límite de 5 horas con 8 ejecuciones y 8 evaluadores.
+- **Historial de git:** retirar los casos no basta, porque se leen con `git show HEAD:`. La subparte 1.1 se anuló por eso. Durante cada ejecución se sacan del repo `.git` y `workspace/` (ver en `LEARNINGS.md` qué hacer si mover `.git` falla a medias).
+- `agents/prueba-ejecutor.md` y `agents/prueba-usuario.md` no están copiados; para las pruebas del creador se copian de `evals/herramientas/`.
 
 ## Notas prácticas para las pruebas (aprendidas en la fase 2)
 

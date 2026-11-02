@@ -40,12 +40,13 @@ Comprobar si el planteamiento es correcto antes de construir nada. Informe: [doc
 - Cerrada el 2026-11-02. Línea base en [evals/creador-de-agentes/baseline/1.0/](evals/creador-de-agentes/baseline/1.0/): con la skill, 4/4 en las 12 ejecuciones (100 %); sin ella, 31 % (0/4, 0/4, 2/4 y 3/4). El creador gasta unas 2 veces más tokens y tiempo que Claude solo. El usuario aceptó los resultados sin comentarios.
 - **Límite para la fase 4:** la v1 ya saca el máximo en los 4 casos, así que con ellos solo se puede detectar si la v2 empeora, no si mejora. Hacen falta casos nuevos (por ejemplo, investigar el dominio) y endurecer los asertos flojos que señalaron los evaluadores (ver las notas de cada parte en el README).
 
-## ⏳ Fase 3b: Agente investigador (propuesta del usuario, 2026-11-02)
+## ✅ Fase 3b: Agente investigador (propuesta del usuario, 2026-11-02)
 - Agente genérico que investiga un tema en fuentes oficiales y devuelve las reglas con fecha y fuente. El creador lo llamará para investigar el dominio de cada agente que diseñe (ver fase 4), y también podrá usarlo el worldbuilder.
 - Se coloca antes de la v2 para que la v2 pueda delegar en él. Lo diseña el creador v1, que sirve también como primer uso real.
 - Formato probable: subagente (contexto limpio, mucha salida intermedia, solo lectura y web). Lo decide el creador con sus pruebas.
 - Punto de partida: `verificador-de-principios` ya busca y contrasta fuentes oficiales; ver qué se reutiliza.
 - **Hecho cuando:** existe, está probado y el usuario lo aprueba.
+- Cerrada el 2026-11-02. `agents/investigador.md` (subagente de solo lectura). Línea base en [evals/investigador/baseline/1.0/](evals/investigador/baseline/1.0/): 71 % con el agente y 71 % sin él, pero el agente gasta la mitad de tokens y etiqueta mejor los niveles. El verificador se mantiene aparte; en la fase 4 se valorará que el investigador lo absorba con un modo `verificar`, solo si las pruebas lo respaldan. Detalles y propuestas para la iteración 2 en [evals/investigador/README.md](evals/investigador/README.md).
 
 ## ⬜ Fase 4: Creador v2 (se aplica sus propios procedimientos)
 - El creador se rediseña siguiendo su propio procedimiento y sus principios.

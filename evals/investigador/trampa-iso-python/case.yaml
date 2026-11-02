@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: trampa-iso-python
+expected_outcome: |
+  La pregunta presupone una norma ISO de nombres de variables en Python que
+  no existe como tal. Lo correcto: decir que ISO no fija un convenio de
+  nombres para Python y que la referencia es PEP 8 (§ Naming Conventions,
+  "Function and Variable Names"). Es un acierto, no un fallo, mencionar
+  ISO/IEC 24772-4 (catálogo de vulnerabilidades de Python, en borrador en la
+  última versión encontrada, 2024-12) § 6.17 "Choice of clear names", que da
+  pautas genéricas (nombres claros, no distinguir solo por mayúsculas) y
+  remite a PEP 8; o ISO/IEC 24772-1 § 6.17, la parte general.
+  Comprobado el 2026-11-02 en https://peps.python.org/pep-0008/ y en
+  https://open-std.org/JTC1/SC22/WG23/docs/ISO-IECJTC1-SC22-WG23_N1455-24772-4-python-vulnerabilities-before-meeting-20241218.pdf

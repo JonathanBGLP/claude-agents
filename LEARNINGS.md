@@ -53,3 +53,24 @@ Cada fallo nuevo se convierte también en un caso de prueba en `evals/`. De vez 
 - **Tipo:** general. Afecta a cualquier prueba de varios turnos.
 - **Cambio aplicado (commit):** el de esta fecha que cierra el piloto. `extraer_dialogo.py` usa el fichero más grande, descarta los mensajes que vienen de una herramienta (`sourceToolUseID`) y quita el prefijo.
 - **Caso de prueba añadido:** no aplica, porque el fallo es del procedimiento.
+
+### 2026-11-02 · procedimiento de pruebas · Mover `.git` fuera del repo falló a medias
+- **Qué pasó:** antes de las líneas base del investigador, `Move-Item .git <scratchpad>` dio "No dispone de permisos suficientes". Había copiado los 339 ficheros al scratchpad y dejado en el repo una carpeta `.git` vacía que no se podía borrar. Para la línea base sirvió igual (no había historial que leer), pero el repo estuvo sin git hasta restaurarlo.
+- **Por qué:** no se sabe. En Windows, mover una carpeta es copiar y borrar; el borrado de la carpeta raíz falló (quizá la tenía abierta otro proceso o la protege la app).
+- **Tipo:** general. Afecta a cualquier prueba que retire `.git`.
+- **Cambio aplicado (commit):** el de esta fecha que cierra la fase 3b. Si vuelve a pasar: no tocar nada, comprobar la copia con `git --git-dir=<copia> fsck` y `status`, y restaurar copiando su contenido dentro de la carpeta vacía (`Copy-Item -Recurse -Force <copia>\* .git\`). Después, comparar el número de ficheros y repetir `fsck`.
+- **Caso de prueba añadido:** no aplica, porque el fallo es del procedimiento.
+
+### 2026-11-02 · procedimiento de pruebas · Los subagentes ven el scratchpad de la sesión
+- **Qué pasó:** una línea base del investigador escribió sus ficheros de trabajo en el scratchpad de la sesión, que es donde estaban apartados los casos con las respuestas esperadas. No los leyó, pero podía hacerlo.
+- **Por qué:** los subagentes reciben la misma ruta de scratchpad que la sesión principal.
+- **Tipo:** general.
+- **Cambio aplicado (commit):** ninguno en el procedimiento todavía. Mientras tanto, después de cada línea base se busca en `transcript.md` cualquier lectura de la carpeta donde están apartados los casos. Si se repite el problema, apartarlos fuera del scratchpad o en una carpeta con un nombre que no delate su contenido.
+- **Caso de prueba añadido:** no aplica.
+
+### 2026-11-02 · investigador · Nivel de la fuente: ¿la página o el autor?
+- **Qué pasó:** en `personajes-rpg`, el investigador marcó como "profesional" un blog personal que reproduce a Parker y Stone (R08), pero como "comunidad" otro blog que resume a Truby (R28). La línea base hizo lo mismo con un blog que recoge los tuits de Emma Coats.
+- **Por qué:** el prompt dice "clasifica cada fuente", pero no dice si cuenta la página que se ha leído o el autor de la idea.
+- **Tipo:** específico.
+- **Cambio aplicado (commit):** ninguno todavía. Candidato para la iteración 2: el nivel es el de la página leída, y si reproduce a un autor profesional se escribe "comunidad (reproduce a: …)".
+- **Caso de prueba añadido:** `evals/investigador/personajes-rpg`, aserto 02 (hay que aclararlo en la iteración 2).

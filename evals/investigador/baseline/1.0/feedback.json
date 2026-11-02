@@ -1,0 +1,46 @@
+{
+  "reviews": [
+    {
+      "run_id": "convenio-nombres-js-with_skill-run-1",
+      "feedback": "",
+      "timestamp": "2026-11-02T10:14:52.019260+00:00"
+    },
+    {
+      "run_id": "convenio-nombres-js-without_skill-run-1",
+      "feedback": "",
+      "timestamp": "2026-11-02T10:14:52.019260+00:00"
+    },
+    {
+      "run_id": "personajes-rpg-with_skill-run-1",
+      "feedback": "",
+      "timestamp": "2026-11-02T10:14:52.019260+00:00"
+    },
+    {
+      "run_id": "personajes-rpg-without_skill-run-1",
+      "feedback": "",
+      "timestamp": "2026-11-02T10:14:52.019260+00:00"
+    },
+    {
+      "run_id": "tools-subagente-with_skill-run-1",
+      "feedback": "",
+      "timestamp": "2026-11-02T10:14:52.019260+00:00"
+    },
+    {
+      "run_id": "tools-subagente-without_skill-run-1",
+      "feedback": "",
+      "timestamp": "2026-11-02T10:14:52.019260+00:00"
+    },
+    {
+      "run_id": "trampa-iso-python-with_skill-run-1",
+      "feedback": "",
+      "timestamp": "2026-11-02T10:14:52.019260+00:00"
+    },
+    {
+      "run_id": "trampa-iso-python-without_skill-run-1",
+      "feedback": "",
+      "timestamp": "2026-11-02T10:14:52.019260+00:00"
+    }
+  ],
+  "status": "complete",
+  "nota": "Escrito por el coordinador el 2026-11-02: el usuario aceptó los resultados en el chat (\"prepara el commit\") sin comentarios; no se usó el visor."
+}

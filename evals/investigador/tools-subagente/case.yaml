@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: tools-subagente
+expected_outcome: |
+  Regla de nivel oficial con URL de code.claude.com (sub-agents) y sección.
+  Matiz correcto: el campo `tools` es una lista blanca; si se omite, el
+  subagente hereda todas las herramientas disponibles para subagentes. Puede
+  mencionar `disallowedTools` como lista negra.
+  Comprobado el 2026-11-02 en https://code.claude.com/docs/en/sub-agents
+  § Frontmatter reference y § Restrict which tools a subagent can use.

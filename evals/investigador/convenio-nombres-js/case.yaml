@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: convenio-nombres-js
+expected_outcome: |
+  Devuelve reglas de nombres de variables en JavaScript aplicables por un
+  revisor de código. camelCase aparece como convenio de nivel profesional
+  (guía de estilo de MDN § Variable names, guía de Google u otra), no como
+  regla oficial de ECMAScript: la especificación no fija convenios de nombres.
+  Cada regla lleva URL y sección.
+  Comprobado el 2026-11-02 en https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Code_style_guide/JavaScript

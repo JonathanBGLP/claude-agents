@@ -1,5 +1,7 @@
 # Fase 3b · Traspaso (2026-11-02)
 
+> **Cerrado el 2026-11-02.** El agente está instalado en [agents/investigador.md](../../agents/investigador.md) (el borrador se ha borrado) y las pruebas están en [evals/investigador/](../../evals/investigador/README.md). El usuario confirmó que el verificador se mantiene aparte. La respuesta esperada de `trampa-iso-python` de abajo era incorrecta; la corregida está en su `case.yaml`.
+
 El chat anterior se quedó sin cuota. Se hizo el diseño con el creador v1 (pasos 0-3); faltan las pruebas (paso 4), la instalación y el commit.
 
 ## Decisiones de la entrevista
