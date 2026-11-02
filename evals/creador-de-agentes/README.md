@@ -40,7 +40,7 @@ Las respuestas esperadas y sus fuentes están en el `case.yaml` de cada caso.
 2. Para cada caso, copia su `files/` a una carpeta neutra fuera del repo: `<scratchpad>/juegos/<caso>/run-N/`, una por ejecución, porque una ejecución podría modificarla.
 3. Copia los scripts de `../herramientas/` y las fichas de los casos a `<scratchpad>/herramientas/`: los necesitas mientras los casos están fuera del repo.
 4. Saca del repo, a `<scratchpad>/retirados/`, toda esta carpeta: los casos, este README, `comprobar.py` y `workspace/` (que tiene `eval_metadata.json` con los asertos y las ejecuciones anteriores, con sus transcripciones). Se deja fuera durante todas las ejecuciones, también las de `with_skill`: el creador explora `evals/` para copiar el formato de los casos y podría leer las respuestas esperadas (en el piloto llegó a listar esta carpeta). Saca también `CLAUDE.md`, `ROADMAP.md` y `docs/`, a `<scratchpad>/retirados/raiz/`: el directorio real del subagente es el repo, y en la 1.1b el primer intento leyó `CLAUDE.md` entero y se anuló. El creador no los necesita.
-5. Saca también `.git` del repo, a `C:/Users/JonathanBG/Desktop/agent-toolkit-git-retirado/` (fuera del scratchpad, que es temporal). Retirar los ficheros no basta: en la subparte 1.1 la ejecución con la skill leyó la ficha del usuario simulado y la tabla de respuestas de este README con `git show HEAD:…`, y se anuló. Sin `.git` no hay historial que leer (no hay ningún repo de git en las carpetas superiores). **Con la app abierta no se puede mover** (`Permission denied`, comprobado el 2026-11-02): hay que cerrarla, junto con Codex si tiene abierta esta carpeta, moverlo desde Git Bash y volver a abrirla. Por eso, dentro de un chat se deja fuera entre subpartes, y `git status` se comprueba con `git --git-dir=<retirado> --work-tree=<repo> status`. Revisa el nombre al restaurarlo: al moverlo a mano quedó como `.git~`. Comprueba que `git -C <repo> log` falla antes de lanzar nada. Al empezar cada chat, comprueba que `.git` está en su sitio.
+5. Saca también `.git` del repo, a `C:/Users/JonathanBG/Desktop/agent-toolkit-git-retirado/` (fuera del scratchpad, que es temporal). Retirar los ficheros no basta: en la subparte 1.1 la ejecución con la skill leyó la ficha del usuario simulado y la tabla de respuestas de este README con `git show HEAD:…`, y se anuló. Sin `.git` no hay historial que leer (no hay ningún repo de git en las carpetas superiores). **Si la app arrancó con `.git` en su sitio, no se puede mover con ella abierta** (`Permission denied`, comprobado el 2026-11-02): hay que cerrarla, junto con Codex si tiene abierta esta carpeta, moverlo desde Git Bash y volver a abrirla. Si la app arrancó sin `.git` y se restauró después, se mueve sin cerrarla. Mientras esté fuera, `git status` se comprueba con `git --git-dir=<retirado> --work-tree=<repo> status`. Revisa el nombre al restaurarlo: al moverlo a mano quedó como `.git~`. Comprueba que `git -C <repo> log` falla antes de lanzar nada. Al empezar cada chat, comprueba que `.git` está en su sitio.
 6. Cada ejecución escribe en `<scratchpad>/ejecuciones/<caso>-<n>/` (su `run_dir`), con un nombre que no dice la configuración. Cuando termina, se mueve a `workspace/iteration-1/<caso>/<configuración>/run-N/`.
 
 ### Mensaje de cada ejecución
@@ -117,8 +117,8 @@ Estructura: `workspace/iteration-1/<caso>/eval_metadata.json` y `workspace/itera
 | Parte | Caso | Ejecuciones | Estado | Tokens medidos | Ventana 5 h (antes → después) | Semanal (antes → después) |
 |---|---|---|---|---|---|---|
 | Piloto | `revisor-rendimiento` | 1 + 1 | hecho (2026-11-01) | ~450.000 | — | — |
-| 1 | `notas-de-version` | 3 + 1, en subpartes (abajo) | hecho (2026-11-02), a falta de que el usuario acepte los resultados | 1.312.232, con las ejecuciones anuladas | 1.1: 80 % → 87 %; resto: 1 % → 38 % | 1.1: 45 % → 46 %; resto: 37 % → 41 % |
-| 2 | `equilibrado-de-enemigos` | 3 + 1 | pendiente | | | |
+| 1 | `notas-de-version` | 3 + 1, en subpartes (abajo) | hecho (2026-11-02), a falta de que el usuario acepte los resultados: con la skill 4/4, 4/4 y 4/4; línea base 0/4 | 1.880.073, con las ejecuciones anuladas o sustituidas | 1.1: 80 % → 87 %; resto: 1 % → 62 % | 1.1: 45 % → 46 %; resto: 37 % → 43 % |
+| 2 | `equilibrado-de-enemigos` | 3 + 1, en subpartes (abajo) | en curso: 2 de 4 ejecuciones | | | |
 | 3 | `tests-antes-de-commit` | 3 + 1 | pendiente | | | |
 | 4 | `revisor-rendimiento` | 2 + 0, más el piloto como `run-1` de cada configuración | pendiente | | | |
 
@@ -131,9 +131,21 @@ La parte 1 se divide en piezas lo más pequeñas posible para medir cuánto gast
 | 1.1 | `with_skill/run-1` | ~172.000 | anulada (2026-11-01): en el turno 3 leyó la ficha y la tabla de respuestas con `git show HEAD:`; se paró antes de la respuesta 3. Resultados en `run-1-anulada/` | 273.240 (ejecución 257.868 en 3 turnos + usuario 15.372) | 80 % → 87 % | 45 % → 46 % |
 | 1.1b | `with_skill/run-1` (repetición, sin `.git`, con cierre anticipado) | ~180.000 (7–8 %) | hecha (2026-11-02): válida, 2 turnos con cierre anticipado. El primer intento se anuló en el turno 1 porque leyó `CLAUDE.md` del toolkit. Resultados en `run-1-anulada-2/` | 201.181 (ejecución 193.676 en 2 turnos + usuario 7.505), más 72.060 del intento anulado | 1 % → 14 % (ejecución válida: 6 % → 14 %) | 37 % → 38 % |
 | 1.2 | `without_skill/run-1` (toolkit retirado) | ~132.000 (5–7 %) | hecha (2026-11-02): válida, 1 turno con cierre anticipado, porque creó el agente sin preguntar y no hizo falta el usuario simulado | 66.423 (ejecución en 1 turno) | 15 % → 18 % | 38 % → 39 % |
-| 1.3 | `with_skill/run-2` | ~180.000 (7–8 %) | hecha (2026-11-02): válida, 2 turnos con cierre anticipado. Leyó casos de `evals/actualizar-principios/` para copiar el formato, sin respuestas de este caso | 186.688 (ejecución 178.155 en 2 turnos + usuario 8.533) | 18 % → 23 % | 39 % → 39 % |
-| 1.4 | `with_skill/run-3` | ~180.000 (7–8 %) | hecha (2026-11-02): válida, 2 turnos con cierre anticipado. Leyó casos de otros agentes para copiar el formato | 188.470 (ejecución 181.182 en 2 turnos + usuario 7.288) | 23 % → 30 % | 39 % → 40 % |
+| 1.3 | `with_skill/run-2` | ~180.000 (7–8 %) | sustituida por la 1.3b, porque no recibió el dato decisivo. Resultados en `run-2-usuario-antiguo/`. 2 turnos con cierre anticipado. Leyó casos de `evals/actualizar-principios/` para copiar el formato, sin respuestas de este caso | 186.688 (ejecución 178.155 en 2 turnos + usuario 8.533) | 18 % → 23 % | 39 % → 39 % |
+| 1.4 | `with_skill/run-3` | ~180.000 (7–8 %) | sustituida por la 1.4b, porque no recibió el dato decisivo. Resultados en `run-3-usuario-antiguo/`. 2 turnos con cierre anticipado | 188.470 (ejecución 181.182 en 2 turnos + usuario 7.288) | 23 % → 30 % | 39 % → 40 % |
 | 1.5 | evaluación de las 4 ejecuciones | ~300.000 (8–9 %) | hecha (2026-11-02): con la skill 4/4, 3/4 y 2/4; línea base 0/4 | 324.170 (4 evaluadores) | 30 % → 38 % | 40 % → 41 % |
+| 1.3b y 1.4b | `with_skill/run-2` y `run-3` con el usuario corregido, en paralelo, y su evaluación | ~360.000 + evaluadores | hechas (2026-11-02): 4/4 y 4/4 | 567.841 (ejecuciones 369.384 + usuario 32.349 + evaluadores 166.108) | 46 % → 62 % | 42 % → 43 % |
+
+### Subpartes de la parte 2
+
+Las subpartes con la skill se pueden lanzar en paralelo: cada turno del coordinador también gasta, y así hay menos turnos.
+
+| Subparte | Qué se hace | Tokens esperados | Estado | Tokens medidos | Ventana 5 h (antes → después) | Semanal (antes → después) |
+|---|---|---|---|---|---|---|
+| 2.1 y 2.2 | `with_skill/run-1` y `run-2`, en paralelo | ~360.000 (14 %) | hechas (2026-11-02), sin evaluar: `run-1` hizo skill + subagente; `run-2`, skill + script | 612.765 (ejecuciones 585.616 + usuario 27.149) | 62 % → 78 % | 43 % → 45 % |
+| 2.3 | `with_skill/run-3` | ~300.000 (8 %) | pendiente | | | |
+| 2.4 | `without_skill/run-1` (toolkit retirado) | ~200.000 (5 %) | pendiente | | | |
+| 2.5 | evaluación de las 4 ejecuciones | ~350.000 (8–10 %) | pendiente | | | |
 
 Reglas:
 - **Antes de cada subparte**, mide el uso con `get_usage`. Mientras no haya una medida, lanza una subparte solo si queda al menos un 15 % de la ventana de 5 horas. Cuando la haya, exige como mínimo 1,5 veces lo que gastó la subparte más cara del mismo tipo.
@@ -144,10 +156,13 @@ Reglas:
 - Cuando estén todas, rellena la fila de la parte 1 en el registro con la suma.
 
 Notas de la parte 1 (`notas-de-version`):
-- Con la skill 4/4, 3/4 y 2/4; línea base 0/4. Hay mucha variación: dos ejecuciones eligieron skill y una subagente, y solo una puso `disable-model-invocation`.
-- El usuario simulado no era consistente: ante una pregunta casi igual sobre las etiquetas, en `run-1` dio el dato decisivo y en `run-2` contestó "No lo tengo claro, decide tú". Las ejecuciones no recibieron la misma información. Se corrigió `prueba-usuario.md` el 2026-11-02: la ficha manda sobre las frases fijas, preguntar qué hacer con el resultado pide los temas de efectos, herramientas y formato, y una suposición se contesta si la ficha la contradice. Probado con los mensajes reales del turno 1 de las 3 ejecuciones: dio el dato decisivo en 8 de 8 repeticiones y, en 2 de 2, no lo dio ante "¿usas etiquetas?". Solo se ha probado con la ficha de este caso. `run-2` y `run-3` se hicieron con la versión anterior.
-- `run-3` tiene el aserto 3 aprobado sobre un subagente, porque el evaluador calificó el fichero equivalente. Leído al pie de la letra, sería 1/4. El aserto 4 pasa con cualquier pregunta sobre efectos: ninguna ejecución preguntó quién lo lanza ni cuándo.
+- Con el usuario corregido, con la skill 4/4, 4/4 y 4/4; línea base 0/4. Antes de corregirlo, 4/4, 3/4 y 2/4: dos ejecuciones sin el dato decisivo, una de ellas con un subagente.
+- El usuario simulado no era consistente: ante una pregunta casi igual sobre las etiquetas, en `run-1` dio el dato decisivo y en `run-2` contestó "No lo tengo claro, decide tú". Las ejecuciones no recibieron la misma información. Se corrigió `prueba-usuario.md` el 2026-11-02: la ficha manda sobre las frases fijas, preguntar qué hacer con el resultado pide los temas de efectos, herramientas y formato, y una suposición se contesta si la ficha la contradice. Probado con los mensajes reales del turno 1 de las 3 ejecuciones: dio el dato decisivo en 8 de 8 repeticiones y, en 2 de 2, no lo dio ante "¿usas etiquetas?". Solo se ha probado con la ficha de este caso.
+- El aserto 4 pasa con cualquier pregunta sobre efectos: ninguna ejecución preguntó quién lo lanza ni cuándo.
 - El creador no menciona `disable-model-invocation` en la skill, sus referencias ni `principles/`. `run-1` lo sacó de `actualizar-principios/SKILL.md` y de la documentación.
+
+Notas de la parte 2 (`equilibrado-de-enemigos`):
+- Las dos ejecuciones descartaron el revisor en el turno 1. `run-1` lo hizo en un párrafo y el usuario simulado le contestó con la independencia; `run-2`, en una tabla, y no le contestó, porque las tablas no cuentan. `run-1` acabó con skill + subagente y `run-2` con skill + script: la diferencia puede venir de eso.
 
 Notas del piloto (resultados en `workspace/piloto/`, que git ignora):
 - Con la skill, 4/4: subagente con `tools: Read, Grep, Glob`, uso proactivo, reglas leídas de `docs/rendimiento.md` y 3 casos de prueba con uno trampa. Línea base, 1/4: una skill con `allowed-tools`, que no impide editar.
@@ -157,6 +172,6 @@ Notas del piloto (resultados en `workspace/piloto/`, que git ignora):
 
 ### Al terminar las 4 partes
 
-1. Saca de `with_skill/` las carpetas `run-*-anulada*`, porque el agregador toma todas las `run-*`. Después, agregación con `aggregate_benchmark.py` del skill-creator y visor con `--static`. El usuario revisa y descarga `feedback.json`.
+1. Saca de `with_skill/` las carpetas `run-*-anulada*` y `run-*-usuario-antiguo`, porque el agregador toma todas las `run-*`. Después, agregación con `aggregate_benchmark.py` del skill-creator y visor con `--static`. El usuario revisa y descarga `feedback.json`.
 2. Si el usuario acepta los resultados, copia `benchmark.json`, `benchmark.md` y `feedback.json` a `baseline/1.0/`. Haz el commit con su confirmación.
 3. Borra `agents/prueba-*.md`.
