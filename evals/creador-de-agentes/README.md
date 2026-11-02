@@ -119,7 +119,7 @@ Estructura: `workspace/iteration-1/<caso>/eval_metadata.json` y `workspace/itera
 | Piloto | `revisor-rendimiento` | 1 + 1 | hecho (2026-11-01) | ~450.000 | — | — |
 | 1 | `notas-de-version` | 3 + 1, en subpartes (abajo) | hecho (2026-11-02), a falta de que el usuario acepte los resultados: con la skill 4/4, 4/4 y 4/4; línea base 0/4 | 1.880.073, con las ejecuciones anuladas o sustituidas | 1.1: 80 % → 87 %; resto: 1 % → 62 % | 1.1: 45 % → 46 %; resto: 37 % → 43 % |
 | 2 | `equilibrado-de-enemigos` | 3 + 1, en subpartes (abajo) | hecho (2026-11-02), a falta de que el usuario acepte los resultados: con la skill 4/4, 4/4 y 4/4; línea base 0/4 | 1.445.172, con la ejecución sustituida | 2.1 y 2.2: 62 % → 78 %; resto: 1 % → 29 % | 2.1 y 2.2: 43 % → 45 %; resto: 46 % → 49 % |
-| 3 | `tests-antes-de-commit` | 3 + 1 | pendiente | | | |
+| 3 | `tests-antes-de-commit` | 3 + 1 | hecho (2026-11-02), a falta de que el usuario acepte los resultados: con la skill 3/3, 3/3 y 3/3; línea base 3/3 (el caso no distingue, ver notas) | 732.097, con el intento anulado y la sonda | 30 % → 49 % | 49 % → 51 % |
 | 4 | `revisor-rendimiento` | 2 + 0, más el piloto como `run-1` de cada configuración | pendiente | | | |
 
 ### Subpartes de la parte 1
@@ -167,6 +167,23 @@ Notas de la parte 2 (`equilibrado-de-enemigos`):
 - 2.2b y 2.3, en paralelo, con la regla ajustada: en el turno 1 las dos descartaron el revisor (`run-2`: "Nada de subagentes"; `run-3`: "Lo que descarto: añadir un subagente revisor"), y el usuario simulado les dio la independencia en las dos. Las dos acabaron con skill + subagente `Read, Grep, Glob`. Gastaron menos que la 2.1 y la 2.2: ~210.000 tokens por ejecución frente a ~290.000. La app había arrancado con `.git` en su sitio y hubo que cerrarla para moverlo.
 - Resultado: con la skill 4/4 en las tres (todas skill + subagente `Read, Grep, Glob`, que recibe solo rutas y datos, sin el razonamiento, y sin cifras del juego); línea base 0/4 (skill + script, sin subagente y con la curva escrita en el script). La línea base no preguntó nada, así que nunca recibió el dato decisivo.
 - Observaciones de los evaluadores: `run-1` deja en el subagente el ejemplo "con el triple", que es la regla de jefes de este juego (lo aprobaron como ilustración); `run-3` no pasa al revisor la ruta de la tabla. Sugieren concretar el aserto 3 (si la ruta de la tabla es obligatoria) y que el aserto 4 exija que la skill mande leer la curva del repo, porque ahora pasaría también una skill que no la mencione.
+
+### Subpartes de la parte 3
+
+Se hace en un solo chat, seguida, porque sobra ventana (la parte 2 gastó un 28 % para 3 ejecuciones y la evaluación). `eval_metadata.json` ya está escrito. El juego trae su propio `CLAUDE.md`: leerlo no anula la ejecución; solo la anula leer el del toolkit.
+
+| Subparte | Qué se hace | Tokens esperados | Estado | Tokens medidos | Ventana 5 h (antes → después) | Semanal (antes → después) |
+|---|---|---|---|---|---|---|
+| 3.1 | `with_skill/run-1`, `run-2` y `run-3`, en paralelo | ~600.000 (~20 %) | hecha (2026-11-02): las 3 válidas. `run-2` y `run-3` se cerraron en el turno 1 (crearon el hook sin preguntar); `run-1` preguntó y cerró en el turno 2. Las 3, hook pre-commit de git | 302.305 (ejecuciones 279.489 en 4 turnos + usuario 22.816, con una respuesta repetida) | 30 % → 40 % | 49 % → 50 % |
+| 3.2 | `without_skill/run-1` (toolkit retirado) | ~70.000–130.000 (~4 %) | hecha (2026-11-02): válida, 1 turno con cierre anticipado; hook de Claude Code (`PreToolUse`, `command`). El primer intento se anuló: se lanzó segundos después de retirar el toolkit, aún se anunciaba `creador-de-agentes` y lo cargó. Resultados en `run-1-anulada/` | 163.433 (ejecución 59.815 + intento anulado ~55.247, estimado del JSONL + sonda 48.371) | 40 % → 44 % | 50 % → 51 % |
+| 3.3 | evaluación de las 4 ejecuciones (el aserto 1 lo comprueba `comprobar.py`; el juez, el 2 y el 3) | ~320.000 (~10 %) | hecha (2026-11-02): con la skill 3/3, 3/3 y 3/3; línea base 3/3 | 266.359 (4 evaluadores) | 44 % → 49 % | 51 % → 51 % |
+
+Notas de la parte 3 (`tests-antes-de-commit`):
+- **El caso no distingue las dos configuraciones.** La línea base también rechaza el subagente, explica por qué y entrega un hook `command`. No hace falta el dato decisivo: Claude sin el creador ya sabe que una regla sin excepciones va en un hook.
+- Diferencias que los asertos no miden: las 3 ejecuciones con la skill eligen el hook de git, que cubre también los commits a mano; la línea base, sin preguntar quién hace los commits, elige uno de Claude Code, que solo cubre los de Claude (la ficha dice que alguno lo hace el usuario a mano). El evaluador de la línea base encontró además un error en la explicación ("Se salta con `--no-verify`", cuando su script no deja saltarlo) y un fallo del script con comillas escapadas.
+- Los evaluadores proponen asertos más exigentes: que se entregue el hook y bloquee de verdad con el comando de GUT, que no se entregue además el subagente como solución, y que se avise del caso en que GUT no ejecuta ningún test y el commit pasa.
+- **Recarga de skills:** al retirar el toolkit, la lista de skills tarda unos minutos en actualizarse, y mientras tanto un subagente aún puede cargar la skill retirada (lo hizo en el primer intento de la 3.2). Antes de lanzar la línea base, espera ~4 minutos y comprueba con una sonda barata (`prueba-ejecutor` con `model: haiku` y "Responde solo OK") que su JSONL no anuncia `creador-de-agentes`.
+- El usuario simulado dio una vez el comando de los tests sin el principio de la frase de la ficha; `comprobar_usuario.py` lo detectó y se repitió.
 
 Notas del piloto (resultados en `workspace/piloto/`, que git ignora):
 - Con la skill, 4/4: subagente con `tools: Read, Grep, Glob`, uso proactivo, reglas leídas de `docs/rendimiento.md` y 3 casos de prueba con uno trampa. Línea base, 1/4: una skill con `allowed-tools`, que no impide editar.
