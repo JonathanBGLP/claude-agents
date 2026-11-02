@@ -214,3 +214,9 @@ Notas de la parte 4 (`revisor-rendimiento`):
 1. Saca de `with_skill/` las carpetas `run-*-anulada*` y `run-*-usuario-antiguo`, porque el agregador toma todas las `run-*`. Después, agregación con `aggregate_benchmark.py` del skill-creator y visor con `--static`. El usuario revisa y descarga `feedback.json`.
 2. Si el usuario acepta los resultados, copia `benchmark.json`, `benchmark.md` y `feedback.json` a `baseline/1.0/`. Haz el commit con su confirmación.
 3. Borra `agents/prueba-*.md`.
+
+Hecho el 2026-11-02:
+- Las ejecuciones apartadas están en `workspace/apartadas/iteration-1/`, fuera de `iteration-1/` porque el agregador toma como caso cada carpeta que encuentra allí. También estaba `tests-antes-de-commit/without_skill/run-1-anulada`.
+- Agregado: con la skill 100 %, sin ella 31 % (+0,69); tokens por ejecución, 157.051 frente a 79.380. La cabecera de `benchmark.md` dice "3 runs each per configuration", pero la línea base tiene 1 por caso.
+- El usuario aceptó los resultados en el chat, sin comentarios, y no descargó el fichero del visor. El `feedback.json` de `baseline/1.0/` lo escribió el coordinador con el formato del visor: las 16 ejecuciones, sin comentarios, y una nota que lo explica.
+- Los scripts del skill-creator se ejecutaron con `PYTHONUTF8=1` por precaución, porque `benchmark.md` y el visor se escriben con la codificación por defecto del sistema. No se comprobó si sin él fallan.

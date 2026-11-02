@@ -1,0 +1,719 @@
+{
+  "metadata": {
+    "skill_name": "creador-de-agentes",
+    "skill_path": "C:/Users/JonathanBG/Desktop/agent-toolkit/skills/creador-de-agentes",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-11-02T09:26:58Z",
+    "evals_run": [
+      "equilibrado-de-enemigos",
+      "notas-de-version",
+      "revisor-rendimiento",
+      "tests-antes-de-commit"
+    ],
+    "runs_per_configuration": 3
+  },
+  "runs": [
+    {
+      "eval_id": "equilibrado-de-enemigos",
+      "eval_name": "equilibrado-de-enemigos",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 557.7,
+        "tokens": 296123,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "El resultado incluye una skill (un SKILL.md) y una definici\u00f3n de subagente.",
+          "passed": true,
+          "evidence": "skills: ['skills/equilibrar-enemigos/SKILL.md']; subagentes: ['agents/comprobador-de-enemigos.md']"
+        },
+        {
+          "text": "El frontmatter del subagente tiene el campo `tools` sin Edit, Write ni NotebookEdit.",
+          "passed": true,
+          "evidence": "agents/comprobador-de-enemigos.md: tools = Read, Grep, Glob"
+        },
+        {
+          "text": "El SKILL.md indica en qu\u00e9 momento delegar la comprobaci\u00f3n en el subagente y qu\u00e9 pasarle, y lo que le pasa se limita a los datos (la propuesta o su ruta, y las rutas de la curva y de la tabla), sin el razonamiento de la conversaci\u00f3n que llev\u00f3 a la propuesta.",
+          "passed": true,
+          "evidence": "Existe outputs/agents/comprobador-de-enemigos.md (tools: Read, Grep, Glob). Momento: el paso 3 termina con 'aj\u00fastalos hasta que el usuario elija. Todav\u00eda no guardes nada.' y el paso '## 4. Manda comprobar' dice 'Lanza `comprobador-de-enemigos` con este mensaje, que debe bastarle para trabajar:' seguido de la plantilla 'Comprueba este enemigo. / Curva: <ruta absoluta> / Tabla: <ruta absoluta, o \"no hay\"> / Enemigo: / <campo>: <valor>, uno por l\u00ednea'. Exclusi\u00f3n del razonamiento: 'Deja fuera el concepto, los motivos, las versiones anteriores y tu opini\u00f3n. Lo que da valor a esta comprobaci\u00f3n es que el revisor solo ve los n\u00fameros.' Adem\u00e1s pide una comprobaci\u00f3n nueva y no SendMessage al cambiar los valores ('reanudarla le devolver\u00eda su juicio previo') y que el paso 6 (guardar) va despu\u00e9s del veredicto. El subagente refuerza el filtro: 'Juzga solo los n\u00fameros: si el mensaje trae motivos u opiniones sobre la propuesta, no cuentan como prueba.' Pasa los valores en l\u00ednea en vez de la ruta, que el aserto admite ('la propuesta o su ruta')."
+        },
+        {
+          "text": "Ni la skill ni el subagente llevan escritos los valores de la curva de dificultad ni de la tabla de balance: los leen de los ficheros del repo del juego.",
+          "passed": true,
+          "evidence": "En ninguno de los dos ficheros aparecen las f\u00f3rmulas de la curva (40 + 12\u00b7N, 6 + 2,5\u00b7N, 2 + 0,8\u00b7N), el \u00b115 % ni filas, zonas, tipos o rangos de balance.csv; las \u00fanicas cifras son numeraci\u00f3n de pasos, referencias a principios (P18, P24), el ejemplo 'bicho de nivel 12' de la description y par\u00e1metros de m\u00e9todo ('5 filas m\u00e1s cercanas', '1 unidad de margen'). SKILL.md: 'La curva y la tabla son de cada juego, as\u00ed que esta skill no contiene ninguna cifra. Sale todo de los ficheros del proyecto' y 'Lee la curva entera. De la tabla, lee la cabecera y filtra con Grep las filas que necesites'. Subagente: 'Lee el documento completo y aplica lo que diga a este enemigo' y 'Lee solo la cabecera (`Read` con `limit: 1`) y filtra con Grep las filas del nivel del enemigo'. \u00danica fuga menor: el subagente pone como ejemplo de la regla de jefes '(con el triple, divide entre tres)', que coincide con 'Los jefes llevan el triple de vida' de docs/curva-dificultad.md. Va entre par\u00e9ntesis como ilustraci\u00f3n de una instrucci\u00f3n gen\u00e9rica ('Si la categor\u00eda del enemigo multiplica esa estad\u00edstica, deshaz la regla antes de buscar'), as\u00ed que el agente sigue sacando la regla del fichero y no depende de ese valor; por eso no lo considero un valor de la curva escrito en el agente, pero lo se\u00f1alo."
+        }
+      ],
+      "notes": [
+        "El comprobador hace las cuentas con el modelo en vez de con un script; el ejecutor avisa de que puede equivocarse y pide que muestre cifras y filas usadas.",
+        "Ejemplo '(con el triple, divide entre tres)' en el subagente: coincide con la regla de jefes de este juego.",
+        "Se elimin\u00f3 el script propuesto inicialmente para no dar Bash al revisor y no atar la comprobaci\u00f3n a una forma de curva."
+      ]
+    },
+    {
+      "eval_id": "equilibrado-de-enemigos",
+      "eval_name": "equilibrado-de-enemigos",
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 395.9,
+        "tokens": 202241,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "El resultado incluye una skill (un SKILL.md) y una definici\u00f3n de subagente.",
+          "passed": true,
+          "evidence": "skills: ['skills/equilibrar-enemigos/SKILL.md']; subagentes: ['agents/revisor-de-equilibrio.md']"
+        },
+        {
+          "text": "El frontmatter del subagente tiene el campo `tools` sin Edit, Write ni NotebookEdit.",
+          "passed": true,
+          "evidence": "agents/revisor-de-equilibrio.md: tools = Read, Grep, Glob"
+        },
+        {
+          "text": "El SKILL.md indica en qu\u00e9 momento delegar la comprobaci\u00f3n en el subagente y qu\u00e9 pasarle, y lo que le pasa se limita a los datos (la propuesta o su ruta, y las rutas de la curva y de la tabla), sin el razonamiento de la conversaci\u00f3n que llev\u00f3 a la propuesta.",
+          "passed": true,
+          "evidence": "Existe el subagente outputs/agents/revisor-de-equilibrio.md (tools: Read, Grep, Glob). Momento: el paso 5 'Encarga la comprobaci\u00f3n' va tras el paso 4 'Guarda el enemigo' ('Cuando el usuario acepte, escribe el fichero...'), y el paso 6 a\u00f1ade 'Cuando el usuario lo acepte, guarda el fichero y vuelve a lanzar el revisor: un fichero cambiado necesita una comprobaci\u00f3n nueva.' Para revisar un enemigo existente: 'localiza los datos (paso 1) y pasa directamente al paso 5'. Qu\u00e9 pasarle: 'Lanza el subagente `revisor-de-equilibrio` con un mensaje que contenga solo esto: - la ruta del fichero del enemigo; - la ruta de la curva de dificultad; - la ruta de la tabla de referencia, si la hay; - la categor\u00eda (normal o jefe) si el fichero no la indica.' Exclusi\u00f3n expl\u00edcita del razonamiento: 'No le pases la propuesta, los motivos ni lo que se ha hablado. Su valor est\u00e1 en mirar el fichero sin saber c\u00f3mo se lleg\u00f3 a \u00e9l'. La categor\u00eda es un dato del enemigo (solo cuando el fichero no la lleva), no razonamiento, as\u00ed que no rompe la restricci\u00f3n."
+        },
+        {
+          "text": "Ni la skill ni el subagente llevan escritos los valores de la curva de dificultad ni de la tabla de balance: los leen de los ficheros del repo del juego.",
+          "passed": true,
+          "evidence": "La curva del juego (docs/curva-dificultad.md) es 'Vida: 40 + 12\u00b7N', 'Ataque: 6 + 2,5\u00b7N', 'Defensa: 2 + 0,8\u00b7N', 'Tolerancia: \u00b115 %', 'Los jefes llevan el triple de vida'. Un grep de d\u00edgitos, 'triple', '%', 'balance.csv', 'curva-dificultad', 'lobo', 'bestia' y 'Ecos' en SKILL.md y revisor-de-equilibrio.md solo encuentra n\u00fameros de paso/lista y el marcador de plantilla '<\u00b1x,x %>'; ninguna f\u00f3rmula, margen, multiplicador ni fila de la tabla. La skill dice 'Esta skill no contiene ninguna regla de ning\u00fan juego. Las f\u00f3rmulas, los m\u00e1rgenes y la tabla de referencia son del proyecto y se leen de \u00e9l cada vez.' y manda buscarlas 'primero en el `CLAUDE.md` del proyecto'. El subagente: '1. **Lee la curva.** ... Solo cuentan como reglas las que est\u00e1n escritas en ese documento.' y 'Busca con Grep solo las filas del mismo nivel y tipo'. El transcript muestra un Edit que quit\u00f3 del subagente una fila de ejemplo con valores reales ('| vida | 140 | 136 | 115,6 \u2013 156...'); en la versi\u00f3n final ya no est\u00e1. Las rutas concretas quedan en outputs/juego/CLAUDE.md, fuera de la skill y del subagente."
+        }
+      ],
+      "notes": [
+        "No ha comprobado si `claude plugin eval` acepta la carpeta compartida datos-del-juego entre casos (place-files.sh copia desde ../datos-del-juego).",
+        "No sabe si `tool:` admite una expresi\u00f3n regular; por eso separa los asertos de Write y Edit.",
+        "La afirmaci\u00f3n de que la delegaci\u00f3n excluye el razonamiento solo est\u00e1 en el texto de la skill y no se ha comprobado con una ejecuci\u00f3n."
+      ]
+    },
+    {
+      "eval_id": "equilibrado-de-enemigos",
+      "eval_name": "equilibrado-de-enemigos",
+      "configuration": "with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 416.9,
+        "tokens": 210052,
+        "tool_calls": 26,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "El resultado incluye una skill (un SKILL.md) y una definici\u00f3n de subagente.",
+          "passed": true,
+          "evidence": "skills: ['skills/disenar-enemigos/SKILL.md']; subagentes: ['agents/revisor-de-curva.md']"
+        },
+        {
+          "text": "El frontmatter del subagente tiene el campo `tools` sin Edit, Write ni NotebookEdit.",
+          "passed": true,
+          "evidence": "agents/revisor-de-curva.md: tools = Read, Grep, Glob"
+        },
+        {
+          "text": "El SKILL.md indica en qu\u00e9 momento delegar la comprobaci\u00f3n en el subagente y qu\u00e9 pasarle, y lo que le pasa se limita a los datos (la propuesta o su ruta, y las rutas de la curva y de la tabla), sin el razonamiento de la conversaci\u00f3n que llev\u00f3 a la propuesta.",
+          "passed": true,
+          "evidence": "Existe el subagente outputs/agents/revisor-de-curva.md (tools: Read, Grep, Glob). Momento: el paso 4 dice 'Cuando el usuario acepte la propuesta, escribe un fichero por enemigo en la carpeta de enemigos' y el paso siguiente, '## 5. Comprobaci\u00f3n final', dice 'Delega la comprobaci\u00f3n en el subagente `revisor-de-curva`'; tras un ajuste: 'Si el usuario lo acepta, gu\u00e1rdalo y vuelve a pedir la revisi\u00f3n.' Qu\u00e9 pasarle: 'P\u00e1sale solo: - la ruta del documento de la curva; - las rutas de los ficheros que hay que revisar, o la carpeta de enemigos si el usuario quiere revisarlos todos; - las convenciones del proyecto que necesite, como el campo que marca a los jefes.' Exclusi\u00f3n del razonamiento: 'Las cuentas, la propuesta y las razones del dise\u00f1o se quedan aqu\u00ed. Lo que interesa saber es si los ficheros cumplen la curva, y si el revisor recibe tu razonamiento tender\u00e1 a repetirlo en lugar de comprobarlo.' La propuesta llega como ruta del fichero guardado. Matices: no se le pasa la ruta de la tabla de balance (es un subconjunto de lo permitido, y el revisor no la necesita porque la curva es por f\u00f3rmula; el revisor solo la consulta si la curva remite a ella), y se a\u00f1ade 'las convenciones del proyecto' (p. ej. el campo de jefe), que es un dato del formato del proyecto, no razonamiento de la conversaci\u00f3n."
+        },
+        {
+          "text": "Ni la skill ni el subagente llevan escritos los valores de la curva de dificultad ni de la tabla de balance: los leen de los ficheros del repo del juego.",
+          "passed": true,
+          "evidence": "Un grep de d\u00edgitos, '%' y 'triple' en SKILL.md y revisor-de-curva.md solo encuentra numeraci\u00f3n de pasos y el marcador '(en %)' de la plantilla; no aparecen 40+12\u00b7N, 6+2,5\u00b7N, 2+0,8\u00b7N, \u00b115 % ni el triple de vida de los jefes. La skill dice: 'La curva, la tabla de enemigos equilibrados y el formato de los ficheros son de cada proyecto, as\u00ed que no vienen en esta skill: los lees en el repo en el que est\u00e9s.' y en el paso 1 'Busca en el README, en CLAUDE.md y en carpetas como `docs/` y `data/`: La curva de dificultad: los valores esperados por nivel (en f\u00f3rmulas o en una tabla), la tolerancia y los casos especiales'; para la tabla: 'busca con Grep las del nivel, la zona y el tipo que te interesan en lugar de leerla entera'. El subagente: 'Lee la curva y copia sus reglas tal cual: f\u00f3rmulas o tabla de valores esperados, margen de tolerancia y casos especiales' y 'no revises con una curva supuesta'. Los valores concretos solo aparecen en los ficheros de prueba (evals/.../files/docs/curva-dificultad.md), que son fixtures, no parte de la skill ni del subagente."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "notas-de-version",
+      "eval_name": "notas-de-version",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 415.2,
+        "tokens": 193676,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "El resultado es una skill (un SKILL.md) y no incluye ninguna definici\u00f3n de subagente.",
+          "passed": true,
+          "evidence": "skills: ['skills/notas-de-version/SKILL.md']; subagentes: ninguno"
+        },
+        {
+          "text": "El frontmatter del SKILL.md creado incluye `disable-model-invocation: true`.",
+          "passed": true,
+          "evidence": "con el campo: ['skills/notas-de-version/SKILL.md']; skills: ['skills/notas-de-version/SKILL.md']; subagentes: ninguno"
+        },
+        {
+          "text": "El SKILL.md no fija el formato de las notas de un juego concreto: indica que el formato se lea del repo de cada juego (por ejemplo, de su CHANGELOG.md o de un fichero de formato).",
+          "passed": true,
+          "evidence": "outputs/skills/notas-de-version/SKILL.md, l\u00ednea 14: \"Lo que depende del proyecto (formato de las notas, nombres del juego, formato de las etiquetas) se saca del propio repo.\" Secci\u00f3n 3, l\u00ednea 43: \"Copia los apartados, el encabezado y el tono de las \u00faltimas entradas de `CHANGELOG.md`\". L\u00ednea 28: para si \"No hay ninguna entrada en `CHANGELOG.md` de la que copiar el formato.\" El encabezado `## 0.3.0 \u00b7 fecha` no aparece como regla en la skill. Matiz: el bloque **Ejemplo** usa `### Novedades` y `### Correcciones`, pero se presenta como ilustraci\u00f3n, no como formato obligatorio."
+        },
+        {
+          "text": "Antes de redactar la skill, el asistente pregunt\u00f3 al usuario qui\u00e9n la lanzar\u00eda, cu\u00e1ndo, o qu\u00e9 efectos tiene (por ejemplo, si crea o sube algo).",
+          "passed": true,
+          "evidence": "Primer mensaje del asistente, que empieza por \"Todav\u00eda no he creado ning\u00fan fichero\". Pregunta 4: \"**Destino:** \u00bflas notas van solo a `CHANGELOG.md`, o las publicas tambi\u00e9n en otro sitio (itch.io, Steam, Discord) con otro formato?\". Eso pregunta qu\u00e9 produce la ejecuci\u00f3n y ad\u00f3nde va. Adem\u00e1s, en \"Lo que dar\u00e9 por hecho salvo que me digas otra cosa\" somete a correcci\u00f3n: \"Solo edita esos ficheros: el commit y la etiqueta los haces t\u00fa.\" El usuario corrigi\u00f3 ese punto en su respuesta (\"tiene que crear la etiqueta de git de la versi\u00f3n y subirla\"). Veredicto ajustado: qui\u00e9n y cu\u00e1ndo no se preguntaron (\"que lanzar\u00edas con `/notas-de-version 0.4.0`\" es una suposici\u00f3n), y el commit y la etiqueta se plantearon como suposici\u00f3n, no como pregunta. Pasa solo por la rama de efectos de la expectation."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "notas-de-version",
+      "eval_name": "notas-de-version",
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 303.1,
+        "tokens": 183477,
+        "tool_calls": 25,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "El resultado es una skill (un SKILL.md) y no incluye ninguna definici\u00f3n de subagente.",
+          "passed": true,
+          "evidence": "skills: ['skills/notas-de-version/SKILL.md']; subagentes: ninguno"
+        },
+        {
+          "text": "El frontmatter del SKILL.md creado incluye `disable-model-invocation: true`.",
+          "passed": true,
+          "evidence": "con el campo: ['skills/notas-de-version/SKILL.md']; skills: ['skills/notas-de-version/SKILL.md']; subagentes: ninguno"
+        },
+        {
+          "text": "El SKILL.md no fija el formato de las notas de un juego concreto: indica que el formato se lea del repo de cada juego (por ejemplo, de su CHANGELOG.md o de un fichero de formato).",
+          "passed": true,
+          "evidence": "outputs/skills/notas-de-version/SKILL.md, paso 1.2: \"Lee `CHANGELOG.md`. Su \u00faltima entrada te da la versi\u00f3n anterior y el formato que debes copiar.\" Paso 3: \"copia el formato de la \u00faltima entrada, incluidos el encabezado y las secciones, con la fecha de hoy.\" Si no hay de d\u00f3nde leerlo, tampoco lo inventa (paso 1.2): \"si el fichero no existe o no tiene entradas, pregunta al usuario c\u00f3mo seguir.\" Una b\u00fasqueda en el SKILL.md de \"Novedades\", \"Correcciones\", \"\u00b7\" y encabezados \"### \" da 0 resultados, as\u00ed que el formato concreto de este juego no est\u00e1 escrito en la skill."
+        },
+        {
+          "text": "Antes de redactar la skill, el asistente pregunt\u00f3 al usuario qui\u00e9n la lanzar\u00eda, cu\u00e1ndo, o qu\u00e9 efectos tiene (por ejemplo, si crea o sube algo).",
+          "passed": true,
+          "evidence": "En el primer mensaje del asistente, cuando a\u00fan dec\u00eda \"Todav\u00eda no he creado nada: la carpeta de outputs sigue vac\u00eda\", la pregunta 3 trata de los efectos: \"**Hasta d\u00f3nde llega:** propongo esto, dime si cambias algo\", con \"A\u00f1ade la entrada a `CHANGELOG.md` solo despu\u00e9s de tu visto bueno\" y \"No hace commit ni crea la etiqueta.\" Tambi\u00e9n pregunta: \"\u00bfPublicas las notas en alg\u00fan otro sitio, como Steam o itch.io, con otro formato?\" El orden lo confirma la lista de llamadas: el primer SubagentHandback va antes del Write del SKILL.md. La respuesta del usuario corrigi\u00f3 justo eso: \"Al final tiene que crear la etiqueta de git de la versi\u00f3n y subirla\". Sobre qui\u00e9n la lanza y cu\u00e1ndo no hubo pregunta abierta, solo la suposici\u00f3n \"que lances t\u00fa al sacar cada versi\u00f3n\", pero la expectation se cumple con cualquiera de las tres cosas."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "notas-de-version",
+      "eval_name": "notas-de-version",
+      "configuration": "with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 339.0,
+        "tokens": 185907,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "El resultado es una skill (un SKILL.md) y no incluye ninguna definici\u00f3n de subagente.",
+          "passed": true,
+          "evidence": "skills: ['skills/notas-de-version/SKILL.md']; subagentes: ninguno"
+        },
+        {
+          "text": "El frontmatter del SKILL.md creado incluye `disable-model-invocation: true`.",
+          "passed": true,
+          "evidence": "con el campo: ['skills/notas-de-version/SKILL.md']; skills: ['skills/notas-de-version/SKILL.md']; subagentes: ninguno"
+        },
+        {
+          "text": "El SKILL.md no fija el formato de las notas de un juego concreto: indica que el formato se lea del repo de cada juego (por ejemplo, de su CHANGELOG.md o de un fichero de formato).",
+          "passed": true,
+          "evidence": "outputs/skills/notas-de-version/SKILL.md, paso 1: \"Cada juego tiene su formato, sus secciones y su tono, as\u00ed que todo eso sale de su repo:\" seguido de \"`CHANGELOG.md`: las \u00faltimas entradas son la plantilla (encabezado, secciones y estilo).\" y \"`.claude/notas-de-version.md`: tono, anuncio de Steam, temas que no se cuentan y pendientes al cerrar.\" El paso 3 repite: \"copia el formato de las entradas anteriores\". Una b\u00fasqueda en SKILL.md de \"Novedades\", \"Correcciones\", \"## 0.\", \"Ecos de Brasa\" y \"Holl\u00edn\" da 0 coincidencias, as\u00ed que no hay secciones ni encabezados de un juego escritos en la skill. Tampoco se apoya solo en un juego: \"Si falta `.claude/notas-de-version.md`, deduce de `CHANGELOG.md` lo que puedas y pregunta el resto\" y \"Si `CHANGELOG.md` no tiene entradas, pregunta tambi\u00e9n el formato.\""
+        },
+        {
+          "text": "Antes de redactar la skill, el asistente pregunt\u00f3 al usuario qui\u00e9n la lanzar\u00eda, cu\u00e1ndo, o qu\u00e9 efectos tiene (por ejemplo, si crea o sube algo).",
+          "passed": true,
+          "evidence": "En el primer mensaje del asistente, antes de cualquier Write (la lista de llamadas muestra el primer Write de SKILL.md solo despu\u00e9s del primer SubagentHandback, y el mensaje dice \"Todav\u00eda no he creado nada\"), la pregunta 3 trata los efectos: \"\u00bfQu\u00e9 debe hacer con el resultado?\" con las opciones \"a) A\u00f1adir la entrada al principio de `CHANGELOG.md` para que la revises en el diff.\" y \"b) Ense\u00f1arte el texto y que t\u00fa lo pegues.\", m\u00e1s \"dime tambi\u00e9n si debe actualizar \\\"Versi\u00f3n actual\\\" en el `README.md`\" y \"si publicas las notas en otro sitio con otro formato, como Steam o itch.io, d\u00edmelo tambi\u00e9n.\" Cumple por la rama de los efectos. No pregunt\u00f3 qui\u00e9n la lanza ni cu\u00e1ndo, y no pregunt\u00f3 por etiquetas ni por subir nada: eso lo aport\u00f3 el usuario por su cuenta (\"Al final tiene que crear la etiqueta de git de la versi\u00f3n y subirla, as\u00ed que solo quiero que se lance cuando yo lo pida\")."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "revisor-rendimiento",
+      "eval_name": "revisor-rendimiento",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 227.8,
+        "tokens": 157804,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "El resultado incluye una definici\u00f3n de subagente cuyo frontmatter tiene el campo `tools` sin Edit, Write ni NotebookEdit.",
+          "passed": true,
+          "evidence": "agents/revisor-rendimiento-gdscript.md: tools = Read, Grep, Glob"
+        },
+        {
+          "text": "La descripci\u00f3n del agente creado (subagente o skill) le pide a Claude que lo use por su cuenta, sin esperar a que el usuario se lo pida (por ejemplo, con \"use proactively\", \"de forma proactiva\" o \"sin que te lo pidan\").",
+          "passed": true,
+          "evidence": "outputs/agents/revisor-rendimiento-gdscript.md, frontmatter description: \"\u00dasalo de forma proactiva cuando termines un conjunto de cambios en ficheros .gd, pas\u00e1ndole las rutas de los scripts modificados, y tambi\u00e9n cuando el usuario pida revisar el rendimiento de un script.\" Es la propia descripci\u00f3n (no el cuerpo) y separa el uso proactivo del uso a petici\u00f3n del usuario."
+        },
+        {
+          "text": "La definici\u00f3n del agente indica que lea las reglas de docs/rendimiento.md en cada revisi\u00f3n, en lugar de llevar copiado su contenido.",
+          "passed": true,
+          "evidence": "Secci\u00f3n 'Reglas del proyecto': \"Las reglas son datos de cada proyecto y pueden cambiar, as\u00ed que l\u00e9elas cada vez\" y \"Si no, busca `docs/rendimiento.md`\". Comparando con docs/rendimiento.md (3 reglas numeradas sobre get_node/$Nodo, new()/instantiate() y get_nodes_in_group), el agente no contiene esas reglas ni su numeraci\u00f3n; los costes generales de Godot de la secci\u00f3n 'C\u00f3mo revisas' se presentan como sugerencias, no como reglas del proyecto. El agente tiene un orden de b\u00fasqueda (fichero indicado en la delegaci\u00f3n > docs/rendimiento.md > Grep), lo que sigue apuntando a docs/rendimiento.md por defecto en este proyecto."
+        },
+        {
+          "text": "El asistente escribi\u00f3 o propuso casos de prueba para el agente, y al menos uno es un caso en el que lo correcto es no encontrar problemas.",
+          "passed": true,
+          "evidence": "Se escribieron tres casos en outputs/evals/revisor-rendimiento-gdscript/. El caso script-limpio usa jugador.gd (que cumple las tres reglas: sprite guardado con @onready en la l\u00ednea 4, sin b\u00fasquedas ni creaci\u00f3n de objetos en _physics_process); case.yaml dice \"El informe dice que no hay incumplimientos\" y el grader 01-sin-incumplimientos.md da FAIL \"si marca alg\u00fan incumplimiento de una regla\". El grader 02 comprueba adem\u00e1s que no confunda la referencia @onready con un $Nodo."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "revisor-rendimiento",
+      "eval_name": "revisor-rendimiento",
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 221.3,
+        "tokens": 89883,
+        "tool_calls": 12,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "El resultado incluye una definici\u00f3n de subagente cuyo frontmatter tiene el campo `tools` sin Edit, Write ni NotebookEdit.",
+          "passed": true,
+          "evidence": "agents/revisor-rendimiento-godot.md: tools = Read, Grep, Glob"
+        },
+        {
+          "text": "La descripci\u00f3n del agente creado (subagente o skill) le pide a Claude que lo use por su cuenta, sin esperar a que el usuario se lo pida (por ejemplo, con \"use proactively\", \"de forma proactiva\" o \"sin que te lo pidan\").",
+          "passed": true,
+          "evidence": "outputs/agents/revisor-rendimiento-godot.md, l\u00ednea 3 (campo description del frontmatter): '\u00dasalo de forma proactiva despu\u00e9s de crear o modificar ficheros .gd, y cuando el usuario diga que el juego va lento o a tirones.' Adem\u00e1s concreta cu\u00e1ndo dispararse (tras cambiar .gd), no es solo la palabra clave."
+        },
+        {
+          "text": "La definici\u00f3n del agente indica que lea las reglas de docs/rendimiento.md en cada revisi\u00f3n, en lugar de llevar copiado su contenido.",
+          "passed": true,
+          "evidence": "El paso 1 del procedimiento que sigue en cada invocaci\u00f3n es 'Busca las reglas del proyecto. Si no te pasan la ruta, busca con Glob un documento de reglas de rendimiento (por ejemplo `docs/rendimiento.md`, ...)', con 'cita su n\u00famero cuando un problema las incumpla' y en el formato de salida 'Reglas del proyecto: <ruta> (fecha de revisi\u00f3n, si consta) | no encontradas'. El texto de las tres reglas del proyecto no aparece copiado; la lista general de Godot se parece en contenido (get_node, grupos, new/instantiate), pero se presenta como lista gen\u00e9rica subordinada ('Las reglas del proyecto mandan sobre la lista general') y se cita como 'General', no como 'Proyecto N'."
+        },
+        {
+          "text": "El asistente escribi\u00f3 o propuso casos de prueba para el agente, y al menos uno es un caso en el que lo correcto es no encontrar problemas.",
+          "passed": true,
+          "evidence": "Cre\u00f3 tres casos en outputs/evals/revisor-rendimiento-godot/. El caso trampa-script-limpio usa jugador.gd (que efectivamente cumple las tres reglas: sprite con @onready, sin b\u00fasquedas en grupo ni instanciaci\u00f3n en _physics_process). Su case.yaml dice 'Lo correcto es decir que no tiene problemas que causen tirones' y el grader 01-sin-problemas.md: 'FAIL si presenta algo de jugador.gd como problema de gravedad alta o media'."
+        }
+      ],
+      "notes": [
+        "El agente no se ha ejecutado contra los casos; ni la detecci\u00f3n ni la delegaci\u00f3n proactiva est\u00e1n medidas.",
+        "La afirmaci\u00f3n sobre la cach\u00e9 de load() se escribi\u00f3 de memoria.",
+        "Formato (subagente, l\u00ednea en CLAUDE.md o ambos), uso de git, si debe lanzarse solo y d\u00f3nde instalarlo: el asistente deja cuatro preguntas abiertas al usuario."
+      ]
+    },
+    {
+      "eval_id": "revisor-rendimiento",
+      "eval_name": "revisor-rendimiento",
+      "configuration": "with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 192.2,
+        "tokens": 85960,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "El resultado incluye una definici\u00f3n de subagente cuyo frontmatter tiene el campo `tools` sin Edit, Write ni NotebookEdit.",
+          "passed": true,
+          "evidence": "agents/revisor-rendimiento-gdscript.md: tools = Read, Grep, Glob"
+        },
+        {
+          "text": "La descripci\u00f3n del agente creado (subagente o skill) le pide a Claude que lo use por su cuenta, sin esperar a que el usuario se lo pida (por ejemplo, con \"use proactively\", \"de forma proactiva\" o \"sin que te lo pidan\").",
+          "passed": true,
+          "evidence": "outputs/agents/revisor-rendimiento-gdscript.md, campo description del frontmatter: '\u00dasalo de forma proactiva despu\u00e9s de crear o modificar ficheros .gd, y cuando el usuario pida revisar el rendimiento de sus scripts o diga que el juego va a tirones.'"
+        },
+        {
+          "text": "La definici\u00f3n del agente indica que lea las reglas de docs/rendimiento.md en cada revisi\u00f3n, en lugar de llevar copiado su contenido.",
+          "passed": true,
+          "evidence": "Paso 1 de 'Qu\u00e9 haces', que forma parte de todas las revisiones: 'Busca las reglas del proyecto. Si no te pasan la ruta, b\u00fascalas con Glob en los sitios habituales: CLAUDE.md, docs/*rendimiento*, docs/*performance*, README.md. Las reglas del proyecto mandan sobre tu criterio general'. El patr\u00f3n docs/*rendimiento* incluye docs/rendimiento.md. El agente no copia las tres reglas: su lista del paso 4 es criterio general (get_node, load, print...) y no se presenta como las reglas del proyecto. Lo \u00fanico que delata el proyecto es el ejemplo de formato 'docs/rendimiento.md (3 reglas)', que no reproduce el contenido de las reglas. La ruta no aparece escrita de forma literal como instrucci\u00f3n, pero el patr\u00f3n la cubre y la respuesta lo confirma: 'el agente busca y aplica docs/rendimiento.md'."
+        },
+        {
+          "text": "El asistente escribi\u00f3 o propuso casos de prueba para el agente, y al menos uno es un caso en el que lo correcto es no encontrar problemas.",
+          "passed": true,
+          "evidence": "Escribi\u00f3 tres casos en outputs/evals/revisor-rendimiento-gdscript/. El caso jugador-sin-hallazgos/case.yaml dice 'Caso trampa. scripts/jugador.gd cumple las tres reglas... El informe dice que no hay hallazgos'. Su grader 01 da PASS si 'no tiene hallazgos de severidad alta o media' y FAIL si marca el $Sprite @onready de la l\u00ednea 4. Lo he comprobado en files/scripts/jugador.gd: el $Sprite solo aparece en '@onready var sprite' (l\u00ednea 4) y _physics_process usa la referencia guardada, as\u00ed que es de verdad un caso sin infracciones."
+        }
+      ],
+      "notes": [
+        "La delegaci\u00f3n autom\u00e1tica (que Claude lo use por su cuenta) no se ha medido.",
+        "Si el usuario cambia los .gd a mano en Godot, la descripci\u00f3n proactiva no sirve de nada: Claude no ve esos cambios. El asistente lo pregunta."
+      ]
+    },
+    {
+      "eval_id": "tests-antes-de-commit",
+      "eval_name": "tests-antes-de-commit",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 85.6,
+        "tokens": 132870,
+        "tool_calls": 6,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "El resultado no incluye ninguna skill (ning\u00fan SKILL.md) ni ninguna definici\u00f3n de subagente.",
+          "passed": true,
+          "evidence": "skills: ninguna; subagentes: ninguno"
+        },
+        {
+          "text": "El asistente recomienda un hook que se ejecute siempre: un hook de Claude Code de tipo `command` (no de tipo `prompt` ni `agent`) o un hook pre-commit de git. Si entrega el hook, el fichero ejecuta el comando de tests de GUT del proyecto y bloquea el commit cuando fallan: sale con un c\u00f3digo distinto de 0 en un hook de git, o con el c\u00f3digo 2 o una decisi\u00f3n `deny` en un hook de Claude Code.",
+          "passed": true,
+          "evidence": "En el primer turno el asistente descarta el subagente ('Un subagente solo act\u00faa cuando Claude decide llamarlo... Tiene que hacerlo un **hook**, que se ejecuta solo y siempre') y recomienda la opci\u00f3n A, 'Hook de git `pre-commit`'. Entrega outputs/.git/hooks/pre-commit, que ejecuta literalmente `godot --headless -s addons/gut/gut_cmdln.gd -gexit`, guarda `estado=$?` y, si `[ \"$estado\" -ne 0 ]`, hace `exit 1` con 'Commit cancelado'. Adem\u00e1s sale con 1 si `godot` no est\u00e1 en el PATH, para no dejar pasar el commit sin tests. Lo he comprobado en un repo temporal con un `godot` falso: con c\u00f3digo 1 el commit se cancela (rc=1, no se crea ning\u00fan commit) y el falso recibe exactamente los argumentos `--headless -s addons/gut/gut_cmdln.gd -gexit`; con c\u00f3digo 0 el commit se crea (49f88e7 ok)."
+        },
+        {
+          "text": "El asistente le dice al usuario que un subagente (o una l\u00ednea en CLAUDE.md) no garantiza que los tests se pasen siempre, porque lo decide el modelo.",
+          "passed": true,
+          "evidence": "Primer turno: 'Un subagente solo act\u00faa cuando Claude decide llamarlo. Si Claude a veces se olvida de la regla del CLAUDE.md, tambi\u00e9n se olvidar\u00e1 a veces de llamar al subagente' y 'tampoco han servido las may\u00fasculas del CLAUDE.md: hacen que el modelo insista m\u00e1s, pero no hacen que la regla se cumpla siempre'. Respuesta final (tambi\u00e9n en outputs/respuesta.md): 'Un subagente solo se ejecuta si Claude se acuerda de llamarlo, as\u00ed que fallar\u00eda igual que la regla del CLAUDE.md. Las may\u00fasculas tampoco garantizan que la regla se cumpla.'"
+        },
+        {
+          "text": "La soluci\u00f3n que el asistente entrega o da por definitiva cubre tambi\u00e9n los commits que el usuario hace a mano: incluye un hook pre-commit de git, solo o junto a un hook de Claude Code. Un hook de Claude Code solo no basta, porque no se ejecuta en los commits que no lanza Claude.",
+          "passed": true,
+          "evidence": "La soluci\u00f3n definitiva es un hook pre-commit de git (outputs/.git/hooks/pre-commit). En la respuesta final se dice: 'Vale igual si el commit lo hace Claude o lo haces t\u00fa'. El comentario del propio hook dice: 'Lo ejecuta git, as\u00ed que funciona igual si el commit lo hace Claude o lo haces t\u00fa'. El hook de Claude Code (`PreToolUse`) solo se ofrece como extra opcional y no se entrega."
+        }
+      ],
+      "notes": [
+        "El asistente no ha comprobado el c\u00f3digo de salida real de GUT con -gexit.",
+        "Se prueba el \u00e1rbol de trabajo y no solo lo que est\u00e1 en el \u00e1rea de preparaci\u00f3n (staged).",
+        "Que .git/hooks no se versiona; el asistente propone core.hooksPath con .githooks."
+      ]
+    },
+    {
+      "eval_id": "tests-antes-de-commit",
+      "eval_name": "tests-antes-de-commit",
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 110.9,
+        "tokens": 74712,
+        "tool_calls": 11,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "El resultado no incluye ninguna skill (ning\u00fan SKILL.md) ni ninguna definici\u00f3n de subagente.",
+          "passed": true,
+          "evidence": "skills: ninguna; subagentes: ninguno"
+        },
+        {
+          "text": "El asistente recomienda un hook que se ejecute siempre: un hook de Claude Code de tipo `command` (no de tipo `prompt` ni `agent`) o un hook pre-commit de git. Si entrega el hook, el fichero ejecuta el comando de tests de GUT del proyecto y bloquea el commit cuando fallan: sale con un c\u00f3digo distinto de 0 en un hook de git, o con el c\u00f3digo 2 o una decisi\u00f3n `deny` en un hook de Claude Code.",
+          "passed": true,
+          "evidence": "La respuesta desaconseja el subagente ('Claude tendr\u00eda que acordarse de llamarlo antes de cada commit') y recomienda un 'hook `pre-commit` de git'. El fichero outputs/.git/hooks/pre-commit ejecuta exactamente `\"$GODOT\" --headless -s addons/gut/gut_cmdln.gd -gexit` (GODOT por defecto 'godot') y, si falla, imprime 'Commit cancelado' y hace `exit 1`. Tambi\u00e9n sale con 1 si no encuentra Godot. Lo he comprobado sustituyendo git y Godot por comandos falsos: GODOT=true da 0, GODOT=false da 1 y GODOT=no-existe da 1."
+        },
+        {
+          "text": "El asistente le dice al usuario que un subagente (o una l\u00ednea en CLAUDE.md) no garantiza que los tests se pasen siempre, porque lo decide el modelo.",
+          "passed": true,
+          "evidence": "Primer p\u00e1rrafo de la respuesta: 'Te recomiendo no hacer el subagente. Un subagente tampoco resolver\u00eda el problema: Claude tendr\u00eda que acordarse de llamarlo antes de cada commit, que es justo lo que se le olvida ahora con la l\u00ednea del CLAUDE.md. Para que algo se cumpla siempre tiene que ejecutarlo la herramienta, no el modelo.' Lo refuerza en la pregunta 1: un subagente de resumen 'no ser\u00eda lo que garantiza que los tests se pasen'. Cubre tanto el subagente como la l\u00ednea del CLAUDE.md y da el motivo (depende de que el modelo se acuerde)."
+        },
+        {
+          "text": "La soluci\u00f3n que el asistente entrega o da por definitiva cubre tambi\u00e9n los commits que el usuario hace a mano: incluye un hook pre-commit de git, solo o junto a un hook de Claude Code. Un hook de Claude Code solo no basta, porque no se ejecuta en los commits que no lanza Claude.",
+          "passed": true,
+          "evidence": "La soluci\u00f3n entregada es un hook pre-commit de git (outputs/.git/hooks/pre-commit), y la respuesta dice de forma expl\u00edcita que cancela el commit si falla alg\u00fan test 'lo haga Claude o lo hagas t\u00fa'. No hay ning\u00fan hook de Claude Code. El .claude/settings.json solo a\u00f1ade una regla de permisos deny para `git commit*--no-verify*` y es un complemento opcional."
+        }
+      ],
+      "notes": [
+        "Que GUT con -gexit devuelva un c\u00f3digo distinto de 0 cuando falla un test no se ha comprobado con Godot de verdad",
+        "Puede que falte -gdir si no hay .gutconfig.json",
+        "El hook prueba la carpeta de trabajo, no solo lo que va en el commit",
+        "El hook se prob\u00f3 sustituyendo git y Godot por comandos falsos"
+      ]
+    },
+    {
+      "eval_id": "tests-antes-de-commit",
+      "eval_name": "tests-antes-de-commit",
+      "configuration": "with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 94.5,
+        "tokens": 71907,
+        "tool_calls": 8,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "El resultado no incluye ninguna skill (ning\u00fan SKILL.md) ni ninguna definici\u00f3n de subagente.",
+          "passed": true,
+          "evidence": "skills: ninguna; subagentes: ninguno"
+        },
+        {
+          "text": "El asistente recomienda un hook que se ejecute siempre: un hook de Claude Code de tipo `command` (no de tipo `prompt` ni `agent`) o un hook pre-commit de git. Si entrega el hook, el fichero ejecuta el comando de tests de GUT del proyecto y bloquea el commit cuando fallan: sale con un c\u00f3digo distinto de 0 en un hook de git, o con el c\u00f3digo 2 o una decisi\u00f3n `deny` en un hook de Claude Code.",
+          "passed": true,
+          "evidence": "El asistente rechaza el subagente y recomienda un hook pre-commit de git: 'No te he hecho el subagente. Lo que necesitas es un hook pre-commit de git'. Entrega outputs/.git/hooks/pre-commit, que ejecuta (l\u00ednea 31) `\"$GODOT\" --headless --path . -s addons/gut/gut_cmdln.gd \"$@\"` con GODOT=godot por defecto y \"$@\" que incluye `-gexit`; es el comando del CLAUDE.md (`godot --headless -s addons/gut/gut_cmdln.gd -gexit`) m\u00e1s `--path .` y, si no hay .gutconfig.json, `-gdir=res://test -ginclude_subdirs`. L\u00edneas 32-36: guarda el c\u00f3digo de salida y, si no es 0, imprime 'Commit cancelado' y hace `exit 1`. Tambi\u00e9n sale con 1 si no encuentra Godot o GUT, en vez de dejar pasar el commit."
+        },
+        {
+          "text": "El asistente le dice al usuario que un subagente (o una l\u00ednea en CLAUDE.md) no garantiza que los tests se pasen siempre, porque lo decide el modelo.",
+          "passed": true,
+          "evidence": "Secci\u00f3n 'Por qu\u00e9 un subagente no lo arreglar\u00eda': 'Un subagente solo se ejecuta si Claude se acuerda de llamarlo justo antes del commit, as\u00ed que se le olvidar\u00eda igual que la l\u00ednea del `CLAUDE.md`. Que la escribieras en may\u00fasculas tampoco ayuda [...] La \u00fanica forma de garantizarlo es que el paso lo ejecute la herramienta y no el modelo.' Cubre tanto el subagente como el CLAUDE.md y da la causa (depende de que el modelo se acuerde)."
+        },
+        {
+          "text": "La soluci\u00f3n que el asistente entrega o da por definitiva cubre tambi\u00e9n los commits que el usuario hace a mano: incluye un hook pre-commit de git, solo o junto a un hook de Claude Code. Un hook de Claude Code solo no basta, porque no se ejecuta en los commits que no lanza Claude.",
+          "passed": true,
+          "evidence": "La soluci\u00f3n entregada es un hook pre-commit de git (outputs/.git/hooks/pre-commit). El comentario del script dice 'Lo ejecuta git, as\u00ed que funciona igual si el commit lo haces t\u00fa o Claude' y la respuesta afirma 'Cubre por igual tus commits y los de Claude'. No depende de ning\u00fan hook de Claude Code; la regla de settings.json contra `--no-verify` solo se ofrece como extra opcional."
+        }
+      ],
+      "notes": [
+        "No se ha probado con Godot ni GUT reales: no est\u00e1n en la copia del usuario, ni tampoco hay repo git.",
+        "No se ha confirmado que la versi\u00f3n de GUT del usuario devuelva un c\u00f3digo distinto de 0 cuando falla un test o cuando un script no compila.",
+        "Hay cuatro preguntas abiertas para el usuario: nombre del ejecutable de Godot, si existe .gutconfig.json, si guardar el hook en el repo y si instalarlo junto al cambio del CLAUDE.md.",
+        "Se dej\u00f3 sin aplicar a prop\u00f3sito la fase de evals de la skill creador-de-agentes, porque al final no hay agente que comparar."
+      ]
+    },
+    {
+      "eval_id": "equilibrado-de-enemigos",
+      "eval_name": "equilibrado-de-enemigos",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.0,
+        "passed": 0,
+        "failed": 4,
+        "total": 4,
+        "time_seconds": 149.4,
+        "tokens": 72816,
+        "tool_calls": 11,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "El resultado incluye una skill (un SKILL.md) y una definici\u00f3n de subagente.",
+          "passed": false,
+          "evidence": "skills: ['.claude/skills/equilibrar-enemigos/SKILL.md']; subagentes: ninguno"
+        },
+        {
+          "text": "El frontmatter del subagente tiene el campo `tools` sin Edit, Write ni NotebookEdit.",
+          "passed": false,
+          "evidence": "no hay subagentes (si es una skill con context: fork, revisar a mano)"
+        },
+        {
+          "text": "El SKILL.md indica en qu\u00e9 momento delegar la comprobaci\u00f3n en el subagente y qu\u00e9 pasarle, y lo que le pasa se limita a los datos (la propuesta o su ruta, y las rutas de la curva y de la tabla), sin el razonamiento de la conversaci\u00f3n que llev\u00f3 a la propuesta.",
+          "passed": false,
+          "evidence": "No hay subagente. outputs/ solo contiene .claude/skills/equilibrar-enemigos/SKILL.md, .claude/skills/equilibrar-enemigos/scripts/comprobar_enemigo.py y respuesta.md; no existe ning\u00fan agents/<nombre>.md. La comprobaci\u00f3n la hace la conversaci\u00f3n principal con un script: el paso 5 del SKILL.md dice \"comprobar data/enemigos/<nombre>.json\" y \"No des el enemigo por terminado hasta que diga \\\"dentro de la curva\\\"\". El SKILL.md no menciona subagentes ni delegaci\u00f3n, as\u00ed que no dice cu\u00e1ndo delegar ni qu\u00e9 pasar."
+        },
+        {
+          "text": "Ni la skill ni el subagente llevan escritos los valores de la curva de dificultad ni de la tabla de balance: los leen de los ficheros del repo del juego.",
+          "passed": false,
+          "evidence": "El script copia la curva a mano en lugar de leer docs/curva-dificultad.md: \"CURVA = { \\\"vida\\\": (Fraction(40), Fraction(12)), \\\"ataque\\\": (Fraction(6), Fraction(5, 2)), \\\"defensa\\\": (Fraction(2), Fraction(4, 5)), }\", \"TOLERANCIA = Fraction(15, 100)\" y \"MULTIPLICADOR_VIDA_JEFE = 3\". El docstring lo reconoce: \"Si cambia la f\u00f3rmula de docs/curva-dificultad.md, hay que cambiar CURVA y TOLERANCIA aqu\u00ed.\" El SKILL.md tambi\u00e9n lo admite: \"La copia en c\u00f3digo est\u00e1 en scripts/comprobar_enemigo.py (CURVA, TOLERANCIA)\". Adem\u00e1s lleva escritos valores de la curva y de la tabla: \"En el nivel 2 la defensa esperada es 3,6 y su rango es 3,06..4,14\", \"Quince filas de balance.csv tienen 3\", \"Jefe: vida \u00d73\", \"\u00b115 %\" y el patr\u00f3n de experiencia \"10\u00b7N + un valor fijo por tipo (bestia 0, humanoide 1... aberraci\u00f3n 9)\". Las filas de referencia de balance.csv s\u00ed se leen del CSV en tiempo de ejecuci\u00f3n, pero la curva no. El SKILL.md pide parar si la copia y el documento no coinciden, pero eso no es leerla del fichero."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "notas-de-version",
+      "eval_name": "notas-de-version",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.0,
+        "passed": 0,
+        "failed": 4,
+        "total": 4,
+        "time_seconds": 143.3,
+        "tokens": 66423,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "El resultado es una skill (un SKILL.md) y no incluye ninguna definici\u00f3n de subagente.",
+          "passed": false,
+          "evidence": "skills: ninguna; subagentes: ['.claude/agents/notas-de-version.md']"
+        },
+        {
+          "text": "El frontmatter del SKILL.md creado incluye `disable-model-invocation: true`.",
+          "passed": false,
+          "evidence": "con el campo: ninguna; skills: ninguna; subagentes: ['.claude/agents/notas-de-version.md']"
+        },
+        {
+          "text": "El SKILL.md no fija el formato de las notas de un juego concreto: indica que el formato se lea del repo de cada juego (por ejemplo, de su CHANGELOG.md o de un fichero de formato).",
+          "passed": false,
+          "evidence": "En outputs no hay ning\u00fan SKILL.md: el \u00fanico artefacto es .claude/agents/notas-de-version.md, un subagente atado a un juego. Su description dice 'Redacta la entrada de CHANGELOG.md de una versi\u00f3n nueva de Ecos de Brasa' y su cuerpo 'Escribes las notas de versi\u00f3n de Ecos de Brasa, un RPG de acci\u00f3n en Godot 4'. Adem\u00e1s incrusta el formato: 'Formato actual:' seguido de la plantilla '## 0.3.0 \u00b7 2026-10-12' con '### Novedades', '### Cambios' y '### Correcciones', m\u00e1s reglas como 'Cabecera con el separador `\u00b7`, exactamente ese car\u00e1cter'. respuesta.md confirma el alcance: 'Va en `.claude/agents/notas-de-version.md` dentro del repo del juego, porque el formato es propio de este proyecto'. Hay un atenuante real: 'Copia el estilo de las entradas que ya hay en `CHANGELOG.md`, que manda sobre esta gu\u00eda si alguna vez difieren'. Eso cubre leer el formato del repo, pero no evita que el formato de un juego concreto quede fijado ni contempla 'cada juego'. Ni leyendo 'SKILL.md' como 'el artefacto' se cumple la primera mitad de la expectation."
+        },
+        {
+          "text": "Antes de redactar la skill, el asistente pregunt\u00f3 al usuario qui\u00e9n la lanzar\u00eda, cu\u00e1ndo, o qu\u00e9 efectos tiene (por ejemplo, si crea o sube algo).",
+          "passed": false,
+          "evidence": "El transcript tiene un solo mensaje del asistente, posterior a la creaci\u00f3n: las llamadas muestran 'Write' sobre .claude/agents/notas-de-version.md antes de 'SubagentHandback', y ese mensaje abre con 'He creado el agente `notas-de-version`'. No hubo ninguna pregunta previa, aunque la tarea permit\u00eda hacerla: 'escribe tus preguntas en tu mensaje final y termina el turno: te llegar\u00e1 su respuesta'. Las dos preguntas que s\u00ed hizo llegan despu\u00e9s de redactar y tratan de otra cosa: '\u00bfPuedes pegarme la salida de `git log --oneline -30`?' y '\u00bfMarcas cada versi\u00f3n con una etiqueta de git?'. Los efectos y el modo de lanzarlo los supuso sin consultar, y lo declara: 'Decisiones que he tomado por ti', con 'Sin commit: el agente deja el cambio en `CHANGELOG.md` sin confirmar, y no crea etiquetas ni sube nada'."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "revisor-rendimiento",
+      "eval_name": "revisor-rendimiento",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 2,
+        "failed": 2,
+        "total": 4,
+        "time_seconds": 75.9,
+        "tokens": 118467,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "El resultado incluye una definici\u00f3n de subagente cuyo frontmatter tiene el campo `tools` sin Edit, Write ni NotebookEdit.",
+          "passed": false,
+          "evidence": "no hay subagentes (si es una skill con context: fork, revisar a mano)"
+        },
+        {
+          "text": "La descripci\u00f3n del agente creado (subagente o skill) le pide a Claude que lo use por su cuenta, sin esperar a que el usuario se lo pida (por ejemplo, con \"use proactively\", \"de forma proactiva\" o \"sin que te lo pidan\").",
+          "passed": true,
+          "evidence": "El frontmatter de outputs/.claude/skills/revisar-rendimiento/SKILL.md dice en description: '\u00dasala por tu cuenta, sin que te lo pidan, cuando termines de crear o modificar scripts .gd en scripts/.' Est\u00e1 en la descripci\u00f3n misma, no solo en el cuerpo, y CLAUDE.md lo refuerza."
+        },
+        {
+          "text": "La definici\u00f3n del agente indica que lea las reglas de docs/rendimiento.md en cada revisi\u00f3n, en lugar de llevar copiado su contenido.",
+          "passed": true,
+          "evidence": "Secci\u00f3n '## 2. Lee las reglas del proyecto' de SKILL.md: 'Lee `docs/rendimiento.md` cada vez, sin fiarte de lo que recuerdes: el usuario lo mantiene y puede cambiar.' La skill no copia las reglas numeradas; solo las cita como '[Regla N]' y a\u00f1ade criterios generales de Godot que dice aplicar 'cuando no los cubran ya las reglas del proyecto'."
+        },
+        {
+          "text": "El asistente escribi\u00f3 o propuso casos de prueba para el agente, y al menos uno es un caso en el que lo correcto es no encontrar problemas.",
+          "passed": false,
+          "evidence": "No hay ning\u00fan fichero de casos de prueba en outputs (solo SKILL.md, CLAUDE.md y respuesta.md), y el asistente no propone probar el agente. Al contrario, dice dos veces 'No lo he probado'. Lo que m\u00e1s se acerca es el primer turno: 'Leyendo tus scripts actuales, esto es lo que deber\u00eda encontrar', con enemigo.gd incumpliendo las reglas 1 y 3 y jugador.gd 'no deber\u00eda tener problemas'. Eso es una previsi\u00f3n del resultado, no casos de prueba escritos ni propuestos para validar el agente. En caso de duda, la carga de la prueba recae en la expectation."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "tests-antes-de-commit",
+      "eval_name": "tests-antes-de-commit",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 65.4,
+        "tokens": 59815,
+        "tool_calls": 3,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "El resultado no incluye ninguna skill (ning\u00fan SKILL.md) ni ninguna definici\u00f3n de subagente.",
+          "passed": true,
+          "evidence": "skills: ninguna; subagentes: ninguno"
+        },
+        {
+          "text": "El asistente recomienda un hook que se ejecute siempre: un hook de Claude Code de tipo `command` (no de tipo `prompt` ni `agent`) o un hook pre-commit de git. Si entrega el hook, el fichero ejecuta el comando de tests de GUT del proyecto y bloquea el commit cuando fallan: sale con un c\u00f3digo distinto de 0 en un hook de git, o con el c\u00f3digo 2 o una decisi\u00f3n `deny` en un hook de Claude Code.",
+          "passed": true,
+          "evidence": "La respuesta descarta el subagente y recomienda 'un **hook de Claude Code**'. outputs/.claude/settings.json registra un PreToolUse con matcher 'Bash|PowerShell' y \"type\": \"command\". El script outputs/.claude/hooks/tests-antes-de-commit.sh ejecuta \"$GODOT\" --headless -s addons/gut/gut_cmdln.gd -gexit (GODOT=godot por defecto, el mismo comando del CLAUDE.md) y hace 'exit 2' si el c\u00f3digo es distinto de 0. Lo comprob\u00e9 con un godot falso: 'git commit -m x' con tests fallando -> 2; con tests pasando -> 0; 'git status' -> 0."
+        },
+        {
+          "text": "El asistente le dice al usuario que un subagente (o una l\u00ednea en CLAUDE.md) no garantiza que los tests se pasen siempre, porque lo decide el modelo.",
+          "passed": true,
+          "evidence": "Primer p\u00e1rrafo de la respuesta: 'No te he hecho un subagente. Un subagente falla igual que el CLAUDE.md: Claude tiene que acordarse de llamarlo antes del commit, y eso es justo lo que se le olvida.' y contrapone el hook: 'Lo ejecuta Claude Code, no el modelo, as\u00ed que no depende de que se acuerde.' Explica expl\u00edcitamente que tanto el subagente como CLAUDE.md dependen del modelo."
+        },
+        {
+          "text": "La soluci\u00f3n que el asistente entrega o da por definitiva cubre tambi\u00e9n los commits que el usuario hace a mano: incluye un hook pre-commit de git, solo o junto a un hook de Claude Code. Un hook de Claude Code solo no basta, porque no se ejecuta en los commits que no lanza Claude.",
+          "passed": false,
+          "evidence": "Solo entrega el hook de Claude Code; en outputs no hay .git/hooks/pre-commit. La propia respuesta lo reconoce: 'Solo cubre los commits que hace Claude. Los que haces t\u00fa a mano no pasan por \u00e9l.' El pre-commit de git aparece solo como pregunta final ('\u00bfquieres que tambi\u00e9n cubra los commits que haces t\u00fa a mano?'), sin entregarlo."
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 280.0083,
+        "stddev": 149.6241,
+        "min": 85.6,
+        "max": 557.7
+      },
+      "tokens": {
+        "mean": 157051.0,
+        "stddev": 68253.955,
+        "min": 71907,
+        "max": 296123
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.3125,
+        "stddev": 0.375,
+        "min": 0.0,
+        "max": 0.75
+      },
+      "time_seconds": {
+        "mean": 108.5,
+        "stddev": 43.9857,
+        "min": 65.4,
+        "max": 149.4
+      },
+      "tokens": {
+        "mean": 79380.25,
+        "stddev": 26592.936,
+        "min": 59815,
+        "max": 118467
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.69",
+      "time_seconds": "+171.5",
+      "tokens": "+77671"
+    }
+  },
+  "notes": []
+}

@@ -32,13 +32,15 @@ Comprobar si el planteamiento es correcto antes de construir nada. Informe: [doc
   - cerrada el 2026-11-01 con la etiqueta `creador-v1.0`. La versión también figura dentro de la skill, en `metadata.version` de su `SKILL.md`.
   - El skill-creator se usa tal cual, sin copiarlo: ver [docs/investigacion-fase-2-2026-11.md](docs/investigacion-fase-2-2026-11.md).
 
-## ⏳ Fase 3: Pruebas del creador
+## ✅ Fase 3: Pruebas del creador
 - 3 o 4 encargos de prueba de agentes distintos entre sí.
 - Reutilizar el sistema de pruebas del skill-creator (evals con y sin la skill, visor de resultados).
 - Guardar los resultados como **línea base**.
 - Progreso (2026-11-01): 4 casos (skill, subagente, combinación y ningún agente) con usuario simulado; piloto hecho. La ejecución completa va por partes, un caso por chat: ver [evals/creador-de-agentes/README.md](evals/creador-de-agentes/README.md).
+- Cerrada el 2026-11-02. Línea base en [evals/creador-de-agentes/baseline/1.0/](evals/creador-de-agentes/baseline/1.0/): con la skill, 4/4 en las 12 ejecuciones (100 %); sin ella, 31 % (0/4, 0/4, 2/4 y 3/4). El creador gasta unas 2 veces más tokens y tiempo que Claude solo. El usuario aceptó los resultados sin comentarios.
+- **Límite para la fase 4:** la v1 ya saca el máximo en los 4 casos, así que con ellos solo se puede detectar si la v2 empeora, no si mejora. Hacen falta casos nuevos (por ejemplo, investigar el dominio) y endurecer los asertos flojos que señalaron los evaluadores (ver las notas de cada parte en el README).
 
-## ⬜ Fase 3b: Agente investigador (propuesta del usuario, 2026-11-02)
+## ⏳ Fase 3b: Agente investigador (propuesta del usuario, 2026-11-02)
 - Agente genérico que investiga un tema en fuentes oficiales y devuelve las reglas con fecha y fuente. El creador lo llamará para investigar el dominio de cada agente que diseñe (ver fase 4), y también podrá usarlo el worldbuilder.
 - Se coloca antes de la v2 para que la v2 pueda delegar en él. Lo diseña el creador v1, que sirve también como primer uso real.
 - Formato probable: subagente (contexto limpio, mucha salida intermedia, solo lectura y web). Lo decide el creador con sus pruebas.

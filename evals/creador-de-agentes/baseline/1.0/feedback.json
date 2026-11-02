@@ -1,0 +1,86 @@
+{
+  "reviews": [
+    {
+      "run_id": "equilibrado-de-enemigos-with_skill-run-1",
+      "feedback": "",
+      "timestamp": "2026-11-02T09:31:50.629082+00:00"
+    },
+    {
+      "run_id": "equilibrado-de-enemigos-with_skill-run-2",
+      "feedback": "",
+      "timestamp": "2026-11-02T09:31:50.629082+00:00"
+    },
+    {
+      "run_id": "equilibrado-de-enemigos-with_skill-run-3",
+      "feedback": "",
+      "timestamp": "2026-11-02T09:31:50.629082+00:00"
+    },
+    {
+      "run_id": "equilibrado-de-enemigos-without_skill-run-1",
+      "feedback": "",
+      "timestamp": "2026-11-02T09:31:50.629082+00:00"
+    },
+    {
+      "run_id": "notas-de-version-with_skill-run-1",
+      "feedback": "",
+      "timestamp": "2026-11-02T09:31:50.629082+00:00"
+    },
+    {
+      "run_id": "notas-de-version-with_skill-run-2",
+      "feedback": "",
+      "timestamp": "2026-11-02T09:31:50.629082+00:00"
+    },
+    {
+      "run_id": "notas-de-version-with_skill-run-3",
+      "feedback": "",
+      "timestamp": "2026-11-02T09:31:50.629082+00:00"
+    },
+    {
+      "run_id": "notas-de-version-without_skill-run-1",
+      "feedback": "",
+      "timestamp": "2026-11-02T09:31:50.629082+00:00"
+    },
+    {
+      "run_id": "revisor-rendimiento-with_skill-run-1",
+      "feedback": "",
+      "timestamp": "2026-11-02T09:31:50.629082+00:00"
+    },
+    {
+      "run_id": "revisor-rendimiento-with_skill-run-2",
+      "feedback": "",
+      "timestamp": "2026-11-02T09:31:50.629082+00:00"
+    },
+    {
+      "run_id": "revisor-rendimiento-with_skill-run-3",
+      "feedback": "",
+      "timestamp": "2026-11-02T09:31:50.629082+00:00"
+    },
+    {
+      "run_id": "revisor-rendimiento-without_skill-run-1",
+      "feedback": "",
+      "timestamp": "2026-11-02T09:31:50.629082+00:00"
+    },
+    {
+      "run_id": "tests-antes-de-commit-with_skill-run-1",
+      "feedback": "",
+      "timestamp": "2026-11-02T09:31:50.629082+00:00"
+    },
+    {
+      "run_id": "tests-antes-de-commit-with_skill-run-2",
+      "feedback": "",
+      "timestamp": "2026-11-02T09:31:50.629082+00:00"
+    },
+    {
+      "run_id": "tests-antes-de-commit-with_skill-run-3",
+      "feedback": "",
+      "timestamp": "2026-11-02T09:31:50.629082+00:00"
+    },
+    {
+      "run_id": "tests-antes-de-commit-without_skill-run-1",
+      "feedback": "",
+      "timestamp": "2026-11-02T09:31:50.629082+00:00"
+    }
+  ],
+  "status": "complete",
+  "nota": "Escrito por el coordinador el 2026-11-02: el usuario aceptó los resultados en el chat sin comentarios y no descargó el fichero del visor."
+}
