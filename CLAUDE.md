@@ -12,6 +12,8 @@ El plan está en [ROADMAP.md](ROADMAP.md). La investigación en la que se basan 
 
 - Habla en español.
 - Da tu opinión sincera: puntos fuertes, puntos débiles y una recomendación clara. Si crees que el usuario se equivoca, díselo y explica por qué. Lo pide explícitamente.
+- Commits (desde 2026-11-02): hazlos sin pedir confirmación. Sigue haciendo falta su visto bueno en dos casos: el diff de cualquier cambio en un agente, y cualquier subida a GitHub, que solo se hace si la pide.
+- Cuando diga de pasar a otro chat, dale el prompt para empezarlo.
 - No des nada por definitivo sin pruebas. El usuario no quiere agentes "inventados" sin base: todo debe apoyarse en documentación oficial o en pruebas.
 
 ## Decisiones tomadas (2026-11-01)
@@ -65,7 +67,9 @@ Fase 3b terminada (2026-11-02, agente investigador):
 - `agents/investigador.md`: subagente de solo lectura que devuelve reglas con URL, sección, fecha y nivel (oficial, profesional o comunidad). El verificador sigue aparte (decisión del usuario).
 - 4 casos en `evals/investigador/`, uno de ellos trampa. Línea base aceptada en `evals/investigador/baseline/1.0/`: 71 % con el agente y sin él; el agente gasta la mitad de tokens. Los asertos son flojos: propuestas para la iteración 2 en `evals/investigador/README.md`.
 
-Siguiente: fase 4 (creador v2), en un chat nuevo. Antes hay que crear el caso nuevo del creador "investigar el dominio" (propuesto: agente revisor de ABAP con *clean core*).
+Siguiente: fase 4 (creador v2), en un chat nuevo. Plan, pruebas y prompt en [docs/borradores/fase-4-traspaso.md](docs/borradores/fase-4-traspaso.md). `evals/investigador/workspace/iteration-1/` no está versionado y hace falta para la línea base 1.0b: **no borrarlo**.
+
+Biblia (decisión del usuario, 2026-11-02): antes de diseñarla se investiga cómo organizar mucha información enlazada (hipervínculos, glosario…), se habla y el usuario da el visto bueno (fase 5). Irá en un repo privado de GitHub, no en OneDrive.
 
 Notas de las fases 3 y 3b que siguen valiendo:
 - Las pruebas del creador van **por partes, un caso por chat**, porque no caben en una ventana de 5 horas. Las del investigador sí cupieron en un chat: unos 40 puntos del límite de 5 horas con 8 ejecuciones y 8 evaluadores.

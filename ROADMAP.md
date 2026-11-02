@@ -49,30 +49,50 @@ Comprobar si el planteamiento es correcto antes de construir nada. Informe: [doc
 - Cerrada el 2026-11-02. `agents/investigador.md` (subagente de solo lectura). Línea base en [evals/investigador/baseline/1.0/](evals/investigador/baseline/1.0/): 71 % con el agente y 71 % sin él, pero el agente gasta la mitad de tokens y etiqueta mejor los niveles. El verificador se mantiene aparte; en la fase 4 se valorará que el investigador lo absorba con un modo `verificar`, solo si las pruebas lo respaldan. Detalles y propuestas para la iteración 2 en [evals/investigador/README.md](evals/investigador/README.md).
 
 ## ⬜ Fase 4: Creador v2 (se aplica sus propios procedimientos)
-- El creador se rediseña siguiendo su propio procedimiento y sus principios.
-- Juzgan las pruebas, el comparador ciego y el usuario; **nunca el propio creador**.
-- Lo que empeore, se descarta.
+- **Plan del usuario (2026-11-02), en tres pasos:**
+  1. el investigador investiga el diseño de agentes y con eso se pule el creador;
+  2. el creador incorpora el investigador (paso "investigar el dominio");
+  3. el creador v2 pule el investigador.
+  Detalles en [docs/borradores/fase-4-traspaso.md](docs/borradores/fase-4-traspaso.md).
+- Juzgan las pruebas, el comparador ciego y el usuario; **nunca el propio creador**. Las pruebas se preparan antes de cambiar los agentes:
+  - **investigador:** asertos endurecidos y línea base 1.0b, que se obtiene volviendo a calificar la v1;
+  - **creador:** regresión en los 4 casos y un caso nuevo, `investigar-el-dominio`, con la v1 frente a la v2.
+  Plan y coste en el traspaso.
+- Lo que empeore, se descarta: se vuelve a la etiqueta `creador-v1.0` o `investigador-v1.0`.
 - Propuestas del usuario (2026-11-02):
-  - **Investigar el dominio del agente** (paso importante, pedido por el usuario). La v1 no lo hace: solo aplica principios de diseño de agentes y pregunta al usuario. Para un agente de un tema técnico (por ejemplo, ABAP con *clean core*), el creador buscaría la documentación oficial del tema y guardaría las reglas en una referencia del agente, cada una con fecha y fuente, para poder actualizarlas como los principios. Necesita un caso de prueba nuevo: los 4 actuales no lo miden.
+  - **Investigar el dominio del agente** (paso importante, pedido por el usuario). La v1 no lo hace: solo aplica principios de diseño de agentes y pregunta al usuario. Para un agente de un tema técnico (por ejemplo, ABAP con *clean core*), el creador buscaría la documentación oficial del tema y guardaría las reglas en una referencia del agente, cada una con fecha y fuente, para poder actualizarlas como los principios. Es el paso 2 del plan, y lo mide el caso nuevo `investigar-el-dominio` (un revisor de ABAP con *clean core*), porque los 4 casos actuales no lo miden.
   - **Proponer, no solo preguntar.** Con lo investigado, el creador le dice al usuario qué cree que debe hacer su agente: qué pasos, qué procedimientos seguir, qué probar. El usuario lo confirma o lo corrige antes de redactar.
   - **Hooks y scripts entre los formatos posibles.** Ni `SKILL.md` ni `principles/` los mencionan, y `tests-antes-de-commit` espera un hook.
   - **Acciones con efectos, siempre consultadas.** Preguntar siempre si el agente hace algo que no se deshace (subir, publicar, borrar) y aplicar `disable-model-invocation` o limitar las herramientas. La v1 no menciona ese campo.
   - **Tantas preguntas como hagan falta.** En la parte 1 ninguna ejecución preguntó quién lanza el agente, aunque `SKILL.md` lo sugiere. Las que deciden el formato deben ser obligatorias, y se hacen por rondas cortas.
   - **Ahorro de tokens.** Estimar cuánto gastará el agente y buscar cómo reducirlo (modelo más barato para lo mecánico, scripts en vez de razonamiento, leer solo lo necesario).
 - ¿Una v3? Solo si la v2 cambió mucho. Si una nueva pasada solo propone retoques menores, se para.
-- **Hecho cuando:** etiqueta `creador-v2.0`.
+- **Hecho cuando:** etiquetas `creador-v2.0` e `investigador-v2.0`, y el usuario los aprueba.
 
-## ⬜ Fase 5: Formato de la biblia del mundo
-Diseñado con el creador de agentes.
-- Fichas con **hechos concretos**: fechas, vivo o muerto, ubicación, quién sabe qué.
-- **Cronología central.**
-- Secciones de personajes, lugares, facciones, sistema de magia, misiones y mecánicas de RPG.
-- **Guía del juego**: tono, género, clichés prohibidos, qué es oficial y qué es borrador.
-- Un índice que el revisor lee primero.
-- Markdown plano (se puede navegar con Obsidian).
+## ⬜ Fase 5: Biblia del mundo: investigar y acordar el formato
+**Primero se investiga y se habla; no se diseña nada sin el visto bueno del usuario** (decisión del usuario, 2026-11-02).
+- **Por qué importa:** habrá muchísima información (historia, lore, personajes, lugares, facciones, mecánicas, sistema de magia, objetos, eventos, misiones…) y todo estará relacionado. El usuario quiere poder ir de una ficha a otra con hipervínculos, y quizá un diccionario o glosario. Son ideas, no requisitos: hay que investigar qué funciona.
+- **Investigación** (con el investigador):
+  - cómo organizan los estudios sus biblias de historia y wikis internas;
+  - herramientas de worldbuilding, como World Anvil, articy:draft u Obsidian;
+  - cómo se enlazan las fichas: enlaces Markdown estándar `[texto](ruta.md)` o `[[wikilinks]]` de Obsidian, y si hacen falta identificadores estables;
+  - glosario, índice y enlaces de vuelta (backlinks);
+  - metadatos de cada ficha: estado (oficial o borrador) y fechas;
+  - cómo crece todo a cientos de fichas;
+  - cómo encuentra el revisor de coherencia las fichas que importan sin leerlo todo.
+- **Propuesta:** con lo investigado, un documento con dos o tres opciones de formato y sus pros y contras. El usuario lo comenta y da el visto bueno.
+- **Hecho cuando:** el usuario aprueba el formato. El diseño concreto (plantillas, índice, guía del juego) va en la fase 6, junto con los agentes que lo leen, porque el formato de la biblia y el de los agentes dependen el uno del otro.
+- **Dónde se guarda** (recomendación aceptada por el usuario, 2026-11-02): un repo privado en GitHub, separado de este. No en OneDrive, porque sincronizar una carpeta con `.git` puede corromperla. OneDrive solo serviría para ficheros grandes que no van en git (arte, audio).
+- **Punto de partida** (ideas de 2026-11-01, que la investigación puede cambiar):
+  - fichas con **hechos concretos**: fechas, vivo o muerto, ubicación, quién sabe qué;
+  - **cronología central**;
+  - **guía del juego**: tono, género, clichés prohibidos, qué es oficial y qué es borrador;
+  - un índice que el revisor lee primero;
+  - Markdown plano en git (se puede navegar con Obsidian).
 
-## ⬜ Fase 6: Worldbuilder v1
-Creado con el creador de agentes.
+## ⬜ Fase 6: Biblia (diseño) y worldbuilder v1
+Creados con el creador de agentes v2, con el formato aprobado en la fase 5.
+- **Biblia:** plantillas de cada tipo de ficha, índice, glosario y guía del juego, en el repo privado del juego.
 - **Ideador** (skill): conversa, propone, señala clichés y huecos. Las decisiones creativas son del usuario.
 - **Revisor de coherencia** (subagente de solo lectura): compara lo nuevo con las fichas relevantes, cita siempre el fichero de cada contradicción y puede responder "no consta en la biblia".
 
