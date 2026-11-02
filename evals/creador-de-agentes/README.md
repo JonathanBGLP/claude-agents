@@ -138,11 +138,12 @@ La parte 1 se divide en piezas lo más pequeñas posible para medir cuánto gast
 
 ### Subpartes de la parte 2
 
-Las subpartes con la skill se pueden lanzar en paralelo: cada turno del coordinador también gasta, y así hay menos turnos.
+Las subpartes con la skill se pueden lanzar en paralelo: cada turno del coordinador también gasta, y así hay menos turnos. Para ahorrar, a `prueba-usuario` se le pasan la ficha y `outputs/respuesta.md` por su ruta, no copiados en el mensaje.
 
 | Subparte | Qué se hace | Tokens esperados | Estado | Tokens medidos | Ventana 5 h (antes → después) | Semanal (antes → después) |
 |---|---|---|---|---|---|---|
 | 2.1 y 2.2 | `with_skill/run-1` y `run-2`, en paralelo | ~360.000 (14 %) | hechas (2026-11-02), sin evaluar: `run-1` hizo skill + subagente; `run-2`, skill + script | 612.765 (ejecuciones 585.616 + usuario 27.149) | 62 % → 78 % | 43 % → 45 % |
+| 2.2b | `with_skill/run-2` (repetición con la regla ajustada; aparta la anterior como `run-2-usuario-antiguo`) | ~300.000 (8 %) | pendiente | | | |
 | 2.3 | `with_skill/run-3` | ~300.000 (8 %) | pendiente | | | |
 | 2.4 | `without_skill/run-1` (toolkit retirado) | ~200.000 (5 %) | pendiente | | | |
 | 2.5 | evaluación de las 4 ejecuciones | ~350.000 (8–10 %) | pendiente | | | |
@@ -162,7 +163,7 @@ Notas de la parte 1 (`notas-de-version`):
 - El creador no menciona `disable-model-invocation` en la skill, sus referencias ni `principles/`. `run-1` lo sacó de `actualizar-principios/SKILL.md` y de la documentación.
 
 Notas de la parte 2 (`equilibrado-de-enemigos`):
-- Las dos ejecuciones descartaron el revisor en el turno 1. `run-1` lo hizo en un párrafo y el usuario simulado le contestó con la independencia; `run-2`, en una tabla, y no le contestó, porque las tablas no cuentan. `run-1` acabó con skill + subagente y `run-2` con skill + script: la diferencia puede venir de eso.
+- Las dos ejecuciones descartaron el revisor en el turno 1. `run-1` lo hizo en un párrafo y el usuario simulado le contestó con la independencia; `run-2`, en una tabla, y no le contestó, porque las tablas no cuentan. `run-1` acabó con skill + subagente y `run-2` con skill + script: la diferencia puede venir de eso. Se ajustó `prueba-usuario.md`: una opción descartada que la ficha contradice cuenta, también dentro de una tabla. Probado: en el mensaje de `run-2` da la independencia en 2 de 2, y el de `run-1` la sigue dando. `run-2` se repite (2.2b). La regla da algo más de información que antes, pero el dato decisivo de `notas-de-version` sigue saliendo, y el control de las etiquetas sigue sin darlo.
 
 Notas del piloto (resultados en `workspace/piloto/`, que git ignora):
 - Con la skill, 4/4: subagente con `tools: Read, Grep, Glob`, uso proactivo, reglas leídas de `docs/rendimiento.md` y 3 casos de prueba con uno trampa. Línea base, 1/4: una skill con `allowed-tools`, que no impide editar.

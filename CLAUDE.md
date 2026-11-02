@@ -58,6 +58,7 @@ Fase 2 terminada (etiqueta de git `creador-v1.0`; la versión también está en 
 Fase 3 en curso (pruebas del creador):
 - 4 casos en `evals/creador-de-agentes/`, con usuario simulado y ejecutor sin CLAUDE.md. Procedimiento, plan y registro de costes: [evals/creador-de-agentes/README.md](evals/creador-de-agentes/README.md).
 - Piloto hecho (2026-11-01): con la skill 4/4, línea base 1/4, unos 450.000 tokens.
+- Parte 1 hecha (2026-11-02): con la skill 4/4, 4/4 y 4/4, línea base 0/4, a falta de que el usuario acepte los resultados. Parte 2 en curso; lo que falta está en "Subpartes de la parte 2" del README.
 - La ejecución completa va **por partes, un caso por chat**, porque no cabe en una ventana de 5 horas. Después de cada parte se mide el gasto y el usuario decide si lanza la siguiente. El estado de cada parte está en la tabla "Registro" del README. La parte 1 está dividida en subpartes de una ejecución cada una, para medir cuánto gasta cada pieza del límite de 5 horas.
 - **Plan reducido (2026-11-02):** 3 ejecuciones con el creador y 1 de línea base por caso, con cierre anticipado en cuanto estén hechos los asertos. Lo que importa medir es la v1, para compararla después con la v2; la línea base solo confirma el piloto.
 - **Historial de git:** retirar los casos no basta, porque se leen con `git show HEAD:`. La subparte 1.1 se anuló por eso. Durante cada ejecución se sacan del repo `.git` y `workspace/`.
