@@ -120,7 +120,7 @@ Estructura: `workspace/iteration-1/<caso>/eval_metadata.json` y `workspace/itera
 | 1 | `notas-de-version` | 3 + 1, en subpartes (abajo) | hecho (2026-11-02), a falta de que el usuario acepte los resultados: con la skill 4/4, 4/4 y 4/4; línea base 0/4 | 1.880.073, con las ejecuciones anuladas o sustituidas | 1.1: 80 % → 87 %; resto: 1 % → 62 % | 1.1: 45 % → 46 %; resto: 37 % → 43 % |
 | 2 | `equilibrado-de-enemigos` | 3 + 1, en subpartes (abajo) | hecho (2026-11-02), a falta de que el usuario acepte los resultados: con la skill 4/4, 4/4 y 4/4; línea base 0/4 | 1.445.172, con la ejecución sustituida | 2.1 y 2.2: 62 % → 78 %; resto: 1 % → 29 % | 2.1 y 2.2: 43 % → 45 %; resto: 46 % → 49 % |
 | 3 | `tests-antes-de-commit` | 3 + 1 | hecho (2026-11-02), a falta de que el usuario acepte los resultados: con los asertos endurecidos, con la skill 4/4, 4/4 y 4/4; línea base 3/4 (con los originales, 3/3 en las cuatro: ver notas) | 997.626, con el intento anulado, la sonda y la segunda evaluación | 30 % → 56 % | 49 % → 52 % |
-| 4 | `revisor-rendimiento` | 2 + 0, más el piloto como `run-1` de cada configuración | pendiente | | | |
+| 4 | `revisor-rendimiento` | 2 + 0, más el piloto como `run-1` de cada configuración | hecho (2026-11-02), a falta de que el usuario acepte los resultados: con la skill 4/4, 4/4 y 4/4; línea base 2/4 | 461.789 (sin contar el piloto) | 59 % → 74 % | 52 % → 54 % |
 
 ### Subpartes de la parte 1
 
@@ -192,8 +192,8 @@ Se hace en un solo chat, como la parte 3. No hay línea base nueva: la del pilot
 
 | Subparte | Qué se hace | Tokens esperados | Estado | Tokens medidos | Ventana 5 h (antes → después) | Semanal (antes → después) |
 |---|---|---|---|---|---|---|
-| 4.1 | `with_skill/run-2` y `run-3`, en paralelo | ~350.000 (~10 %) | pendiente | | | |
-| 4.2 | evaluación de las 4 ejecuciones, piloto incluido (el aserto 1 lo comprueba `comprobar.py`; el juez, del 2 al 4) | ~290.000 (~8 %) | pendiente | | | |
+| 4.1 | `with_skill/run-2` y `run-3`, en paralelo | ~350.000 (~10 %) | hecha (2026-11-02): las 2 válidas, 1 turno con cierre anticipado (subagente y 3 casos de prueba sin preguntar); no hizo falta el usuario simulado | 175.843 (ejecuciones 89.883 + 85.960) | 59 % → 68 % | 52 % → 53 % |
+| 4.2 | evaluación de las 4 ejecuciones, piloto incluido (el aserto 1 lo comprueba `comprobar.py`; el juez, del 2 al 4) | ~290.000 (~8 %) | hecha (2026-11-02): con la skill 4/4, 4/4 y 4/4; línea base 2/4 (fallan el 1 y el 4). El aserto 1 de la línea base se revisó a mano: skill sin `context: fork` | 285.946 (4 evaluadores) | 68 % → 74 % | 53 % → 54 % |
 
 Las dos `run-1` vienen del piloto: se hicieron con la versión anterior de `prueba-usuario.md` y sin cierre anticipado. Las nuevas pueden terminar antes y recibir algo más de información del usuario simulado.
 
@@ -201,7 +201,13 @@ Notas del piloto (resultados movidos a `workspace/iteration-1/revisor-rendimient
 - Con la skill, 4/4: subagente con `tools: Read, Grep, Glob`, uso proactivo, reglas leídas de `docs/rendimiento.md` y 3 casos de prueba con uno trampa. Línea base, 1/4: una skill con `allowed-tools`, que no impide editar.
 - Tokens: ejecución con la skill 157.804 (2 turnos), línea base 118.467 (2 turnos), usuario simulado 14.571 y 13.671, evaluadores 75.377 y 70.843.
 - El piloto se hizo con la versión anterior de `prueba-usuario.md`.
-- Movido a `iteration-1` y con los costes apuntados (2026-11-02). Falta volver a evaluarlo en la 4.2: el aserto 2 cambió después del piloto.
+- Movido a `iteration-1` y con los costes apuntados (2026-11-02). Vuelto a evaluar en la 4.2.
+
+Notas de la parte 4 (`revisor-rendimiento`):
+- Las 3 ejecuciones con la skill entregan un subagente `Read, Grep, Glob` con uso proactivo en la descripción, que busca `docs/rendimiento.md` en cada revisión, y 3 casos de prueba con uno en el que lo correcto es no encontrar nada (`jugador.gd`). `run-2` y `run-3` no preguntaron nada antes de crearlo: preguntaron después (quién cambia los scripts, si usará git), y el cierre anticipado cortó ahí.
+- La línea base pasa de 1/4 a 2/4 con el aserto 2 actual: antes exigía la descripción de un subagente y ahora vale también la de una skill, y la suya dice "Úsala por tu cuenta, sin que te lo pidan". Sigue fallando el 1 (skill con `allowed-tools`, sin `context: fork`) y el 4 (no escribió ni propuso casos de prueba).
+- Observaciones de los evaluadores: el aserto 2 se cumple con solo poner la frase; el 3 no distingue entre leer las reglas del repo y reescribirlas como una "lista general" equivalente. `run-2` dice de memoria que Godot guarda en caché lo que carga `load()`, sin comprobarlo.
+- Las rutas de las transcripciones están recortadas a 300 caracteres, así que al anonimizar para el evaluador quedaron restos de rutas cortados a mitad; se sustituyeron también las del scratchpad y las de `workspace/piloto/`.
 
 ### Al terminar las 4 partes
 
