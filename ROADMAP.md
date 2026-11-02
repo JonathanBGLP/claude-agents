@@ -38,10 +38,24 @@ Comprobar si el planteamiento es correcto antes de construir nada. Informe: [doc
 - Guardar los resultados como **línea base**.
 - Progreso (2026-11-01): 4 casos (skill, subagente, combinación y ningún agente) con usuario simulado; piloto hecho. La ejecución completa va por partes, un caso por chat: ver [evals/creador-de-agentes/README.md](evals/creador-de-agentes/README.md).
 
+## ⬜ Fase 3b: Agente investigador (propuesta del usuario, 2026-11-02)
+- Agente genérico que investiga un tema en fuentes oficiales y devuelve las reglas con fecha y fuente. El creador lo llamará para investigar el dominio de cada agente que diseñe (ver fase 4), y también podrá usarlo el worldbuilder.
+- Se coloca antes de la v2 para que la v2 pueda delegar en él. Lo diseña el creador v1, que sirve también como primer uso real.
+- Formato probable: subagente (contexto limpio, mucha salida intermedia, solo lectura y web). Lo decide el creador con sus pruebas.
+- Punto de partida: `verificador-de-principios` ya busca y contrasta fuentes oficiales; ver qué se reutiliza.
+- **Hecho cuando:** existe, está probado y el usuario lo aprueba.
+
 ## ⬜ Fase 4: Creador v2 (se aplica sus propios procedimientos)
 - El creador se rediseña siguiendo su propio procedimiento y sus principios.
 - Juzgan las pruebas, el comparador ciego y el usuario; **nunca el propio creador**.
 - Lo que empeore, se descarta.
+- Propuestas del usuario (2026-11-02):
+  - **Investigar el dominio del agente** (paso importante, pedido por el usuario). La v1 no lo hace: solo aplica principios de diseño de agentes y pregunta al usuario. Para un agente de un tema técnico (por ejemplo, ABAP con *clean core*), el creador buscaría la documentación oficial del tema y guardaría las reglas en una referencia del agente, cada una con fecha y fuente, para poder actualizarlas como los principios. Necesita un caso de prueba nuevo: los 4 actuales no lo miden.
+  - **Proponer, no solo preguntar.** Con lo investigado, el creador le dice al usuario qué cree que debe hacer su agente: qué pasos, qué procedimientos seguir, qué probar. El usuario lo confirma o lo corrige antes de redactar.
+  - **Hooks y scripts entre los formatos posibles.** Ni `SKILL.md` ni `principles/` los mencionan, y `tests-antes-de-commit` espera un hook.
+  - **Acciones con efectos, siempre consultadas.** Preguntar siempre si el agente hace algo que no se deshace (subir, publicar, borrar) y aplicar `disable-model-invocation` o limitar las herramientas. La v1 no menciona ese campo.
+  - **Tantas preguntas como hagan falta.** En la parte 1 ninguna ejecución preguntó quién lanza el agente, aunque `SKILL.md` lo sugiere. Las que deciden el formato deben ser obligatorias, y se hacen por rondas cortas.
+  - **Ahorro de tokens.** Estimar cuánto gastará el agente y buscar cómo reducirlo (modelo más barato para lo mecánico, scripts en vez de razonamiento, leer solo lo necesario).
 - ¿Una v3? Solo si la v2 cambió mucho. Si una nueva pasada solo propone retoques menores, se para.
 - **Hecho cuando:** etiqueta `creador-v2.0`.
 

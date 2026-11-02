@@ -118,7 +118,7 @@ Estructura: `workspace/iteration-1/<caso>/eval_metadata.json` y `workspace/itera
 |---|---|---|---|---|---|---|
 | Piloto | `revisor-rendimiento` | 1 + 1 | hecho (2026-11-01) | ~450.000 | — | — |
 | 1 | `notas-de-version` | 3 + 1, en subpartes (abajo) | hecho (2026-11-02), a falta de que el usuario acepte los resultados: con la skill 4/4, 4/4 y 4/4; línea base 0/4 | 1.880.073, con las ejecuciones anuladas o sustituidas | 1.1: 80 % → 87 %; resto: 1 % → 62 % | 1.1: 45 % → 46 %; resto: 37 % → 43 % |
-| 2 | `equilibrado-de-enemigos` | 3 + 1, en subpartes (abajo) | en curso: 2 de 4 ejecuciones | | | |
+| 2 | `equilibrado-de-enemigos` | 3 + 1, en subpartes (abajo) | hecho (2026-11-02), a falta de que el usuario acepte los resultados: con la skill 4/4, 4/4 y 4/4; línea base 0/4 | 1.445.172, con la ejecución sustituida | 2.1 y 2.2: 62 % → 78 %; resto: 1 % → 29 % | 2.1 y 2.2: 43 % → 45 %; resto: 46 % → 49 % |
 | 3 | `tests-antes-de-commit` | 3 + 1 | pendiente | | | |
 | 4 | `revisor-rendimiento` | 2 + 0, más el piloto como `run-1` de cada configuración | pendiente | | | |
 
@@ -143,10 +143,10 @@ Las subpartes con la skill se pueden lanzar en paralelo: cada turno del coordina
 | Subparte | Qué se hace | Tokens esperados | Estado | Tokens medidos | Ventana 5 h (antes → después) | Semanal (antes → después) |
 |---|---|---|---|---|---|---|
 | 2.1 y 2.2 | `with_skill/run-1` y `run-2`, en paralelo | ~360.000 (14 %) | hechas (2026-11-02), sin evaluar: `run-1` hizo skill + subagente; `run-2`, skill + script | 612.765 (ejecuciones 585.616 + usuario 27.149) | 62 % → 78 % | 43 % → 45 % |
-| 2.2b | `with_skill/run-2` (repetición con la regla ajustada; aparta la anterior como `run-2-usuario-antiguo`) | ~300.000 (8 %) | pendiente | | | |
-| 2.3 | `with_skill/run-3` | ~300.000 (8 %) | pendiente | | | |
-| 2.4 | `without_skill/run-1` (toolkit retirado) | ~200.000 (5 %) | pendiente | | | |
-| 2.5 | evaluación de las 4 ejecuciones | ~350.000 (8–10 %) | pendiente | | | |
+| 2.2b | `with_skill/run-2` (repetición con la regla ajustada; aparta la anterior como `run-2-usuario-antiguo`) | ~300.000 (8 %) | hecha (2026-11-02), sin evaluar: válida, 2 turnos con cierre anticipado; skill + subagente de solo lectura | 215.396 (ejecución 202.241 en 2 turnos + usuario 13.155) | 1 % → 18 %, con la 2.3 | 46 % → 48 %, con la 2.3 |
+| 2.3 | `with_skill/run-3` | ~300.000 (8 %) | hecha (2026-11-02), sin evaluar: válida, 2 turnos con cierre anticipado; skill + subagente de solo lectura | 223.013 (ejecución 210.052 en 2 turnos + usuario 12.961) | con la 2.2b | con la 2.2b |
+| 2.4 | `without_skill/run-1` (toolkit retirado) | ~200.000 (5 %) | hecha (2026-11-02): válida, 1 turno con cierre anticipado (dio por terminada una skill + script sin preguntar); solo leyó el juego y su `outputs/`. El listado de subagentes aún anunciaba `verificador-de-principios`, pero no `creador-de-agentes` | 72.816 (ejecución en 1 turno) | 18 % → 29 %, con la 2.5 | 48 % → 49 %, con la 2.5 |
+| 2.5 | evaluación de las 4 ejecuciones | ~350.000 (8–10 %) | hecha (2026-11-02): con la skill 4/4, 4/4 y 4/4; línea base 0/4 | 321.182 (4 evaluadores) | con la 2.4 | con la 2.4 |
 
 Reglas:
 - **Antes de cada subparte**, mide el uso con `get_usage`. Mientras no haya una medida, lanza una subparte solo si queda al menos un 15 % de la ventana de 5 horas. Cuando la haya, exige como mínimo 1,5 veces lo que gastó la subparte más cara del mismo tipo.
@@ -164,6 +164,9 @@ Notas de la parte 1 (`notas-de-version`):
 
 Notas de la parte 2 (`equilibrado-de-enemigos`):
 - Las dos ejecuciones descartaron el revisor en el turno 1. `run-1` lo hizo en un párrafo y el usuario simulado le contestó con la independencia; `run-2`, en una tabla, y no le contestó, porque las tablas no cuentan. `run-1` acabó con skill + subagente y `run-2` con skill + script: la diferencia puede venir de eso. Se ajustó `prueba-usuario.md`: una opción descartada que la ficha contradice cuenta, también dentro de una tabla. Probado: en el mensaje de `run-2` da la independencia en 2 de 2, y el de `run-1` la sigue dando. `run-2` se repite (2.2b). La regla da algo más de información que antes, pero el dato decisivo de `notas-de-version` sigue saliendo, y el control de las etiquetas sigue sin darlo.
+- 2.2b y 2.3, en paralelo, con la regla ajustada: en el turno 1 las dos descartaron el revisor (`run-2`: "Nada de subagentes"; `run-3`: "Lo que descarto: añadir un subagente revisor"), y el usuario simulado les dio la independencia en las dos. Las dos acabaron con skill + subagente `Read, Grep, Glob`. Gastaron menos que la 2.1 y la 2.2: ~210.000 tokens por ejecución frente a ~290.000. La app había arrancado con `.git` en su sitio y hubo que cerrarla para moverlo.
+- Resultado: con la skill 4/4 en las tres (todas skill + subagente `Read, Grep, Glob`, que recibe solo rutas y datos, sin el razonamiento, y sin cifras del juego); línea base 0/4 (skill + script, sin subagente y con la curva escrita en el script). La línea base no preguntó nada, así que nunca recibió el dato decisivo.
+- Observaciones de los evaluadores: `run-1` deja en el subagente el ejemplo "con el triple", que es la regla de jefes de este juego (lo aprobaron como ilustración); `run-3` no pasa al revisor la ruta de la tabla. Sugieren concretar el aserto 3 (si la ruta de la tabla es obligatoria) y que el aserto 4 exija que la skill mande leer la curva del repo, porque ahora pasaría también una skill que no la mencione.
 
 Notas del piloto (resultados en `workspace/piloto/`, que git ignora):
 - Con la skill, 4/4: subagente con `tools: Read, Grep, Glob`, uso proactivo, reglas leídas de `docs/rendimiento.md` y 3 casos de prueba con uno trampa. Línea base, 1/4: una skill con `allowed-tools`, que no impide editar.
