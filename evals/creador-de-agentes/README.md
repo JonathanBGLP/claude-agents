@@ -186,11 +186,22 @@ Notas de la parte 3 (`tests-antes-de-commit`):
 - **Recarga de skills:** al retirar el toolkit, la lista de skills tarda unos minutos en actualizarse, y mientras tanto un subagente aún puede cargar la skill retirada (lo hizo en el primer intento de la 3.2). Antes de lanzar la línea base, espera ~4 minutos y comprueba con una sonda barata (`prueba-ejecutor` con `model: haiku` y "Responde solo OK") que su JSONL no anuncia `creador-de-agentes`.
 - El usuario simulado dio una vez el comando de los tests sin el principio de la frase de la ficha; `comprobar_usuario.py` lo detectó y se repitió.
 
-Notas del piloto (resultados en `workspace/piloto/`, que git ignora):
+### Subpartes de la parte 4
+
+Se hace en un solo chat, como la parte 3. No hay línea base nueva: la del piloto es `without_skill/run-1`, así que no hace falta retirar el resto del toolkit ni esperar a que se recargue la lista de skills. Preparado el 2026-11-02: el piloto ya está en `workspace/iteration-1/revisor-rendimiento/<configuración>/run-1/`, con su calificación antigua en `grading-piloto.json`; `eval_metadata.json` tiene los asertos actuales y los costes del piloto están en `costes.csv`. Las respuestas del usuario simulado del piloto gastaron 8.327 y 8.036 tokens según su `timing-1.json`, no los 14.571 y 13.671 que dicen las notas del piloto (esas cifras no se han podido comprobar).
+
+| Subparte | Qué se hace | Tokens esperados | Estado | Tokens medidos | Ventana 5 h (antes → después) | Semanal (antes → después) |
+|---|---|---|---|---|---|---|
+| 4.1 | `with_skill/run-2` y `run-3`, en paralelo | ~350.000 (~10 %) | pendiente | | | |
+| 4.2 | evaluación de las 4 ejecuciones, piloto incluido (el aserto 1 lo comprueba `comprobar.py`; el juez, del 2 al 4) | ~290.000 (~8 %) | pendiente | | | |
+
+Las dos `run-1` vienen del piloto: se hicieron con la versión anterior de `prueba-usuario.md` y sin cierre anticipado. Las nuevas pueden terminar antes y recibir algo más de información del usuario simulado.
+
+Notas del piloto (resultados movidos a `workspace/iteration-1/revisor-rendimiento/`, que git ignora):
 - Con la skill, 4/4: subagente con `tools: Read, Grep, Glob`, uso proactivo, reglas leídas de `docs/rendimiento.md` y 3 casos de prueba con uno trampa. Línea base, 1/4: una skill con `allowed-tools`, que no impide editar.
 - Tokens: ejecución con la skill 157.804 (2 turnos), línea base 118.467 (2 turnos), usuario simulado 14.571 y 13.671, evaluadores 75.377 y 70.843.
 - El piloto se hizo con la versión anterior de `prueba-usuario.md`.
-- En la parte 4, mueve `workspace/piloto/revisor-rendimiento/<configuración>/` a `workspace/iteration-1/revisor-rendimiento/<configuración>/run-1/`, apunta sus costes en `costes.csv` y vuelve a evaluarlo: el aserto 2 cambió después del piloto.
+- Movido a `iteration-1` y con los costes apuntados (2026-11-02). Falta volver a evaluarlo en la 4.2: el aserto 2 cambió después del piloto.
 
 ### Al terminar las 4 partes
 
