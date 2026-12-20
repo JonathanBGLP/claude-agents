@@ -6,7 +6,7 @@ Estado: ✅ hecho · ⏳ siguiente · ⬜ pendiente
 Comprobar si el planteamiento es correcto antes de construir nada. Informe: [docs/investigacion-previa-2026-11.md](docs/investigacion-previa-2026-11.md).
 
 ## ✅ Fase 1: Preparación del repo
-- Convertir esta carpeta en un repo de git y subirlo a GitHub como **privado**.
+- Convertir esta carpeta en un repo de git y subirlo a GitHub (al principio privado; ahora es **público**).
 - Estructura:
   - `skills/` y `agents/`: los agentes;
   - `principles/`: buenas prácticas, cada una con fecha y fuente;
@@ -15,7 +15,7 @@ Comprobar si el planteamiento es correcto antes de construir nada. Informe: [doc
   - `docs/`: investigación y notas.
 - Enlazar `~/.claude/skills` y `~/.claude/agents` con el repo mediante *junctions* (`mklink /J`, no necesita permisos de administrador).
 - **Hecho cuando:** una skill de prueba del repo aparece en Claude Code.
-- Hecho el 2026-11-01. Repo privado: [JonathanBGLP/claude-agents](https://github.com/JonathanBGLP/claude-agents). Se probaron una skill y un subagente en una sesión nueva: los dos cargaron a través de las junctions y después se borraron.
+- Hecho el 2026-11-01. Repo (ahora público): [JonathanBGLP/claude-agents](https://github.com/JonathanBGLP/claude-agents). Se probaron una skill y un subagente en una sesión nueva: los dos cargaron a través de las junctions y después se borraron.
 
 ## ✅ Fase 2: Creador de agentes v1
 - Skill construida **encima del `skill-creator` oficial**.
